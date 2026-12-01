@@ -1,3 +1,4 @@
+import type { TimeBlockError } from '@/server/admin/time-blocks';
 import { BOOKING_ERRORS, isBookingErrorCode } from '@/server/bookings/errors';
 
 const NOTICES = {
@@ -6,6 +7,18 @@ const NOTICES = {
   cancelled_late: 'Booking cancelled. This was a late cancellation.',
   rescheduled: 'Booking rescheduled.',
 } as const;
+
+export const TIME_BLOCK_SAVED = 'Time blocked.';
+
+export const TIME_BLOCK_ERRORS = {
+  practitionerId: 'Please choose an active physiotherapist.',
+  startsAt: 'Please enter a valid start date and time.',
+  endsAt: 'Please enter a valid end date and time.',
+  reason: 'Please enter a shorter reason or leave it blank.',
+  startClockChange: 'The clocks change at that time. Please choose a different start time.',
+  endClockChange: 'The clocks change at that time. Please choose a different end time.',
+  timeOrder: 'Please choose an end time after the start time.',
+} satisfies Record<TimeBlockError, string>;
 
 export type NoticeCode = keyof typeof NOTICES;
 

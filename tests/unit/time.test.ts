@@ -71,6 +71,11 @@ describe('clinic time zone helpers (REQ-18.1-01)', () => {
     expect(zonedTimeToUtc('2026-10-25', '01:30', LONDON)?.toISOString()).toBe('2026-10-25T00:30:00.000Z');
   });
 
+  it('rejects repeated times when a clinic time must be unambiguous', () => {
+    expect(zonedTimeToUtc('2026-10-25', '01:30', LONDON, 'reject')).toBeNull();
+    expect(zonedTimeToUtc('2026-10-25', '02:30', LONDON, 'reject')?.toISOString()).toBe('2026-10-25T02:30:00.000Z');
+  });
+
   it('handles zones east of UTC and half-hour offsets', () => {
     expect(zonedTimeToUtc('2026-10-20', '09:00', 'Australia/Sydney')?.toISOString()).toBe('2026-10-19T22:00:00.000Z');
     expect(zonedTimeToUtc('2026-10-20', '09:00', 'Asia/Kolkata')?.toISOString()).toBe('2026-10-20T03:30:00.000Z');
