@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { users } from '@/db/schema';
 import { createSession } from '@/server/auth/session';
+import { listAdminBookings } from '@/server/admin/bookings';
 import { adminReportResponse } from '@/server/admin/http';
 import { updateAdminSettings } from '@/server/admin/settings';
 import { loadClinicSettings } from '@/server/settings';
@@ -36,7 +37,7 @@ function report(query = '', token: string | undefined = adminToken, format: 'csv
 }
 
 describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin export, filters and security', () => {
-  it('exports fictional ASCII names, with attachment headers and privacy-safe count logs', async () => {
+  it('exports fictional names, with attachment headers and privacy-safe count logs', async () => {
     const response = await report();
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('text/csv; charset=utf-8');
@@ -50,6 +51,19 @@ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin export, filters and security', ()
     const text = JSON.stringify(logs.lines);
     for (const value of [...ADMIN_PATIENT_NAMES, TEST_PASSWORD, adminToken, patientToken])
       expect(text).not.toContain(value);
+  });
+  it('downloads the filtered bookings with accented and non-Latin client names', async () => {
+    const filters = { practitionerId: fixture.practitionerId, date: '2026-10-25' };
+    const listed = await listAdminBookings(acme.db, filters, clinic.settings.timeZone);
+    expect(listed.map((row) => row.patientName)).toEqual(['Zoë Brontë', '佐藤 美咲']);
+
+    const response = await report(new URLSearchParams(filters).toString());
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-disposition')).toContain('attachment;');
+    const records = (await response.text()).split('\r\n').slice(1, -1);
+    expect(records.map((record) => record.split(',').slice(0, 2))).toEqual(
+      listed.map((row) => [`"${row.id}"`, `"${row.patientName}"`]),
+    );
   });
   it('applies clinic-local date boundaries across the 25-hour clock-change day, with practitioner and status filters', async () => {
     const response = await report(
