@@ -17,6 +17,7 @@ import { TimeBlockForm } from './time-block-form';
 export default async function AdminBookingsPage({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin();
   const params = await searchParams;
+  const blockId = typeof params.block === 'string' ? params.block : undefined;
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (key === 'block') continue;
@@ -33,7 +34,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
   const [settings, practitioners, block] = await Promise.all([
     loadClinicSettings(db),
     listAdminPractitioners(db),
-    loadTimeBlock(db, typeof params.block === 'string' ? params.block : undefined),
+    loadTimeBlock(db, blockId),
   ]).catch((error: unknown) => {
     throw withoutQueryDetails(error);
   });
@@ -83,16 +84,12 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
           ) : null}
         </div>
       ) : null}
-      <details className="my-4 rounded border border-slate-300 bg-white px-4" data-testid="time-block-panel">
-        <summary className="min-h-11 cursor-pointer py-3 font-medium" data-testid="time-block-toggle">
-          Block time
-        </summary>
-        <TimeBlockForm
-          practitioners={practitioners.filter((person) => person.active)}
-          timeZone={settings.timeZone}
-          maxReasonLength={MAX_BLOCK_REASON_LENGTH}
-        />
-      </details>
+      <TimeBlockForm
+        key={block ? blockId : undefined}
+        practitioners={practitioners.filter((person) => person.active)}
+        timeZone={settings.timeZone}
+        maxReasonLength={MAX_BLOCK_REASON_LENGTH}
+      />
       <form method="get" action="/admin" className="my-6 grid gap-4 sm:grid-cols-3">
         <label>
           Practitioner

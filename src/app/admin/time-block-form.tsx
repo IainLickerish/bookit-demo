@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState, type ChangeEvent } from 'react';
 import { TIME_BLOCK_ERRORS } from '../messages';
 import { saveTimeBlockAction, type TimeBlockFormState } from './time-block-action';
 
@@ -14,6 +14,8 @@ const errorFields = {
   timeOrder: 'endsAt',
 } as const;
 
+const emptyValues: TimeBlockFormState['values'] = { practitionerId: '', startsAt: '', endsAt: '', reason: '' };
+
 export function TimeBlockForm({
   practitioners,
   timeZone,
@@ -24,6 +26,12 @@ export function TimeBlockForm({
   maxReasonLength: number;
 }) {
   const [state, action, pending] = useActionState(saveTimeBlockAction, null);
+  const [draft, setDraft] = useState<TimeBlockFormState['values'] | null>(null);
+  const values = draft ?? state?.values ?? emptyValues;
+  const changeField =
+    (field: keyof TimeBlockFormState['values']) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      setDraft({ ...values, [field]: event.currentTarget.value });
+    };
   const errorField = state ? errorFields[state.error] : undefined;
   const errorFor = (field: keyof TimeBlockFormState['values']) =>
     state && errorField === field ? (
@@ -36,9 +44,7 @@ export function TimeBlockForm({
     'aria-describedby': errorField === field ? 'time-block-error' : undefined,
   });
 
-  if (practitioners.length === 0) return <p>There are no active physiotherapists to block time for.</p>;
-
-  return (
+  const form = practitioners.length ? (
     <form action={action} aria-busy={pending} className="space-y-4 pb-4" data-testid="time-block-form">
       <p id="time-block-time-zone">Enter start and end times in the clinic’s time zone ({timeZone}).</p>
       <div>
@@ -46,7 +52,8 @@ export function TimeBlockForm({
           Physiotherapist
           <select
             name="practitionerId"
-            defaultValue={state?.values.practitionerId ?? ''}
+            value={values.practitionerId}
+            onChange={changeField('practitionerId')}
             required
             className="min-h-11"
             data-testid="time-block-practitioner"
@@ -71,7 +78,8 @@ export function TimeBlockForm({
             <input
               type="datetime-local"
               name="startsAt"
-              defaultValue={state?.values.startsAt}
+              value={values.startsAt}
+              onChange={changeField('startsAt')}
               required
               className="min-h-11 min-w-0"
               data-testid="time-block-start"
@@ -89,7 +97,8 @@ export function TimeBlockForm({
             <input
               type="datetime-local"
               name="endsAt"
-              defaultValue={state?.values.endsAt}
+              value={values.endsAt}
+              onChange={changeField('endsAt')}
               required
               className="min-h-11 min-w-0"
               data-testid="time-block-end"
@@ -107,7 +116,8 @@ export function TimeBlockForm({
           Reason (optional)
           <input
             name="reason"
-            defaultValue={state?.values.reason}
+            value={values.reason}
+            onChange={changeField('reason')}
             maxLength={maxReasonLength}
             className="min-h-11"
             data-testid="time-block-reason"
@@ -122,8 +132,23 @@ export function TimeBlockForm({
         disabled={pending}
         data-testid="save-time-block"
       >
-        {pending ? 'Blocking time…' : 'Block time'}
+        {pending ? 'Saving block…' : 'Save block'}
       </button>
     </form>
+  ) : (
+    <p className="pb-4">There are no active physiotherapists to block time for.</p>
+  );
+
+  return (
+    <details
+      open={state !== null}
+      className="my-4 rounded border border-slate-300 bg-white px-4"
+      data-testid="time-block-panel"
+    >
+      <summary className="min-h-11 cursor-pointer py-3 font-medium" data-testid="time-block-toggle">
+        Block time
+      </summary>
+      {form}
+    </details>
   );
 }

@@ -19,7 +19,7 @@ staff should use this page. Patients see their own appointments through **My boo
 
 In **Clinic bookings**, open **Block time** and choose the physiotherapist. Enter the
 start and end dates and times in the clinic’s time zone. You can leave the reason
-blank. Select **Block time** to save.
+blank. Select **Save block**.
 
 Clients cannot book or move a session into time that overlaps the block. If any
 confirmed sessions overlap, the page lists the client names and session times.
