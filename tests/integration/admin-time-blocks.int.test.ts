@@ -83,9 +83,9 @@ it('lets staff save a block from Clinic bookings and shows the affected client a
     .set({ active: false })
     .where(eq(practitioners.id, clinic.practitioners.weekdays));
   const initialPage = renderToStaticMarkup(await AdminBookingsPage({ searchParams: Promise.resolve({}) }));
-  const form = /data-testid="time-block-form">(.+?)<\/form>/.exec(initialPage)?.[1];
-  expect(form).toContain(`<option value="${clinic.practitioners.weekdays}">Pat Physio</option>`);
-  expect(form).toContain('Reason (optional)');
+  const choices = /<select[^>]*data-testid="time-block-practitioner"[^>]*>(.*?)<\/select>/.exec(initialPage)?.[1];
+  expect(choices).toContain(`<option value="${clinic.practitioners.weekdays}">Pat Physio</option>`);
+  expect(initialPage).toContain('Reason (optional)');
   const saved = await saveBlock();
   expect(saved).toMatchObject({
     practitionerId: clinic.practitioners.weekdays,
