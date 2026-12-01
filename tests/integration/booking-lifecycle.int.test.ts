@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { bookings, practitioners } from '@/db/schema';
 import { formatLocalTime, localDateOf } from '@/lib/time';
+import { listAdminBookings } from '@/server/admin/bookings';
 import { bookSlot, type BookingDependencies } from '@/server/bookings/book';
 import { cancelBooking } from '@/server/bookings/cancel';
 import { BookingError } from '@/server/bookings/errors';
@@ -150,6 +151,34 @@ describe('booking a slot (REQ-18.1-01)', () => {
 });
 
 describe('cancelling a booking (REQ-18.1-01)', () => {
+  it('shows a late cancellation in the patient and clinic booking lists', async () => {
+    const booking = await bookSlot(deps, {
+      patientId: clinic.patient1.id,
+      slotId: (await slotAt('2026-10-21', '09:00')).id,
+    });
+    clock.advanceMinutes(120);
+    const result = await cancelBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id });
+    expect(result).toMatchObject({ ok: true, late: true });
+
+    const cancelled = { id: booking.id, status: 'cancelled', lateCancellation: true };
+    expect(await listBookingsForPatient(database.db, clinic.patient1.id)).toMatchObject([
+      { ...cancelled, cancelledAt: clock.now() },
+    ]);
+    expect(await listAdminBookings(database.db, {}, clinic.settings.timeZone)).toMatchObject([cancelled]);
+  });
+
+  it('lets another patient book a slot freed by a late cancellation', async () => {
+    const slot = await slotAt('2026-10-21', '09:00');
+    const booking = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id });
+    clock.advanceMinutes(120);
+    expect((await slotsOn('2026-10-21')).map((s) => s.id)).not.toContain(slot.id);
+    await cancelBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id });
+    expect((await slotsOn('2026-10-21')).map((s) => s.id)).toContain(slot.id);
+
+    const replacement = await bookSlot(deps, { patientId: clinic.patient2.id, slotId: slot.id });
+    expect(replacement).toMatchObject({ patientId: clinic.patient2.id, slotId: slot.id, status: 'confirmed' });
+  });
+
   it('cancels outside the late window without the late flag', async () => {
     const booking = await bookSlot(deps, {
       patientId: clinic.patient1.id,
