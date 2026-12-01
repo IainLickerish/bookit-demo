@@ -116,6 +116,38 @@ it('preserves the staff form values when the time range is refused', async () =>
   expect(await database.db.select().from(practitionerBlocks)).toEqual([]);
 });
 
+it('keeps the active booking filters, results and export aligned after a block is saved', async () => {
+  await bookOverlappingSession();
+  const filters = 'date=2026-10-20&status=cancelled';
+  const initialPage = renderToStaticMarkup(
+    await AdminBookingsPage({ searchParams: Promise.resolve(Object.fromEntries(new URLSearchParams(filters))) }),
+  );
+  const encodedFilters = filters.replace('&', '&amp;');
+  const hiddenFilters = /<input[^>]*name="bookingFilters"[^>]*>/.exec(initialPage)?.[0];
+  expect(hiddenFilters).toContain(`value="${encodedFilters}"`);
+
+  const form = input();
+  form.set('bookingFilters', filters);
+  const destination = await saveTimeBlockAction(null, form).catch((error: unknown) => {
+    if (!(error instanceof Error) || !('digest' in error) || typeof error.digest !== 'string') throw error;
+    return error.digest.split(';')[2];
+  });
+  if (typeof destination !== 'string') throw new Error('Expected the block save to redirect.');
+  expect(destination).toMatch(/^\/admin\?date=2026-10-20&status=cancelled&block=/);
+
+  const params = new URL(destination, 'https://clinic.test').searchParams;
+  const page = renderToStaticMarkup(
+    await AdminBookingsPage({ searchParams: Promise.resolve(Object.fromEntries(params)) }),
+  );
+  expect(page).toContain('data-testid="time-block-warning"');
+  expect(page).toContain(clinic.patient1.name);
+  expect(/<input[^>]*data-testid="admin-date"[^>]*>/.exec(page)?.[0]).toContain('value="2026-10-20"');
+  expect(page).toContain('<option value="cancelled" selected="">Cancelled</option>');
+  expect(page).toContain('data-testid="admin-row-count">0 bookings');
+  expect(page).not.toContain('data-testid="admin-booking-row"');
+  expect(page).toContain(`href="/api/admin/export?${encodedFilters}"`);
+});
+
 it('keeps block warnings and writes staff-only and other clients’ bookings private', async () => {
   const booking = await bookOverlappingSession();
   const saved = await saveBlock();

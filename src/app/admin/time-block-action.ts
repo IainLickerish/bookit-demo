@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { getDatabase } from '@/db/client';
 import { getClock } from '@/lib/clock';
+import { parseBookingFilters, type BookingFilters } from '@/server/admin/bookings';
 import { requireAdmin } from '@/server/admin/context';
 import { createTimeBlock, type TimeBlockError } from '@/server/admin/time-blocks';
 import { withoutQueryDetails } from '@/server/errors';
@@ -34,5 +35,14 @@ export async function saveTimeBlockAction(
   });
   if ('error' in result) return { values, error: result.error };
   log.info({ event: 'admin.time_block_created', block_id: result.id }, 'Time blocked');
-  redirect(`/admin?block=${result.id}`);
+
+  let filters: BookingFilters = {};
+  try {
+    filters = parseBookingFilters(new URLSearchParams(text('bookingFilters')));
+  } catch {
+    // The block is saved even if the booking filters were invalid.
+  }
+  const query = new URLSearchParams(Object.entries(filters));
+  query.set('block', result.id);
+  redirect(`/admin?${query}`);
 }

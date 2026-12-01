@@ -18,10 +18,12 @@ export function TimeBlockForm({
   practitioners,
   timeZone,
   maxReasonLength,
+  bookingFilters,
 }: {
   practitioners: { id: string; name: string }[];
   timeZone: string;
   maxReasonLength: number;
+  bookingFilters: string;
 }) {
   const [state, action, pending] = useActionState(saveTimeBlockAction, null);
   const values = state?.values;
@@ -47,6 +49,7 @@ export function TimeBlockForm({
       className="space-y-4 pb-4"
       data-testid="time-block-form"
     >
+      <input type="hidden" name="bookingFilters" value={bookingFilters} />
       <p id="time-block-time-zone">Enter start and end times in the clinic’s time zone ({timeZone}).</p>
       <div>
         <label>
