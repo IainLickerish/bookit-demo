@@ -1,6 +1,6 @@
-import { eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
-import { bookings, practitionerBlocks, practitioners } from '@/db/schema';
+import { bookings, practitionerBlocks } from '@/db/schema';
 import { createTimeBlock, loadTimeBlock } from '@/server/admin/time-blocks';
 import { bookSlot } from '@/server/bookings/book';
 import { cancelBooking } from '@/server/bookings/cancel';
@@ -76,13 +76,8 @@ it('saves a physiotherapist and clinic-local times with or without a reason', as
   ]);
 });
 
-it('refuses invalid dates, reversed or empty ranges, ambiguous times and inactive physiotherapists', async () => {
-  await database.db
-    .update(practitioners)
-    .set({ active: false })
-    .where(eq(practitioners.id, clinic.practitioners.saturdays));
+it('refuses invalid dates, reversed or empty ranges, ambiguous times and unknown physiotherapists', async () => {
   for (const [overrides, error] of [
-    [{ practitionerId: clinic.practitioners.saturdays }, 'practitionerId'],
     [{ practitionerId: '00000000-0000-4000-8000-000000000001' }, 'practitionerId'],
     [{ startsAt: '2026-02-30T09:00' }, 'startsAt'],
     [{ endsAt: `${day}T09:45` }, 'timeOrder'],

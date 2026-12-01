@@ -133,7 +133,7 @@ export function TimeBlockForm({
       </button>
     </form>
   ) : (
-    <p className="pb-4">There are no active physiotherapists to block time for.</p>
+    <p className="pb-4">There are no physiotherapists to block time for.</p>
   );
 
   return (

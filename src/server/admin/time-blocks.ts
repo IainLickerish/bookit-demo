@@ -53,7 +53,7 @@ export async function createTimeBlock(
     const [practitioner] = await tx
       .select({ id: practitioners.id })
       .from(practitioners)
-      .where(and(eq(practitioners.id, practitionerId), eq(practitioners.active, true)))
+      .where(eq(practitioners.id, practitionerId))
       .for('no key update');
     if (!practitioner) return { error: 'practitionerId' };
 

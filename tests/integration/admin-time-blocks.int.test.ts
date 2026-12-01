@@ -1,9 +1,10 @@
+import { eq } from 'drizzle-orm';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import AdminBookingsPage from '@/app/admin/page';
 import { saveTimeBlockAction } from '@/app/admin/time-block-action';
 import MyBookingsPage from '@/app/bookings/page';
-import { practitionerBlocks } from '@/db/schema';
+import { practitionerBlocks, practitioners } from '@/db/schema';
 import { createSession } from '@/server/auth/session';
 import { bookSlot } from '@/server/bookings/book';
 import { loadDayView } from '@/server/slots/day-view';
@@ -76,10 +77,15 @@ function clinicBookings(block: string) {
 }
 
 it('lets staff save a block from Clinic bookings and shows the affected client and session in the warning', async () => {
-  const initialPage = renderToStaticMarkup(await AdminBookingsPage({ searchParams: Promise.resolve({}) }));
-  expect(initialPage).toContain('data-testid="time-block-form"');
-  expect(initialPage).toContain('Reason (optional)');
   const booking = await bookOverlappingSession();
+  await database.db
+    .update(practitioners)
+    .set({ active: false })
+    .where(eq(practitioners.id, clinic.practitioners.weekdays));
+  const initialPage = renderToStaticMarkup(await AdminBookingsPage({ searchParams: Promise.resolve({}) }));
+  const form = /data-testid="time-block-form">(.+?)<\/form>/.exec(initialPage)?.[1];
+  expect(form).toContain(`<option value="${clinic.practitioners.weekdays}">Pat Physio</option>`);
+  expect(form).toContain('Reason (optional)');
   const saved = await saveBlock();
   expect(saved).toMatchObject({
     practitionerId: clinic.practitioners.weekdays,

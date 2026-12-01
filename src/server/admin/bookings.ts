@@ -62,7 +62,7 @@ export type AdminBooking = Awaited<ReturnType<typeof listAdminBookings>>[number]
 export async function listAdminPractitioners(db: Executor) {
   // Inactive practitioners remain filterable for historical bookings.
   return db
-    .select({ id: practitioners.id, name: practitioners.name, active: practitioners.active })
+    .select({ id: practitioners.id, name: practitioners.name })
     .from(practitioners)
     .orderBy(asc(practitioners.name), asc(practitioners.id));
 }

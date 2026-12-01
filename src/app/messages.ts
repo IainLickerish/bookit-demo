@@ -11,7 +11,7 @@ const NOTICES = {
 export const TIME_BLOCK_SAVED = 'Time blocked.';
 
 export const TIME_BLOCK_ERRORS = {
-  practitionerId: 'Please choose an active physiotherapist.',
+  practitionerId: 'Please choose a physiotherapist.',
   startsAt: 'Please enter a valid start date and time.',
   endsAt: 'Please enter a valid end date and time.',
   reason: 'Please enter a shorter reason or leave it blank.',

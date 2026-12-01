@@ -86,7 +86,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
       ) : null}
       <TimeBlockForm
         key={block ? blockId : undefined}
-        practitioners={practitioners.filter((person) => person.active)}
+        practitioners={practitioners}
         timeZone={settings.timeZone}
         maxReasonLength={MAX_BLOCK_REASON_LENGTH}
       />
