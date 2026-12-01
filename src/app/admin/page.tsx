@@ -91,7 +91,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
         maxReasonLength={MAX_BLOCK_REASON_LENGTH}
         bookingFilters={exportQuery}
       />
-      <form method="get" action="/admin" className="my-6 grid gap-4 sm:grid-cols-3">
+      <form key={block ? blockId : undefined} method="get" action="/admin" className="my-6 grid gap-4 sm:grid-cols-3">
         <label>
           Practitioner
           <select name="practitionerId" defaultValue={filters.practitionerId ?? ''} data-testid="admin-practitioner">
