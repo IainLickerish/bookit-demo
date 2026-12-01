@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState, type ChangeEvent } from 'react';
+import { useActionState } from 'react';
 import { TIME_BLOCK_ERRORS } from '../messages';
 import { saveTimeBlockAction, type TimeBlockFormState } from './time-block-action';
 
@@ -14,8 +14,6 @@ const errorFields = {
   timeOrder: 'endsAt',
 } as const;
 
-const emptyValues: TimeBlockFormState['values'] = { practitionerId: '', startsAt: '', endsAt: '', reason: '' };
-
 export function TimeBlockForm({
   practitioners,
   timeZone,
@@ -26,12 +24,7 @@ export function TimeBlockForm({
   maxReasonLength: number;
 }) {
   const [state, action, pending] = useActionState(saveTimeBlockAction, null);
-  const [draft, setDraft] = useState<TimeBlockFormState['values'] | null>(null);
-  const values = draft ?? state?.values ?? emptyValues;
-  const changeField =
-    (field: keyof TimeBlockFormState['values']) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-      setDraft({ ...values, [field]: event.currentTarget.value });
-    };
+  const values = state?.values;
   const errorField = state ? errorFields[state.error] : undefined;
   const errorFor = (field: keyof TimeBlockFormState['values']) =>
     state && errorField === field ? (
@@ -44,16 +37,23 @@ export function TimeBlockForm({
     'aria-describedby': errorField === field ? 'time-block-error' : undefined,
   });
 
+  // React resets the form after an action returns validation errors. The
+  // successful redirect replaces the form, so preserve entries on a reset.
   const form = practitioners.length ? (
-    <form action={action} aria-busy={pending} className="space-y-4 pb-4" data-testid="time-block-form">
+    <form
+      action={action}
+      onReset={(event) => event.preventDefault()}
+      aria-busy={pending}
+      className="space-y-4 pb-4"
+      data-testid="time-block-form"
+    >
       <p id="time-block-time-zone">Enter start and end times in the clinic’s time zone ({timeZone}).</p>
       <div>
         <label>
           Physiotherapist
           <select
             name="practitionerId"
-            value={values.practitionerId}
-            onChange={changeField('practitionerId')}
+            defaultValue={values?.practitionerId ?? ''}
             required
             className="min-h-11"
             data-testid="time-block-practitioner"
@@ -78,8 +78,7 @@ export function TimeBlockForm({
             <input
               type="datetime-local"
               name="startsAt"
-              value={values.startsAt}
-              onChange={changeField('startsAt')}
+              defaultValue={values?.startsAt}
               required
               className="min-h-11 min-w-0"
               data-testid="time-block-start"
@@ -97,8 +96,7 @@ export function TimeBlockForm({
             <input
               type="datetime-local"
               name="endsAt"
-              value={values.endsAt}
-              onChange={changeField('endsAt')}
+              defaultValue={values?.endsAt}
               required
               className="min-h-11 min-w-0"
               data-testid="time-block-end"
@@ -116,8 +114,7 @@ export function TimeBlockForm({
           Reason (optional)
           <input
             name="reason"
-            value={values.reason}
-            onChange={changeField('reason')}
+            defaultValue={values?.reason}
             maxLength={maxReasonLength}
             className="min-h-11"
             data-testid="time-block-reason"
