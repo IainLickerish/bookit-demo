@@ -1,10 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 28). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 30). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Checking · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Assign a verifier for c56675f (owner: the engineering lead)
+**Next action:** Verify c56675f (owner: Dana (developer))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -33,6 +33,7 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 |---|---|---|---|---|---|
 | A-BK-128-1 | implement | Dana (developer) (person; claude-code, native seat) | superseded | sr-1:e50c54deb91e |  |
 | A-BK-128-2 | implement | Raj (developer, reviews) (person; codex, native seat) | candidate_ready · continues branch BK-128-session-wording @ bc482d2 | sr-1:e50c54deb91e |  |
+| A-BK-128-3 | verify | Dana (developer) (person) | offered | sr-1:e50c54deb91e | c56675f |
 
 ## Scope questions
 - Q-1 from Dana (developer) to Iain (founder) (2026-12-08): The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?
@@ -82,3 +83,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 26 | 2026-12-08 21:59 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 27 | 2026-12-08 22:01 | Raj (developer, reviews) | Candidate c56675f submitted (iainlickerish/bookit-demo#129) |
 | 28 | 2026-12-08 22:01 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 29 | 2026-12-08 22:01 | Lee (lead engineer) | A-BK-128-3: verify offered to github:dana-bookit (person) |
+| 30 | 2026-12-08 22:01 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
