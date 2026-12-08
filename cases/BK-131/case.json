@@ -1,0 +1,87 @@
+{
+  "schema": "starterpack/case/0.1",
+  "case_id": "BK-131",
+  "version": 3,
+  "state": "new",
+  "closed_reason": null,
+  "flags": {
+    "blocked": null,
+    "awaiting_customer": false,
+    "reassessment_suggested": false
+  },
+  "request": {
+    "title": "Let staff block a physiotherapist's time",
+    "customer_words": "When Priya is on a course or off sick we have to phone every client who booked into her empty afternoon. We want to block her time in BookIt so nobody can book it.",
+    "source_ref": "clinic-manager:email-2026-12-08",
+    "account": "Acme Physio clinic manager",
+    "access_class": "team"
+  },
+  "success_example": "Staff block a physiotherapist's afternoon and no client can book a session in it.",
+  "decision_owner": "github:IainLickerish",
+  "next_action": {
+    "text": "Understand how often this happens",
+    "owner": "github:IainLickerish",
+    "due": null
+  },
+  "work_class": null,
+  "fast_path": false,
+  "evidence": [],
+  "proposals": [],
+  "decisions": [],
+  "experiments": [],
+  "dependencies": [],
+  "escalation": null,
+  "scope_revisions": [],
+  "pending_scope_draft": null,
+  "assignments": [],
+  "candidates": [],
+  "verifications": [],
+  "releases": [],
+  "observations": [],
+  "closures": [],
+  "intents": [
+    {
+      "intent_id": "I-01M9BVSYF4NDRYT8YX6YR9EK2B",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwQFM9Q",
+      "created_at": "2026-12-08T22:18:52.261Z",
+      "confirmed_at": "2026-12-08T22:18:52.896Z"
+    }
+  ],
+  "ai_use": {
+    "sessions": [],
+    "pr_activity": []
+  },
+  "external_refs": {
+    "github_node_id": "I_kwDOVUdXUM8AAAABmjhJYw",
+    "github_issue": "131"
+  },
+  "created_at": "2026-12-08T22:18:50.982Z",
+  "updated_at": "2026-12-08T22:18:52.896Z",
+  "last_substantive_at": "2026-12-08T22:18:50.982Z",
+  "history": [
+    {
+      "version": 1,
+      "type": "intake",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T22:18:50.982Z",
+      "summary": "Opened from clinic-manager:email-2026-12-08: \"When Priya is on a course or off sick we have to phone every client who booked into her empty afternoon. We want to blo…\""
+    },
+    {
+      "version": 2,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:18:52.261Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
+    },
+    {
+      "version": 3,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T22:18:52.896Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQFM9Q)"
+    }
+  ]
+}
