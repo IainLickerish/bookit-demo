@@ -50143,11 +50143,26 @@ var OBSERVED_WORDS = {
 var MISSING_HINTS = [
   ["a reproducible example", "example: what to do to see the problem"],
   ["a success example", 'success: what "fixed" looks like'],
-  ["a reason", "reason: why"],
+  ["the alternative considered", "alternative: what else you could do"],
   ["a success measure", "measure: how you will know"],
+  ["a learning question or a baseline", "question: what you want to learn"],
+  ["a review date or review trigger", "review: YYYY-MM-DD"],
   ["a reopening condition", "reopen-when: what would bring it back"],
-  ["a review date", "review: YYYY-MM-DD"]
+  ["a review date", "review: YYYY-MM-DD"],
+  ["the work this displaces", "displaces: what waits because of this"],
+  ["a reason", "reason: why"],
+  ["the date of the observation", "on: YYYY-MM-DD"],
+  ["what is missing", "missing: what you still need to know"]
 ];
+function missingHints(message) {
+  let rest = message;
+  const out = [];
+  for (const [label, key] of MISSING_HINTS) if (rest.includes(label)) {
+    out.push(key);
+    rest = rest.split(label).join("");
+  }
+  return out;
+}
 var KEYS = {
   reason: "reason",
   alternative: "alternative",
@@ -50508,8 +50523,8 @@ Record: ${record}`);
       await reply(r.case, issue2.number, `Recorded. ${summarise(r.case)}`);
       await upstream(r.case, r.event);
     } else if (r.status === "rejected") {
-      const hints = MISSING_HINTS.filter(([label]) => r.rejection.message.includes(label)).map(([, key]) => `\`${key}\``);
-      const how = hints.length ? ` Comment again with ${hints.join(" and ")}, for example \`/${(comment.body ?? "").trim().split(/\s+/).slice(0, 2).join(" ").replace(/^\//, "")} ${hints[0].slice(1, -1)}\`.` : "";
+      const hints = missingHints(r.rejection.message).map((key) => `\`${key}\``);
+      const how = hints.length ? ` Comment again with ${hints.length > 1 ? `${hints.slice(0, -1).join(", ")} and ${hints.at(-1)}` : hints[0]}, for example \`/${(comment.body ?? "").trim().split(/\s+/).slice(0, 2).join(" ").replace(/^\//, "")} ${hints[0].slice(1, -1)}\`.` : "";
       await reply(c, issue2.number, `Not recorded: ${r.rejection.message}${how}`);
     }
     return { action: "comment", case_id: c.case_id, result: r.status, message: r.status === "rejected" ? r.rejection.message : void 0 };
