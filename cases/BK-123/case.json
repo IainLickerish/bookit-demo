@@ -1,13 +1,13 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 6,
+  "version": 7,
   "state": "decided",
   "closed_reason": null,
   "flags": {
     "blocked": null,
     "awaiting_customer": false,
-    "reassessment_suggested": false
+    "reassessment_suggested": true
   },
   "request": {
     "title": "Bookings download fails when a client name has an accent",
@@ -24,7 +24,21 @@
   },
   "work_class": "fix",
   "fast_path": true,
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "E-1",
+      "direction": "for",
+      "summary": "Accountant emailed asking for the missing weekly file",
+      "source_ref": "email:accountant-2026-12-08",
+      "account": null,
+      "access_class": "team",
+      "excerpt": null,
+      "added_by": "github:mo-bookit",
+      "added_at": "2026-12-08T21:35:32.358Z",
+      "kind": "evidence",
+      "status": "confirmed"
+    }
+  ],
   "proposals": [],
   "decisions": [
     {
@@ -84,8 +98,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:35:05.978Z",
-  "last_substantive_at": "2026-12-08T21:35:02.537Z",
+  "updated_at": "2026-12-08T21:35:32.358Z",
+  "last_substantive_at": "2026-12-08T21:35:32.358Z",
   "history": [
     {
       "version": 1,
@@ -128,6 +142,16 @@
       "actor": "system:github",
       "at": "2026-12-08T21:35:05.978Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPDgug)"
+    },
+    {
+      "version": 7,
+      "type": "add_evidence",
+      "actor": "github:mo-bookit",
+      "at": "2026-12-08T21:35:32.358Z",
+      "summary": "Evidence E-1 (for): Accountant emailed asking for the missing weekly file",
+      "refs": [
+        "E-1"
+      ]
     }
   ]
 }
