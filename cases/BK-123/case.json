@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 3,
-  "state": "new",
+  "version": 6,
+  "state": "decided",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,15 +19,31 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Decide whether to fix now",
-    "owner": "github:IainLickerish",
-    "due": null
+    "text": "Approve the scope (examples, behaviour to keep, exclusions)",
+    "owner": "github:IainLickerish"
   },
-  "work_class": null,
-  "fast_path": false,
+  "work_class": "fix",
+  "fast_path": true,
   "evidence": [],
   "proposals": [],
-  "decisions": [],
+  "decisions": [
+    {
+      "id": "D-1",
+      "option": "fix",
+      "reason": "the front desk can't send the weekly bookings to the accountant",
+      "alternative": null,
+      "success_measure": null,
+      "displaced_work": null,
+      "reopening_condition": null,
+      "review_date": null,
+      "fast_path": true,
+      "decided_by": "github:IainLickerish",
+      "decided_at": "2026-12-08T21:35:02.537Z",
+      "status": "current",
+      "evidence_seen": [],
+      "reproducible_example": "a week with a booking for Zoë Brontë"
+    }
+  ],
   "experiments": [],
   "dependencies": [],
   "escalation": null,
@@ -48,6 +64,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwPC4ZQ",
       "created_at": "2026-12-08T21:34:39.686Z",
       "confirmed_at": "2026-12-08T21:34:40.345Z"
+    },
+    {
+      "intent_id": "I-01M9BS9RD35REYHS6R0X9XCRK2",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#123",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPDgug",
+      "created_at": "2026-12-08T21:35:04.612Z",
+      "confirmed_at": "2026-12-08T21:35:05.978Z"
     }
   ],
   "ai_use": {
@@ -59,8 +84,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:34:40.345Z",
-  "last_substantive_at": "2026-12-08T21:34:39.235Z",
+  "updated_at": "2026-12-08T21:35:05.978Z",
+  "last_substantive_at": "2026-12-08T21:35:02.537Z",
   "history": [
     {
       "version": 1,
@@ -82,6 +107,27 @@
       "actor": "system:github",
       "at": "2026-12-08T21:34:40.345Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPC4ZQ)"
+    },
+    {
+      "version": 4,
+      "type": "decide",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T21:35:02.537Z",
+      "summary": "Decided: fix (fix fast path; understanding skipped). the front desk can't send the weekly bookings to the accountant"
+    },
+    {
+      "version": 5,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:35:04.612Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#123"
+    },
+    {
+      "version": 6,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:35:05.978Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPDgug)"
     }
   ]
 }
