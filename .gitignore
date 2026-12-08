@@ -1,0 +1,4 @@
+pack.config.yaml
+cases/*/.lock
+.pack/locks/
+.pack/doctor-probe
