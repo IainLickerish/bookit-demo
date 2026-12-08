@@ -1,6 +1,6 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 19). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 21). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Shaped · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
@@ -35,7 +35,7 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 - Approved by Iain (founder) on 2026-12-08
 
 ## Route
-Software factory under the mixed policy (bookit-routes-1, rule mixed-eligible): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory.
+Engineering team under the mixed policy (bookit-routes-1, rule override (policy: mixed-eligible)): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden.. Overridden by Lee (lead engineer): late-cancel records drive fees; a person should own this one
 
 ## Customer outcome
 - Not released yet.
@@ -62,3 +62,5 @@ Software factory under the mixed policy (bookit-routes-1, rule mixed-eligible): 
 | 17 | 2026-12-08 21:49 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPZX5A) |
 | 18 | 2026-12-08 21:49 | Lee (lead engineer) | Route: software factory (mixed policy, rule mixed-eligible): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. |
 | 19 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 20 | 2026-12-08 21:49 | Lee (lead engineer) | Route: engineering team (mixed policy, rule override (policy: mixed-eligible), overridden by github:lee-bookit: late-cancel records drive fees; a person should own this one): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden. |
+| 21 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
