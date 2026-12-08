@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-125",
-  "version": 17,
+  "version": 19,
   "state": "shaped",
   "closed_reason": null,
   "flags": {
@@ -177,6 +177,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwPZX5A",
       "created_at": "2026-12-08T21:49:34.588Z",
       "confirmed_at": "2026-12-08T21:49:35.226Z"
+    },
+    {
+      "intent_id": "I-01M9BT4SZVV4T69HWZS1G4ESDV",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#125",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:49:50.972Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -188,8 +197,8 @@
     "github_issue": "125"
   },
   "created_at": "2026-12-08T21:40:56.939Z",
-  "updated_at": "2026-12-08T21:49:35.226Z",
-  "last_substantive_at": "2026-12-08T21:49:31.402Z",
+  "updated_at": "2026-12-08T21:49:50.972Z",
+  "last_substantive_at": "2026-12-08T21:49:50.958Z",
   "history": [
     {
       "version": 1,
@@ -315,6 +324,30 @@
       "actor": "system:github",
       "at": "2026-12-08T21:49:35.226Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPZX5A)"
+    },
+    {
+      "version": 18,
+      "type": "route_selected",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:49:50.958Z",
+      "summary": "Route: software factory (mixed policy, rule mixed-eligible): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory."
+    },
+    {
+      "version": 19,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:49:50.972Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
     }
-  ]
+  ],
+  "routing": {
+    "route": "factory",
+    "policy": "mixed",
+    "policy_version": "bookit-routes-1",
+    "reason": "A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory.",
+    "rule": "mixed-eligible",
+    "override": null,
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-08T21:49:50.958Z"
+  }
 }

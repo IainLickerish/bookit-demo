@@ -1,6 +1,6 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 17). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 19). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Shaped · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
@@ -34,6 +34,9 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 - Not included: charging the late fee; changing the late-cancellation window setting
 - Approved by Iain (founder) on 2026-12-08
 
+## Route
+Software factory under the mixed policy (bookit-routes-1, rule mixed-eligible): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory.
+
 ## Customer outcome
 - Not released yet.
 
@@ -57,3 +60,5 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 | 15 | 2026-12-08 21:49 | Iain (founder) | Scope sr-1:3c78fb8f9833 approved (3 examples) |
 | 16 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 17 | 2026-12-08 21:49 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPZX5A) |
+| 18 | 2026-12-08 21:49 | Lee (lead engineer) | Route: software factory (mixed policy, rule mixed-eligible): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. |
+| 19 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
