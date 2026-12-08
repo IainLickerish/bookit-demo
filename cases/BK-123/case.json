@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 14,
+  "version": 15,
   "state": "checking",
   "closed_reason": null,
   "flags": {
@@ -19,8 +19,8 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Assign a verifier for bcc40fe",
-    "owner": "role:engineering_lead"
+    "text": "Verify bcc40fe",
+    "owner": "github:raj-bookit"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -137,6 +137,41 @@
         "selected_by": "github:lee-bookit",
         "selected_at": "2026-12-08T21:36:15.876Z"
       }
+    },
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-BK-123-2",
+      "case_id": "BK-123",
+      "step": "verify",
+      "executor": {
+        "type": "person",
+        "id": "github:raj-bookit"
+      },
+      "scope_revision": "sr-1:6e1787a7fc7a",
+      "base_revision": null,
+      "candidate_revision": "bcc40fe5dfeaca528043c0e64ae6ee47b09d205c",
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [],
+        "time_box_hours": null,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": null,
+      "status": "offered",
+      "route": {
+        "route": "factory",
+        "policy": "mixed",
+        "policy_version": "bookit-routes-1",
+        "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden.",
+        "rule": "override (policy: outside-approved-surface)",
+        "override": {
+          "by": "github:lee-bookit",
+          "reason": "The factory already has a reviewed candidate (PR #120); export code is low risk and has tests"
+        },
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-08T21:36:15.876Z"
+      }
     }
   ],
   "candidates": [
@@ -195,8 +230,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:36:27.919Z",
-  "last_substantive_at": "2026-12-08T21:36:27.919Z",
+  "updated_at": "2026-12-08T21:37:16.769Z",
+  "last_substantive_at": "2026-12-08T21:37:16.769Z",
   "history": [
     {
       "version": 1,
@@ -298,6 +333,13 @@
       "actor": "factory:iain-software-factory",
       "at": "2026-12-08T21:36:27.919Z",
       "summary": "Candidate bcc40fe submitted (IainLickerish/bookit-demo#120)"
+    },
+    {
+      "version": 15,
+      "type": "dispatch",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:37:16.769Z",
+      "summary": "A-BK-123-2: verify offered to github:raj-bookit (person)"
     }
   ],
   "routing": {
