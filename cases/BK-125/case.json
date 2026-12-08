@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-125",
-  "version": 37,
+  "version": 49,
   "state": "live",
   "closed_reason": null,
   "flags": {
@@ -369,91 +369,100 @@
       "intent_id": "I-01M9BT4SZVV4T69HWZS1G4ESDV",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhAEQ",
       "created_at": "2026-12-08T21:49:50.972Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:45.616Z"
     },
     {
       "intent_id": "I-01M9BT521FN65AAATGHXDAAXZB",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhCnQ",
       "created_at": "2026-12-08T21:49:59.217Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:47.423Z"
     },
     {
       "intent_id": "I-01M9BT59VGDTZ8PZBH6W625W2C",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhE3Q",
       "created_at": "2026-12-08T21:50:07.217Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:48.509Z"
     },
     {
       "intent_id": "I-01M9BT9966Y5QG8Q48GCN94CJJ",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhHEg",
       "created_at": "2026-12-08T21:52:17.608Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:50.279Z"
     },
     {
       "intent_id": "I-01M9BT9P3S2WSFA8QJGK6XTFJ1",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhJjQ",
       "created_at": "2026-12-08T21:52:30.843Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:51.533Z"
     },
     {
       "intent_id": "I-01M9BTAQFY34819EXRAEKJ808W",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhLhQ",
       "created_at": "2026-12-08T21:53:05.024Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:52.747Z"
     },
     {
       "intent_id": "I-01M9BTBR38YVC7M2HYK8KV56EY",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhNdg",
       "created_at": "2026-12-08T21:53:38.410Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:53.884Z"
     },
     {
       "intent_id": "I-01M9BTC6FMCFMBX1BC9P5S3XFD",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhPgQ",
       "created_at": "2026-12-08T21:53:53.141Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:55.356Z"
     },
     {
       "intent_id": "I-01M9BTD1H7M861F0B369NF1J9X",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhSCA",
       "created_at": "2026-12-08T21:54:20.841Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:57.146Z"
     },
     {
       "intent_id": "I-01M9BTD8XRQZFCZC7YF2K2YYX4",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#125",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPhU4Q",
       "created_at": "2026-12-08T21:54:28.411Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:54:58.474Z"
+    },
+    {
+      "intent_id": "I-01M9BTDQDQHDH4R4PGW7KTM2A9",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#125",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPg-Ew",
+      "created_at": "2026-12-08T21:54:43.261Z",
+      "confirmed_at": "2026-12-08T21:54:44.223Z"
     }
   ],
   "ai_use": {
@@ -478,7 +487,7 @@
     "github_issue": "125"
   },
   "created_at": "2026-12-08T21:40:56.939Z",
-  "updated_at": "2026-12-08T21:54:28.411Z",
+  "updated_at": "2026-12-08T21:54:58.474Z",
   "last_substantive_at": "2026-12-08T21:54:28.385Z",
   "history": [
     {
@@ -745,6 +754,90 @@
       "actor": "system:github",
       "at": "2026-12-08T21:54:28.411Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
+    },
+    {
+      "version": 38,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:43.261Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
+    },
+    {
+      "version": 39,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:44.223Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPg-Ew)"
+    },
+    {
+      "version": 40,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:45.616Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhAEQ)"
+    },
+    {
+      "version": 41,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:47.423Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhCnQ)"
+    },
+    {
+      "version": 42,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:48.509Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhE3Q)"
+    },
+    {
+      "version": 43,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:50.279Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhHEg)"
+    },
+    {
+      "version": 44,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:51.533Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhJjQ)"
+    },
+    {
+      "version": 45,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:52.747Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhLhQ)"
+    },
+    {
+      "version": 46,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:53.884Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhNdg)"
+    },
+    {
+      "version": 47,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:55.356Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhPgQ)"
+    },
+    {
+      "version": 48,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:57.146Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhSCA)"
+    },
+    {
+      "version": 49,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:54:58.474Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhU4Q)"
     }
   ],
   "routing": {

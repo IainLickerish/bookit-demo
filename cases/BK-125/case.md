@@ -1,6 +1,6 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 37). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 49). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Live, checking with customer · **Work class:** fix (fix fast path)
 **Flags:** waiting for customer confirmation
@@ -101,3 +101,15 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 | 35 | 2026-12-08 21:54 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 36 | 2026-12-08 21:54 | Lee (lead engineer) | Released 1d95c50 to rehearsal demo copy (branch BK-125-late-cancellations, not merged) (released commit equals verified commit 1d95c50) |
 | 37 | 2026-12-08 21:54 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 38 | 2026-12-08 21:54 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 39 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPg-Ew) |
+| 40 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhAEQ) |
+| 41 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhCnQ) |
+| 42 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhE3Q) |
+| 43 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhHEg) |
+| 44 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhJjQ) |
+| 45 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhLhQ) |
+| 46 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhNdg) |
+| 47 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhPgQ) |
+| 48 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhSCA) |
+| 49 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhU4Q) |
