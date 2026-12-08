@@ -1,6 +1,6 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 9). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 11). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Shaped · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
@@ -28,6 +28,9 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 - Not included: renaming database tables or code identifiers
 - Approved by Iain (founder) on 2026-12-08
 
+## Route
+Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team.
+
 ## Customer outcome
 - Not released yet.
 
@@ -43,3 +46,5 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 | 7 | 2026-12-08 21:57 | Iain (founder) | Scope sr-1:e50c54deb91e approved (3 examples) |
 | 8 | 2026-12-08 21:57 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 9 | 2026-12-08 21:57 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPlrtw) |
+| 10 | 2026-12-08 21:58 | Lee (lead engineer) | Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team. |
+| 11 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
