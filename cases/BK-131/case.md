@@ -1,6 +1,6 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 37). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 38). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** In progress · **Work class:** improvement
 **Decision owner:** Iain (founder)
@@ -88,3 +88,4 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 | 35 | 2026-12-08 22:26 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQQjTA) |
 | 36 | 2026-12-08 22:27 | Lee (lead engineer) | A-BK-131-1: experiment offered to github:mo-bookit (person) |
 | 37 | 2026-12-08 22:27 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 38 | 2026-12-08 22:27 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQRPfg) |

@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 37,
+  "version": 38,
   "state": "in_progress",
   "closed_reason": null,
   "flags": {
@@ -312,10 +312,10 @@
       "intent_id": "I-01M9BW8VVTTH2RAR31WW1KHYAA",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#131",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwQRPfg",
       "created_at": "2026-12-08T22:27:01.116Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T22:27:18.032Z"
     }
   ],
   "ai_use": {
@@ -327,7 +327,7 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:27:01.116Z",
+  "updated_at": "2026-12-08T22:27:18.032Z",
   "last_substantive_at": "2026-12-08T22:27:01.092Z",
   "history": [
     {
@@ -609,6 +609,13 @@
       "actor": "system:github",
       "at": "2026-12-08T22:27:01.116Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
+    },
+    {
+      "version": 38,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T22:27:18.032Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQRPfg)"
     }
   ]
 }
