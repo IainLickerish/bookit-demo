@@ -1,11 +1,11 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 7). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 10). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Decided · **Work class:** fix (fix fast path)
+**State:** Shaped · **Work class:** fix (fix fast path)
 **Flags:** reassessment suggested
 **Decision owner:** Iain (founder)
-**Next action:** Approve the scope (examples, behaviour to keep, exclusions) (owner: Iain (founder))
+**Next action:** Assign the work (owner: the engineering lead)
 **Linked to:** GitHub issue #123
 
 ## Request
@@ -25,6 +25,15 @@ Source: front-desk:call-2026-12-08 · Account: Acme Physio front desk
 
 - E-1 [for] Accountant emailed asking for the missing weekly file (email:accountant-2026-12-08, account unknown)
 
+## Scope
+### sr-1:6e1787a7fc7a (ex-1) (current)
+- Example "accented name": input `A week with a booking for Zoë Brontë` → The download works and shows Zoë Brontë exactly as on screen
+- Example "other alphabets": input `A booking for Siobhán Ó Briain and one for Дмитрий` → Both names appear as on screen
+- Example "plain names unchanged": input `A week with only plain ASCII names` → Same file as today
+- Keep: only clinic staff can download; formula neutralisation for names starting with = + - @
+- Not included: other export formats
+- Approved by Iain (founder) on 2026-12-08
+
 ## Customer outcome
 - Not released yet.
 
@@ -38,3 +47,6 @@ Source: front-desk:call-2026-12-08 · Account: Acme Physio front desk
 | 5 | 2026-12-08 21:35 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
 | 6 | 2026-12-08 21:35 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPDgug) |
 | 7 | 2026-12-08 21:35 | Mo (clinic front desk) | Evidence E-1 (for): Accountant emailed asking for the missing weekly file |
+| 8 | 2026-12-08 21:35 | Iain (founder) | Scope sr-1:6e1787a7fc7a approved (3 examples) |
+| 9 | 2026-12-08 21:35 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
+| 10 | 2026-12-08 21:35 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPExnA) |

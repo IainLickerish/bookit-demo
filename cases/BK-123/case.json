@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 7,
-  "state": "decided",
+  "version": 10,
+  "state": "shaped",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Approve the scope (examples, behaviour to keep, exclusions)",
-    "owner": "github:IainLickerish"
+    "text": "Assign the work",
+    "owner": "role:engineering_lead"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -61,7 +61,42 @@
   "experiments": [],
   "dependencies": [],
   "escalation": null,
-  "scope_revisions": [],
+  "scope_revisions": [
+    {
+      "id": "sr-1:6e1787a7fc7a",
+      "examples_version": "ex-1",
+      "content": {
+        "examples": [
+          {
+            "name": "accented name",
+            "input": "A week with a booking for Zoë Brontë",
+            "expected": "The download works and shows Zoë Brontë exactly as on screen"
+          },
+          {
+            "name": "other alphabets",
+            "input": "A booking for Siobhán Ó Briain and one for Дмитрий",
+            "expected": "Both names appear as on screen"
+          },
+          {
+            "name": "plain names unchanged",
+            "input": "A week with only plain ASCII names",
+            "expected": "Same file as today"
+          }
+        ],
+        "preserve": [
+          "only clinic staff can download",
+          "formula neutralisation for names starting with = + - @"
+        ],
+        "exclusions": [
+          "other export formats"
+        ]
+      },
+      "drafted_by": null,
+      "approved_by": "github:IainLickerish",
+      "approved_at": "2026-12-08T21:35:52.223Z",
+      "status": "current"
+    }
+  ],
   "pending_scope_draft": null,
   "assignments": [],
   "candidates": [],
@@ -87,6 +122,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwPDgug",
       "created_at": "2026-12-08T21:35:04.612Z",
       "confirmed_at": "2026-12-08T21:35:05.978Z"
+    },
+    {
+      "intent_id": "I-01M9BSB8WVPJJ5XRPSDX0B0C02",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#123",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPExnA",
+      "created_at": "2026-12-08T21:35:54.268Z",
+      "confirmed_at": "2026-12-08T21:35:54.929Z"
     }
   ],
   "ai_use": {
@@ -98,8 +142,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:35:32.358Z",
-  "last_substantive_at": "2026-12-08T21:35:32.358Z",
+  "updated_at": "2026-12-08T21:35:54.929Z",
+  "last_substantive_at": "2026-12-08T21:35:52.223Z",
   "history": [
     {
       "version": 1,
@@ -152,6 +196,27 @@
       "refs": [
         "E-1"
       ]
+    },
+    {
+      "version": 8,
+      "type": "approve_scope",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T21:35:52.223Z",
+      "summary": "Scope sr-1:6e1787a7fc7a approved (3 examples)"
+    },
+    {
+      "version": 9,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:35:54.268Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#123"
+    },
+    {
+      "version": 10,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:35:54.929Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPExnA)"
     }
   ]
 }
