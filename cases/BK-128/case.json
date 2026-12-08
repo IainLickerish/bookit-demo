@@ -1,14 +1,11 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 17,
+  "version": 24,
   "state": "in_progress",
   "closed_reason": null,
   "flags": {
-    "blocked": {
-      "waits_on": "github:IainLickerish",
-      "reason": "Scope question Q-1: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?"
-    },
+    "blocked": null,
     "awaiting_customer": false,
     "reassessment_suggested": false
   },
@@ -22,9 +19,8 @@
   "success_example": "Every page and email a client sees says \"session\", never \"appointment\".",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Answer scope question Q-1: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?",
-    "owner": "github:IainLickerish",
-    "due": null
+    "text": "Deliver a candidate change",
+    "owner": "github:dana-bookit"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -172,37 +168,46 @@
       "intent_id": "I-01M9BTKWYWVV91FA7VVJA3Q6CP",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#128",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPnYIg",
       "created_at": "2026-12-08T21:58:05.534Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:59:03.144Z"
     },
     {
       "intent_id": "I-01M9BTM0JDKMQXG4HAESSMFB3T",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#128",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPnZyw",
       "created_at": "2026-12-08T21:58:09.230Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:59:04.042Z"
     },
     {
       "intent_id": "I-01M9BTMJZ2KPWHJRM19FZ63E7V",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#128",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPnbmQ",
       "created_at": "2026-12-08T21:58:28.067Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:59:05.369Z"
     },
     {
       "intent_id": "I-01M9BTN0Q7QRDEPY6JQ2C7PJ2E",
       "action": "comment",
       "target": "IainLickerish/bookit-demo#128",
-      "status": "pending",
-      "external_id": null,
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPndQA",
       "created_at": "2026-12-08T21:58:42.153Z",
-      "confirmed_at": null
+      "confirmed_at": "2026-12-08T21:59:06.418Z"
+    },
+    {
+      "intent_id": "I-01M9BTNKC9MW1K2SN7RW9NQWVB",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPnWhA",
+      "created_at": "2026-12-08T21:59:01.259Z",
+      "confirmed_at": "2026-12-08T21:59:01.871Z"
     }
   ],
   "ai_use": {
@@ -214,8 +219,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T21:58:42.153Z",
-  "last_substantive_at": "2026-12-08T21:58:42.130Z",
+  "updated_at": "2026-12-08T21:59:06.418Z",
+  "last_substantive_at": "2026-12-08T21:58:58.726Z",
   "history": [
     {
       "version": 1,
@@ -335,6 +340,55 @@
       "actor": "system:github",
       "at": "2026-12-08T21:58:42.153Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
+    },
+    {
+      "version": 18,
+      "type": "answer_upstream",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T21:58:58.726Z",
+      "summary": "Q-1 answered by github:IainLickerish: Only the words inside. Keep file names and links as they are."
+    },
+    {
+      "version": 19,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:01.259Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
+    },
+    {
+      "version": 20,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:01.871Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnWhA)"
+    },
+    {
+      "version": 21,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:03.144Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnYIg)"
+    },
+    {
+      "version": 22,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:04.042Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnZyw)"
+    },
+    {
+      "version": 23,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:05.369Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnbmQ)"
+    },
+    {
+      "version": 24,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:06.418Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPndQA)"
     }
   ],
   "routing": {
@@ -356,10 +410,11 @@
       "to": "github:IainLickerish",
       "stage": "decision",
       "destination": null,
-      "status": "open",
-      "answer": null,
-      "answered_by": null,
-      "answered_at": null
+      "status": "answered",
+      "answer": "Only the words inside. Keep file names and links as they are.",
+      "answered_by": "github:IainLickerish",
+      "answered_at": "2026-12-08T21:58:58.726Z",
+      "changes_scope": false
     }
   ]
 }

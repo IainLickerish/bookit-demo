@@ -1,11 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 17). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 24). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** In progress · **Work class:** fix (fix fast path)
-**Flags:** blocked (waiting on Iain (founder): Scope question Q-1: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?)
 **Decision owner:** Iain (founder)
-**Next action:** Answer scope question Q-1: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside? (owner: Iain (founder))
+**Next action:** Deliver a candidate change (owner: Dana (developer))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -36,7 +35,7 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 
 ## Scope questions
 - Q-1 from Dana (developer) to Iain (founder) (2026-12-08): The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?
-  - Waiting for an answer
+  - Answered by Iain (founder) on 2026-12-08: Only the words inside. Keep file names and links as they are.
 
 ## Route
 Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team.
@@ -64,3 +63,10 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 15 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 16 | 2026-12-08 21:58 | Dana (developer) | Scope question Q-1 sent to github:IainLickerish: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside? |
 | 17 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 18 | 2026-12-08 21:58 | Iain (founder) | Q-1 answered by github:IainLickerish: Only the words inside. Keep file names and links as they are. |
+| 19 | 2026-12-08 21:59 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 20 | 2026-12-08 21:59 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnWhA) |
+| 21 | 2026-12-08 21:59 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnYIg) |
+| 22 | 2026-12-08 21:59 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnZyw) |
+| 23 | 2026-12-08 21:59 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPnbmQ) |
+| 24 | 2026-12-08 21:59 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPndQA) |
