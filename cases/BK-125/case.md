@@ -1,10 +1,10 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 14). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 17). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Decided · **Work class:** fix (fix fast path)
+**State:** Shaped · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Approve the scope (examples, behaviour to keep, exclusions) (owner: Iain (founder))
+**Next action:** Assign the work (owner: the engineering lead)
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -24,6 +24,15 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 
 - E-1 [for] Second client: late cancel not shown, slot still blocked (front-desk:call-2026-12-08-3, account unknown)
 - E-2 [for] Same call, logged again by the other receptionist (front-desk:call-2026-12-08-3, account unknown) *(repeat of E-1)* (same source ID)
+
+## Scope
+### sr-1:3c78fb8f9833 (ex-1) (current)
+- Example "late cancel is recorded": input `A client cancels a session that starts in 3 hours (late window is 24 hours)` → Their list shows it as Cancelled (late); staff bookings and the export mark it late
+- Example "time is freed": input `After that late cancellation, another client opens the same day` → The same time can be booked
+- Example "on-time cancel unchanged": input `A client cancels a session three days ahead` → Shows Cancelled, not late, exactly as today
+- Keep: a client can only cancel their own bookings; cancelling twice is refused
+- Not included: charging the late fee; changing the late-cancellation window setting
+- Approved by Iain (founder) on 2026-12-08
 
 ## Customer outcome
 - Not released yet.
@@ -45,3 +54,6 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 | 12 | 2026-12-08 21:48 | Iain (founder) | Decided: fix (fix fast path; understanding skipped). late-cancel fees are real money and the blocked slot loses a booking |
 | 13 | 2026-12-08 21:48 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 14 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPYdVg) |
+| 15 | 2026-12-08 21:49 | Iain (founder) | Scope sr-1:3c78fb8f9833 approved (3 examples) |
+| 16 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 17 | 2026-12-08 21:49 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPZX5A) |
