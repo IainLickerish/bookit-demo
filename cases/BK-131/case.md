@@ -1,6 +1,6 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 12). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 14). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Understanding · **Work class:** improvement
 **Decision owner:** Iain (founder)
@@ -15,10 +15,11 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 **Success looks like:** Staff block a physiotherapist's afternoon and no client can book a session in it.
 
 ## Evidence
-*2 reports for (2 distinct accounts), 0 against, no known gaps.*
+*2 reports for (2 distinct accounts), 1 against, no known gaps.*
 
 - E-1 [for] Priya off sick 3 Dec: 6 clients phoned, 2 came in anyway (front-desk:log-2026-12-03, Acme Physio front desk, 2026-12-03)
 - E-2 [for] Course day 19 Nov: manager blocked it with fake bookings under her own name (clinic-manager:email-2026-11-19, Acme Physio clinic manager, 2026-11-19)
+- E-3 [against] Only 2 absences in 3 months; phoning takes about 20 minutes each time (front-desk:log-2026-q4, Acme Physio front desk)
 
 ## Customer outcome
 - Not released yet.
@@ -38,3 +39,5 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 | 10 | 2026-12-08 22:19 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 11 | 2026-12-08 22:20 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQG9Ug) |
 | 12 | 2026-12-08 22:20 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQG-pw) |
+| 13 | 2026-12-08 22:20 | Lee (lead engineer) | Evidence E-3 (against): Only 2 absences in 3 months; phoning takes about 20 minutes each time |
+| 14 | 2026-12-08 22:20 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |

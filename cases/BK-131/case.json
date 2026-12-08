@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 12,
+  "version": 14,
   "state": "understanding",
   "closed_reason": null,
   "flags": {
@@ -52,6 +52,19 @@
       "kind": "evidence",
       "status": "confirmed",
       "occurred_on": "2026-11-19"
+    },
+    {
+      "id": "E-3",
+      "direction": "against",
+      "summary": "Only 2 absences in 3 months; phoning takes about 20 minutes each time",
+      "source_ref": "front-desk:log-2026-q4",
+      "account": "Acme Physio front desk",
+      "access_class": "team",
+      "excerpt": null,
+      "added_by": "github:lee-bookit",
+      "added_at": "2026-12-08T22:20:26.924Z",
+      "kind": "evidence",
+      "status": "confirmed"
     }
   ],
   "proposals": [],
@@ -103,6 +116,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQG-pw",
       "created_at": "2026-12-08T22:19:59.587Z",
       "confirmed_at": "2026-12-08T22:20:07.317Z"
+    },
+    {
+      "intent_id": "I-01M9BVWTXV7SNHZX7K0KDZA28Y",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:20:26.940Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -114,8 +136,8 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:20:07.317Z",
-  "last_substantive_at": "2026-12-08T22:19:59.572Z",
+  "updated_at": "2026-12-08T22:20:26.940Z",
+  "last_substantive_at": "2026-12-08T22:20:26.924Z",
   "history": [
     {
       "version": 1,
@@ -206,6 +228,23 @@
       "actor": "system:github",
       "at": "2026-12-08T22:20:07.317Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQG-pw)"
+    },
+    {
+      "version": 13,
+      "type": "add_evidence",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T22:20:26.924Z",
+      "summary": "Evidence E-3 (against): Only 2 absences in 3 months; phoning takes about 20 minutes each time",
+      "refs": [
+        "E-3"
+      ]
+    },
+    {
+      "version": 14,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:20:26.940Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
     }
   ]
 }
