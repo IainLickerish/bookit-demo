@@ -1,6 +1,6 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 3). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 5). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** New
 **Decision owner:** Iain (founder)
@@ -14,6 +14,11 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 
 **Success looks like:** A late cancellation shows as "Cancelled (late)" for the client and the clinic, and another client can book the time.
 
+## Evidence
+*1 report for (0 distinct accounts, 1 with the account unknown), 0 against, no known gaps.*
+
+- E-1 [for] Second client: late cancel not shown, slot still blocked (front-desk:call-2026-12-08-3, account unknown)
+
 ## Customer outcome
 - Not released yet.
 
@@ -23,3 +28,5 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 | 1 | 2026-12-08 21:40 | Iain (founder) | Opened from front-desk:call-2026-12-08-2: "A client cancelled tomorrow's session on the app. It vanished from her list, but the time is still blocked so nobody el…" |
 | 2 | 2026-12-08 21:40 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 3 | 2026-12-08 21:40 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPMcKQ) |
+| 4 | 2026-12-08 21:41 | Mo (clinic front desk) | Evidence E-1 (for): Second client: late cancel not shown, slot still blocked |
+| 5 | 2026-12-08 21:41 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
