@@ -1,10 +1,11 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 39). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 41). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Ready to go live · **Work class:** fix (fix fast path)
+**State:** Live, checking with customer · **Work class:** fix (fix fast path)
+**Flags:** waiting for customer confirmation
 **Decision owner:** Iain (founder)
-**Next action:** Release c56675f (owner: the release owner)
+**Next action:** Confirm with the customer that it helped (owner: Iain (founder))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -47,8 +48,11 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 - Candidate c56675f (iainlickerish/bookit-demo#129) by Raj (developer, reviews)
 - Verdict **pass** on c56675f against sr-1:e50c54deb91e/ex-1 by Lee (lead engineer)
 
+## Releases
+- R-1: c56675f to **rehearsal demo copy (branch, not merged)** on 2026-12-08 by Lee (lead engineer). released commit equals verified commit c56675f. Revert: revert PR #129
+
 ## Customer outcome
-- Not released yet.
+- Waiting for customer confirmation.
 
 ## AI use
 - Declared sessions: rehearsal-raj-1
@@ -96,3 +100,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 37 | 2026-12-08 22:17 | Lee (lead engineer) | Verdict on c56675f: pass |
 | 38 | 2026-12-08 22:17 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 39 | 2026-12-08 22:17 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQCt_g) |
+| 40 | 2026-12-08 22:17 | Lee (lead engineer) | Released c56675f to rehearsal demo copy (branch, not merged) (released commit equals verified commit c56675f) |
+| 41 | 2026-12-08 22:17 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |

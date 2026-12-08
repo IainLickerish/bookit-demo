@@ -1,12 +1,12 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 39,
-  "state": "ready",
+  "version": 41,
+  "state": "live",
   "closed_reason": null,
   "flags": {
     "blocked": null,
-    "awaiting_customer": false,
+    "awaiting_customer": true,
     "reassessment_suggested": false
   },
   "request": {
@@ -19,8 +19,8 @@
   "success_example": "Every page and email a client sees says \"session\", never \"appointment\".",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Release c56675f",
-    "owner": "role:release_owner"
+    "text": "Confirm with the customer that it helped",
+    "owner": "github:IainLickerish"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -262,7 +262,25 @@
       "status": "current"
     }
   ],
-  "releases": [],
+  "releases": [
+    {
+      "id": "R-1",
+      "released_sha": "c56675f14c22320e97f4601e9309843677b10fd6",
+      "artifact_digest": null,
+      "equivalence": {
+        "kind": "same_commit",
+        "verified_sha": "c56675f14c22320e97f4601e9309843677b10fd6",
+        "verification_id": "V-1",
+        "detail": "released commit equals verified commit c56675f"
+      },
+      "audience": "rehearsal demo copy (branch, not merged)",
+      "revert_route": "revert PR #129",
+      "released_by": "github:lee-bookit",
+      "released_at": "2026-12-08T22:17:42.647Z",
+      "status": "live",
+      "reverted_reason": null
+    }
+  ],
   "observations": [],
   "closures": [],
   "intents": [
@@ -382,6 +400,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQCt_g",
       "created_at": "2026-12-08T22:17:00.345Z",
       "confirmed_at": "2026-12-08T22:17:11.172Z"
+    },
+    {
+      "intent_id": "I-01M9BVQTG8MNVEVYB54AT6TWVG",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:17:42.666Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -406,8 +433,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T22:17:11.172Z",
-  "last_substantive_at": "2026-12-08T22:17:00.329Z",
+  "updated_at": "2026-12-08T22:17:42.666Z",
+  "last_substantive_at": "2026-12-08T22:17:42.647Z",
   "history": [
     {
       "version": 1,
@@ -681,6 +708,20 @@
       "actor": "system:github",
       "at": "2026-12-08T22:17:11.172Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQCt_g)"
+    },
+    {
+      "version": 40,
+      "type": "release",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T22:17:42.647Z",
+      "summary": "Released c56675f to rehearsal demo copy (branch, not merged) (released commit equals verified commit c56675f)"
+    },
+    {
+      "version": 41,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:17:42.666Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
     }
   ],
   "routing": {
