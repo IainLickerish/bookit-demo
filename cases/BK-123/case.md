@@ -1,11 +1,11 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 12). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 13). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Shaped · **Work class:** fix (fix fast path)
+**State:** In progress · **Work class:** fix (fix fast path)
 **Flags:** reassessment suggested
 **Decision owner:** Iain (founder)
-**Next action:** Assign the work (owner: the engineering lead)
+**Next action:** Deliver a candidate change (owner: factory:iain-software-factory)
 **Linked to:** GitHub issue #123
 
 ## Request
@@ -34,6 +34,11 @@ Source: front-desk:call-2026-12-08 · Account: Acme Physio front desk
 - Not included: other export formats
 - Approved by Iain (founder) on 2026-12-08
 
+## Assignments
+| ID | Step | Executor | Status | Scope | Candidate |
+|---|---|---|---|---|---|
+| A-BK-123-1 | implement | factory:iain-software-factory (factory) | offered | sr-1:6e1787a7fc7a |  |
+
 ## Route
 Software factory under the mixed policy (bookit-routes-1, rule override (policy: outside-approved-surface)): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden.. Overridden by Lee (lead engineer): The factory already has a reviewed candidate (PR #120); export code is low risk and has tests
 
@@ -55,3 +60,4 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 | 10 | 2026-12-08 21:35 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPExnA) |
 | 11 | 2026-12-08 21:36 | Lee (lead engineer) | Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team. |
 | 12 | 2026-12-08 21:36 | Lee (lead engineer) | Route: software factory (mixed policy, rule override (policy: outside-approved-surface), overridden by github:lee-bookit: The factory already has a reviewed candidate (PR #120); export code is low risk and has tests): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden. |
+| 13 | 2026-12-08 21:36 | Lee (lead engineer) | A-BK-123-1: implement offered to factory:iain-software-factory (factory) |

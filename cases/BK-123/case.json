@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 12,
-  "state": "shaped",
+  "version": 13,
+  "state": "in_progress",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Assign the work",
-    "owner": "role:engineering_lead"
+    "text": "Deliver a candidate change",
+    "owner": "factory:iain-software-factory"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -98,7 +98,47 @@
     }
   ],
   "pending_scope_draft": null,
-  "assignments": [],
+  "assignments": [
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-BK-123-1",
+      "case_id": "BK-123",
+      "step": "implement",
+      "executor": {
+        "type": "factory",
+        "id": "factory:iain-software-factory"
+      },
+      "scope_revision": "sr-1:6e1787a7fc7a",
+      "base_revision": null,
+      "candidate_revision": null,
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [
+          "src/server/export/**",
+          "src/server/admin/**",
+          "tests/**"
+        ],
+        "time_box_hours": null,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": null,
+      "status": "offered",
+      "route": {
+        "route": "factory",
+        "policy": "mixed",
+        "policy_version": "bookit-routes-1",
+        "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden.",
+        "rule": "override (policy: outside-approved-surface)",
+        "override": {
+          "by": "github:lee-bookit",
+          "reason": "The factory already has a reviewed candidate (PR #120); export code is low risk and has tests"
+        },
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-08T21:36:15.876Z"
+      }
+    }
+  ],
   "candidates": [],
   "verifications": [],
   "releases": [],
@@ -142,8 +182,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:36:15.876Z",
-  "last_substantive_at": "2026-12-08T21:36:15.876Z",
+  "updated_at": "2026-12-08T21:36:19.340Z",
+  "last_substantive_at": "2026-12-08T21:36:19.340Z",
   "history": [
     {
       "version": 1,
@@ -231,6 +271,13 @@
       "actor": "github:lee-bookit",
       "at": "2026-12-08T21:36:15.876Z",
       "summary": "Route: software factory (mixed policy, rule override (policy: outside-approved-surface), overridden by github:lee-bookit: The factory already has a reviewed candidate (PR #120); export code is low risk and has tests): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden."
+    },
+    {
+      "version": 13,
+      "type": "dispatch",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:36:19.340Z",
+      "summary": "A-BK-123-1: implement offered to factory:iain-software-factory (factory)"
     }
   ],
   "routing": {
