@@ -1,10 +1,10 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 21). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 23). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Shaped · **Work class:** fix (fix fast path)
+**State:** In progress · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Assign the work (owner: the engineering lead)
+**Next action:** Deliver a candidate change (owner: Dana (developer))
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -33,6 +33,11 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 - Keep: a client can only cancel their own bookings; cancelling twice is refused
 - Not included: charging the late fee; changing the late-cancellation window setting
 - Approved by Iain (founder) on 2026-12-08
+
+## Assignments
+| ID | Step | Executor | Status | Scope | Candidate |
+|---|---|---|---|---|---|
+| A-BK-125-1 | implement | Dana (developer) (person; claude-code, native seat) | offered | sr-1:3c78fb8f9833 |  |
 
 ## Route
 Engineering team under the mixed policy (bookit-routes-1, rule override (policy: mixed-eligible)): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden.. Overridden by Lee (lead engineer): late-cancel records drive fees; a person should own this one
@@ -64,3 +69,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 | 19 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 20 | 2026-12-08 21:49 | Lee (lead engineer) | Route: engineering team (mixed policy, rule override (policy: mixed-eligible), overridden by github:lee-bookit: late-cancel records drive fees; a person should own this one): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden. |
 | 21 | 2026-12-08 21:49 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 22 | 2026-12-08 21:50 | Lee (lead engineer) | A-BK-125-1: implement offered to github:dana-bookit (person) |
+| 23 | 2026-12-08 21:50 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
