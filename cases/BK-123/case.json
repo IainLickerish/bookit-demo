@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 10,
+  "version": 11,
   "state": "shaped",
   "closed_reason": null,
   "flags": {
@@ -142,8 +142,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:35:54.929Z",
-  "last_substantive_at": "2026-12-08T21:35:52.223Z",
+  "updated_at": "2026-12-08T21:36:07.668Z",
+  "last_substantive_at": "2026-12-08T21:36:07.668Z",
   "history": [
     {
       "version": 1,
@@ -217,6 +217,23 @@
       "actor": "system:github",
       "at": "2026-12-08T21:35:54.929Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPExnA)"
+    },
+    {
+      "version": 11,
+      "type": "route_selected",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:36:07.668Z",
+      "summary": "Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team."
     }
-  ]
+  ],
+  "routing": {
+    "route": "team",
+    "policy": "mixed",
+    "policy_version": "bookit-routes-1",
+    "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
+    "rule": "outside-approved-surface",
+    "override": null,
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-08T21:36:07.668Z"
+  }
 }
