@@ -1,10 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 3). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 6). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** New
+**State:** Decided · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Decide whether to fix now (owner: Iain (founder))
+**Next action:** Approve the scope (examples, behaviour to keep, exclusions) (owner: Iain (founder))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -13,6 +13,11 @@
 Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 
 **Success looks like:** Every page and email a client sees says "session", never "appointment".
+
+## Decisions
+- D-1 **fix**: clients phone the front desk to ask what the difference is (Iain (founder), 2026-12-08)
+  - Decided against evidence: none recorded
+  - Fix fast path: understanding was skipped
 
 ## Customer outcome
 - Not released yet.
@@ -23,3 +28,6 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 | 1 | 2026-12-08 21:56 | Iain (founder) | Opened from front-desk:call-2026-12-08-5: "Clients keep phoning to ask whether an "appointment" in the email is different from the "session" we booked them. The e…" |
 | 2 | 2026-12-08 21:56 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 3 | 2026-12-08 21:56 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPkThg) |
+| 4 | 2026-12-08 21:57 | Iain (founder) | Decided: fix (fix fast path; understanding skipped). clients phone the front desk to ask what the difference is |
+| 5 | 2026-12-08 21:57 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 6 | 2026-12-08 21:57 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPlEag) |

@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 3,
-  "state": "new",
+  "version": 6,
+  "state": "decided",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,15 +19,31 @@
   "success_example": "Every page and email a client sees says \"session\", never \"appointment\".",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Decide whether to fix now",
-    "owner": "github:IainLickerish",
-    "due": null
+    "text": "Approve the scope (examples, behaviour to keep, exclusions)",
+    "owner": "github:IainLickerish"
   },
-  "work_class": null,
-  "fast_path": false,
+  "work_class": "fix",
+  "fast_path": true,
   "evidence": [],
   "proposals": [],
-  "decisions": [],
+  "decisions": [
+    {
+      "id": "D-1",
+      "option": "fix",
+      "reason": "clients phone the front desk to ask what the difference is",
+      "alternative": null,
+      "success_measure": null,
+      "displaced_work": null,
+      "reopening_condition": null,
+      "review_date": null,
+      "fast_path": true,
+      "decided_by": "github:IainLickerish",
+      "decided_at": "2026-12-08T21:57:25.779Z",
+      "status": "current",
+      "evidence_seen": [],
+      "reproducible_example": "book a session as a client; the confirmation email says \"Your appointment at Acme Physio is confirmed\""
+    }
+  ],
   "experiments": [],
   "dependencies": [],
   "escalation": null,
@@ -48,6 +64,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwPkThg",
       "created_at": "2026-12-08T21:56:58.225Z",
       "confirmed_at": "2026-12-08T21:56:58.863Z"
+    },
+    {
+      "intent_id": "I-01M9BTJRY3R6NX3ZQ4S0H5T5QH",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwPlEag",
+      "created_at": "2026-12-08T21:57:28.644Z",
+      "confirmed_at": "2026-12-08T21:57:29.409Z"
     }
   ],
   "ai_use": {
@@ -59,8 +84,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T21:56:58.863Z",
-  "last_substantive_at": "2026-12-08T21:56:56.769Z",
+  "updated_at": "2026-12-08T21:57:29.409Z",
+  "last_substantive_at": "2026-12-08T21:57:25.779Z",
   "history": [
     {
       "version": 1,
@@ -82,6 +107,27 @@
       "actor": "system:github",
       "at": "2026-12-08T21:56:58.863Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPkThg)"
+    },
+    {
+      "version": 4,
+      "type": "decide",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T21:57:25.779Z",
+      "summary": "Decided: fix (fix fast path; understanding skipped). clients phone the front desk to ask what the difference is"
+    },
+    {
+      "version": 5,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:57:28.644Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
+    },
+    {
+      "version": 6,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T21:57:29.409Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPlEag)"
     }
   ]
 }
