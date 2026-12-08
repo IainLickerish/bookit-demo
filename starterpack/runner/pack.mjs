@@ -34272,9 +34272,11 @@ async function handleGitHubEvent(pack, api, eventName, payload, opts) {
     }
     if (r.status === "accepted") {
       await tool.showState(target(issue.number), stateText(r.case));
+      const { DATA_BRANCH: branch, GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repoName } = process.env;
+      const record = branch && server && repoName ? `[cases/${caseId}/case.md](${server}/${repoName}/blob/${branch}/cases/${caseId}/case.md)` : `\`cases/${caseId}/case.md\``;
       await reply2(r.case, issue.number, `Opened case ${summarise2(r.case)}
 
-Record: \`cases/${caseId}/case.md\``);
+Record: ${record}`);
     }
     return { action: "intake", case_id: caseId, result: r.status };
   }
