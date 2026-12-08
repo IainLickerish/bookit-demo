@@ -1,10 +1,10 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 11). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 14). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** New
+**State:** Decided · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Decide whether to fix now (owner: Iain (founder))
+**Next action:** Approve the scope (examples, behaviour to keep, exclusions) (owner: Iain (founder))
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -13,6 +13,11 @@
 Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 
 **Success looks like:** A late cancellation shows as "Cancelled (late)" for the client and the clinic, and another client can book the time.
+
+## Decisions
+- D-1 **fix**: late-cancel fees are real money and the blocked slot loses a booking (Iain (founder), 2026-12-08)
+  - Decided against evidence: E-1, E-2
+  - Fix fast path: understanding was skipped
 
 ## Evidence
 *1 report for (0 distinct accounts, 1 with the account unknown, 1 repeat contact), 0 against, no known gaps.*
@@ -37,3 +42,6 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 | 9 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPXFRA) |
 | 10 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPXHKw) |
 | 11 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPXJXA) |
+| 12 | 2026-12-08 21:48 | Iain (founder) | Decided: fix (fix fast path; understanding skipped). late-cancel fees are real money and the blocked slot loses a booking |
+| 13 | 2026-12-08 21:48 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 14 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPYdVg) |
