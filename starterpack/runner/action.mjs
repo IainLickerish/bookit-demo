@@ -37746,6 +37746,19 @@ var config_0_1_default = {
       type: "object",
       additionalProperties: true,
       description: "Milestone 4 (R10): factory executors and the mixed-route rule."
+    },
+    verification: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        independent_of: {
+          enum: [
+            "contributors",
+            "author"
+          ],
+          description: "contributors (default): nobody whose work went into the change may check it. author: only the submitter is excluded (D-104)."
+        }
+      }
     }
   }
 };
@@ -38627,6 +38640,16 @@ function selectRoute(cfg, c, inputs = {}) {
 }
 
 // src/core/rules.ts
+function contributors(c, cand) {
+  const impl = c.assignments.filter((a) => a.step === "implement");
+  const carried = impl.flatMap((a, i) => i > 0 && a.resumes_from ? [impl[i - 1].executor.id] : []);
+  return [.../* @__PURE__ */ new Set([cand.author, ...carried])];
+}
+function authorRefusal(c, cand, id, cfg) {
+  if (id === cand.author) return `The verifier can't be the candidate's author (${cand.author}).`;
+  if (cfg.verification?.independent_of !== "author" && contributors(c, cand).includes(id)) return `The verifier can't be ${id}: they worked on this change (D-104).`;
+  return null;
+}
 function listJoin(items, word = "and") {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} ${word} ${items[items.length - 1]}`;
@@ -38898,13 +38921,15 @@ function specificRules(row, c, e, cfg) {
       const cand = currentCandidate(c);
       if (!cand) return reject("no_candidate", `There is no candidate to verify yet.`);
       if (activeAssignment(c, "verify")) return reject("assignment_active", `${c.case_id} already has an active verify assignment. Reassign it instead.`);
-      if (p.executor.id === cand.author) return reject("verifier_is_author", `The verifier can't be the candidate's author (${cand.author}). The engineering lead can choose another reviewer.`);
+      const byAuthor = authorRefusal(c, cand, p.executor.id, cfg);
+      if (byAuthor) return reject("verifier_is_author", `${byAuthor} The engineering lead can choose another reviewer.`);
       return executorCheck(p, cfg);
     }
     case "reassign": {
       if (!["implement", "verify", "experiment"].includes(p.step)) return reject("bad_step", `Step must be implement, verify or experiment.`);
       const cand = currentCandidate(c);
-      if (p.step === "verify" && cand && p.executor.id === cand.author) return reject("verifier_is_author", `The verifier can't be the candidate's author (${cand.author}).`);
+      const byAuthor = p.step === "verify" && cand ? authorRefusal(c, cand, p.executor.id, cfg) : null;
+      if (byAuthor) return reject("verifier_is_author", byAuthor);
       return routeCheck(c, p) ?? executorCheck(p, cfg);
     }
     case "submit_candidate":
@@ -38929,7 +38954,8 @@ function specificRules(row, c, e, cfg) {
       if (!isActive(a)) return reject("assignment_inactive", `${a.assignment_id} is ${a.status}; it can't record another verdict.`);
       if (!["pass", "fail", "inconclusive"].includes(p.verdict)) return reject("bad_value", `The verdict must be pass, fail or inconclusive.`);
       const cand = currentCandidate(c);
-      if (e.actor.id === cand.author) return reject("verifier_is_author", `The verifier can't be the candidate's author (${cand.author}).`);
+      const byAuthor = authorRefusal(c, cand, e.actor.id, cfg);
+      if (byAuthor) return reject("verifier_is_author", byAuthor);
       if (p.candidate_sha !== cand.commit_sha) {
         return reject(
           "wrong_revision",
@@ -50097,6 +50123,31 @@ ${marker}`);
 
 // src/github/commands.ts
 var import_yaml2 = __toESM(require_dist(), 1);
+var OBSERVED_WORDS = {
+  helped: "helped",
+  improved: "helped",
+  fixed: "helped",
+  works: "helped",
+  yes: "helped",
+  "did-not-help": "did_not_help",
+  did_not_help: "did_not_help",
+  "not-helped": "did_not_help",
+  no: "did_not_help",
+  worse: "did_not_help",
+  "still-broken": "did_not_help",
+  inconclusive: "inconclusive",
+  unsure: "inconclusive",
+  unknown: "inconclusive",
+  "too-early": "inconclusive"
+};
+var MISSING_HINTS = [
+  ["a reproducible example", "example: what to do to see the problem"],
+  ["a success example", 'success: what "fixed" looks like'],
+  ["a reason", "reason: why"],
+  ["a success measure", "measure: how you will know"],
+  ["a reopening condition", "reopen-when: what would bring it back"],
+  ["a review date", "review: YYYY-MM-DD"]
+];
 var KEYS = {
   reason: "reason",
   alternative: "alternative",
@@ -50253,7 +50304,7 @@ function parseCommentCommand(body, resolveLogin) {
         kind: "event",
         type: "observe",
         payload: {
-          result: result === "did-not-help" ? "did_not_help" : result,
+          result: OBSERVED_WORDS[result.toLowerCase()] ?? result,
           what_happened: unquote(words.join(" ")),
           observed_on: a.kv.observed_on,
           next_decision: a.kv.next_decision,
@@ -50457,7 +50508,9 @@ Record: ${record}`);
       await reply(r.case, issue2.number, `Recorded. ${summarise(r.case)}`);
       await upstream(r.case, r.event);
     } else if (r.status === "rejected") {
-      await reply(c, issue2.number, `Not recorded: ${r.rejection.message}`);
+      const hints = MISSING_HINTS.filter(([label]) => r.rejection.message.includes(label)).map(([, key]) => `\`${key}\``);
+      const how = hints.length ? ` Comment again with ${hints.join(" and ")}, for example \`/${(comment.body ?? "").trim().split(/\s+/).slice(0, 2).join(" ").replace(/^\//, "")} ${hints[0].slice(1, -1)}\`.` : "";
+      await reply(c, issue2.number, `Not recorded: ${r.rejection.message}${how}`);
     }
     return { action: "comment", case_id: c.case_id, result: r.status, message: r.status === "rejected" ? r.rejection.message : void 0 };
   }

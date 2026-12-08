@@ -17861,6 +17861,19 @@ var init_config_0_1 = __esm({
           type: "object",
           additionalProperties: true,
           description: "Milestone 4 (R10): factory executors and the mixed-route rule."
+        },
+        verification: {
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            independent_of: {
+              enum: [
+                "contributors",
+                "author"
+              ],
+              description: "contributors (default): nobody whose work went into the change may check it. author: only the submitter is excluded (D-104)."
+            }
+          }
         }
       }
     };
@@ -21612,6 +21625,7 @@ function defaultConfig(opts = {}) {
     ...opts.agents ? { agents: opts.agents } : {},
     ...opts.mandate ? { mandate: opts.mandate } : {},
     ...opts.decisions ? { decisions: opts.decisions } : {},
+    ...opts.verification ? { verification: opts.verification } : {},
     ...opts.stages ? { stages: opts.stages } : {},
     ...opts.jira ? { jira: opts.jira } : {},
     ...opts.ai_routes ? { ai_routes: opts.ai_routes } : {},
@@ -22438,6 +22452,16 @@ function selectRoute(cfg, c, inputs = {}) {
 }
 
 // src/core/rules.ts
+function contributors(c, cand) {
+  const impl = c.assignments.filter((a) => a.step === "implement");
+  const carried = impl.flatMap((a, i) => i > 0 && a.resumes_from ? [impl[i - 1].executor.id] : []);
+  return [.../* @__PURE__ */ new Set([cand.author, ...carried])];
+}
+function authorRefusal(c, cand, id, cfg) {
+  if (id === cand.author) return `The verifier can't be the candidate's author (${cand.author}).`;
+  if (cfg.verification?.independent_of !== "author" && contributors(c, cand).includes(id)) return `The verifier can't be ${id}: they worked on this change (D-104).`;
+  return null;
+}
 function listJoin(items, word = "and") {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} ${word} ${items[items.length - 1]}`;
@@ -22709,13 +22733,15 @@ function specificRules(row, c, e, cfg) {
       const cand = currentCandidate(c);
       if (!cand) return reject("no_candidate", `There is no candidate to verify yet.`);
       if (activeAssignment(c, "verify")) return reject("assignment_active", `${c.case_id} already has an active verify assignment. Reassign it instead.`);
-      if (p.executor.id === cand.author) return reject("verifier_is_author", `The verifier can't be the candidate's author (${cand.author}). The engineering lead can choose another reviewer.`);
+      const byAuthor = authorRefusal(c, cand, p.executor.id, cfg);
+      if (byAuthor) return reject("verifier_is_author", `${byAuthor} The engineering lead can choose another reviewer.`);
       return executorCheck(p, cfg);
     }
     case "reassign": {
       if (!["implement", "verify", "experiment"].includes(p.step)) return reject("bad_step", `Step must be implement, verify or experiment.`);
       const cand = currentCandidate(c);
-      if (p.step === "verify" && cand && p.executor.id === cand.author) return reject("verifier_is_author", `The verifier can't be the candidate's author (${cand.author}).`);
+      const byAuthor = p.step === "verify" && cand ? authorRefusal(c, cand, p.executor.id, cfg) : null;
+      if (byAuthor) return reject("verifier_is_author", byAuthor);
       return routeCheck(c, p) ?? executorCheck(p, cfg);
     }
     case "submit_candidate":
@@ -22740,7 +22766,8 @@ function specificRules(row, c, e, cfg) {
       if (!isActive(a)) return reject("assignment_inactive", `${a.assignment_id} is ${a.status}; it can't record another verdict.`);
       if (!["pass", "fail", "inconclusive"].includes(p.verdict)) return reject("bad_value", `The verdict must be pass, fail or inconclusive.`);
       const cand = currentCandidate(c);
-      if (e.actor.id === cand.author) return reject("verifier_is_author", `The verifier can't be the candidate's author (${cand.author}).`);
+      const byAuthor = authorRefusal(c, cand, e.actor.id, cfg);
+      if (byAuthor) return reject("verifier_is_author", byAuthor);
       if (p.candidate_sha !== cand.commit_sha) {
         return reject(
           "wrong_revision",
@@ -33948,6 +33975,31 @@ var GitHubWorkTool = class {
 
 // src/github/commands.ts
 var import_yaml2 = __toESM(require_dist(), 1);
+var OBSERVED_WORDS = {
+  helped: "helped",
+  improved: "helped",
+  fixed: "helped",
+  works: "helped",
+  yes: "helped",
+  "did-not-help": "did_not_help",
+  did_not_help: "did_not_help",
+  "not-helped": "did_not_help",
+  no: "did_not_help",
+  worse: "did_not_help",
+  "still-broken": "did_not_help",
+  inconclusive: "inconclusive",
+  unsure: "inconclusive",
+  unknown: "inconclusive",
+  "too-early": "inconclusive"
+};
+var MISSING_HINTS = [
+  ["a reproducible example", "example: what to do to see the problem"],
+  ["a success example", 'success: what "fixed" looks like'],
+  ["a reason", "reason: why"],
+  ["a success measure", "measure: how you will know"],
+  ["a reopening condition", "reopen-when: what would bring it back"],
+  ["a review date", "review: YYYY-MM-DD"]
+];
 var KEYS = {
   reason: "reason",
   alternative: "alternative",
@@ -34104,7 +34156,7 @@ function parseCommentCommand(body, resolveLogin) {
         kind: "event",
         type: "observe",
         payload: {
-          result: result === "did-not-help" ? "did_not_help" : result,
+          result: OBSERVED_WORDS[result.toLowerCase()] ?? result,
           what_happened: unquote(words.join(" ")),
           observed_on: a.kv.observed_on,
           next_decision: a.kv.next_decision,
@@ -34308,7 +34360,9 @@ Record: ${record}`);
       await reply2(r.case, issue.number, `Recorded. ${summarise2(r.case)}`);
       await upstream(r.case, r.event);
     } else if (r.status === "rejected") {
-      await reply2(c, issue.number, `Not recorded: ${r.rejection.message}`);
+      const hints = MISSING_HINTS.filter(([label]) => r.rejection.message.includes(label)).map(([, key]) => `\`${key}\``);
+      const how = hints.length ? ` Comment again with ${hints.join(" and ")}, for example \`/${(comment.body ?? "").trim().split(/\s+/).slice(0, 2).join(" ").replace(/^\//, "")} ${hints[0].slice(1, -1)}\`.` : "";
+      await reply2(c, issue.number, `Not recorded: ${r.rejection.message}${how}`);
     }
     return { action: "comment", case_id: c.case_id, result: r.status, message: r.status === "rejected" ? r.rejection.message : void 0 };
   }
@@ -34404,6 +34458,10 @@ async function writeTask(pack, caseId, assignmentId) {
     a.step === "verify" ? `## Candidate to verify
 ${a.candidate_revision} (tree ${cand?.tree_sha ?? "?"}, ${cand?.pr_ref ?? ""})
 ` : "",
+    a.resumes_from ? `## Continue from
+${a.resumes_from}: earlier partial work on this case. Start from it, not from scratch.
+` : "",
+    ...(c.questions ?? []).length ? ["## Scope questions", ...(c.questions ?? []).map((q) => `- ${q.id}: ${q.question} \u2192 ${q.status === "answered" ? `**${q.answer}**` : "*not answered yet*"}`), ""] : [],
     a.limits.paths?.length ? `Limits: paths ${a.limits.paths.join(", ")}; time box ${a.limits.time_box_hours ?? "none"} h` : "",
     "",
     "## How to respond",
@@ -34537,6 +34595,15 @@ var SETTINGS = [
     default: "any_decision_owner",
     ref: "Q2, D-13",
     parse: oneOf(["any_decision_owner", "named_owner"])
+  },
+  {
+    key: "verification.independent_of",
+    question: "Who must the independent checker be separate from: only whoever submitted the change, or everyone who wrote part of it?",
+    meaning: "contributors: nobody who held the build work on this case may check it (a developer whose partial work someone else finished cannot check it). author: only the person who submitted the change is excluded.",
+    values: "contributors | author",
+    default: "contributors",
+    ref: "D-104",
+    parse: oneOf(["contributors", "author"])
   },
   {
     key: "visibility.default_access_class",
@@ -35790,16 +35857,22 @@ program2.command("decide <case> [option]").description("fix, build, test, defer 
 program2.command("approve-scope <case>").description("approve a scope revision (from --file, or the pending draft)").option("--file <scope.yaml>", "YAML with examples, preserve, exclusions (or experiment_plan)").option("--adopt <proposal>", "approve a skill's proposed scope (P-n)").action((c, o) => submit(c, "approve_scope", { scope: o.file ? (0, import_yaml3.parse)(readFileSync4(o.file, "utf8")) : void 0, adopt: o.adopt }));
 program2.command("change-scope <case>").requiredOption("--file <scope.yaml>").requiredOption("--reason <text>").action((c, o) => submit(c, "change_scope", { draft: (0, import_yaml3.parse)(readFileSync4(o.file, "utf8")), reason: o.reason }));
 var dispatchLike = (name) => program2.command(`${name} <case>`).description(name === "dispatch" ? "give a step to one executor" : "move a step to a new executor").addOption(new Option("--step <step>").choices(["implement", "verify", "experiment"]).makeOptionMandatory()).requiredOption("--to <identity>", "executor identity").addOption(new Option("--type <type>").choices(["person", "manual_receiver", "factory"]).default("person")).option("--base <sha>", "base revision").option("--paths <globs>", "comma-separated path limits").option("--time-box <hours>", "time box in hours", Number).option("--reviewer <identity>").option("--escalate <identity>", "escalation owner").option("--host <host>", "AI host the executor works in: claude-code, codex, copilot, portable or none").addOption(new Option("--route <route>", "how AI work runs").choices(["native_seat", "delegated", "api", "manual"])).option("--budget <amount>", "budget for a paid API route (within the stage cap)", Number).option("--resumes-from <ref>", "partial work (branch or patch) to continue from").action(async (c, o) => {
+  const prevCase = name === "reassign" ? await (await open()).read(c) : null;
+  const prev = prevCase ? activeAssignment(prevCase, o.step) : null;
   const { pack, r } = await submit(c, name, {
     step: o.step,
     executor: clean({ type: o.type, id: o.to, host: o.host, route: o.route }),
     resumes_from: o.resumesFrom,
-    base_revision: o.base,
-    limits: { paths: o.paths ? o.paths.split(",") : [], time_box_hours: o.timeBox ?? null, budget: o.budget ?? null },
-    reviewer: o.reviewer,
-    escalation_owner: o.escalate
+    base_revision: o.base ?? prev?.base_revision ?? void 0,
+    limits: {
+      paths: o.paths ? o.paths.split(",") : prev?.limits.paths ?? [],
+      time_box_hours: o.timeBox ?? prev?.limits.time_box_hours ?? null,
+      budget: o.budget ?? null
+    },
+    reviewer: o.reviewer ?? prev?.reviewer ?? void 0,
+    escalation_owner: o.escalate ?? prev?.escalation_owner ?? void 0
   });
-  if (r.status === "accepted" && o.type === "manual_receiver") {
+  if (r.status === "accepted" && o.type !== "factory") {
     const a = r.case.assignments.at(-1);
     const t = await writeTask(pack, c, a.assignment_id);
     process.stdout.write(`Task file written: ${t.md}
@@ -36200,6 +36273,11 @@ program2.command("guardrails").description("copy the guardrails pack (AGENTS.md,
 `);
   }
 });
+var DATA_BRANCH_NOTE = `Once the first case exists, copy the workflow to the case-record branch too, so command-line steps reach the issue within a minute:
+  git fetch origin starterpack-data && git worktree add .pack-data starterpack-data
+  mkdir -p .pack-data/.github/workflows && cp .github/workflows/starterpack.yml .pack-data/.github/workflows/
+  (cd .pack-data && git add .github && git commit -m "Starter Pack: deliver command-line steps" && git push origin HEAD:starterpack-data)
+`;
 var setup = program2.command("setup").description("set up a customer's repository");
 setup.command("github").description("copy the issue form, the workflow, the runner bundle, the guardrails and the founder guide into a GitHub repository").requiredOption("--into <folder>", "the customer's repository (a local clone)").option("--pack-dir <dir>", "folder inside the repository for the pack", "starterpack").action((o) => {
   if (o.packDir !== "starterpack") fail('Only "starterpack" is supported for now (the workflow names it).');
@@ -36250,10 +36328,10 @@ setup.command("github").description("copy the issue form, the workflow, the runn
   const hasConfig = existsSync4(path4.join(repo, "starterpack", "pack.config.yaml"));
   process.stdout.write(
     hasConfig ? `Done. The runner was updated; your settings and cases were not touched.
-` : `Done. Next: describe the team with
+${DATA_BRANCH_NOTE}` : `Done. Next: describe the team with
   pack --dir ${path4.join(o.into, "starterpack")} init --tool github --repository <owner/repo> --name <team> --person "Name=github:login:decision_owner" \u2026
 then commit, push, and open a first issue with the "Customer request (Starter Pack)" form.
-`
+${DATA_BRANCH_NOTE}`
   );
 });
 program2.command("route <case>").description("record the route for the work (team or factory) from the customer's policy; a lead may override with a reason").option("--paths <globs>", "comma-separated paths the change will touch").option("--revert <how>", "how the change would be reverted").addOption(new Option("--override <route>", "choose this route instead of the policy (needs --reason)").choices(["team", "factory"])).option("--reason <text>").action(async (c, o) => {
