@@ -1,10 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 33). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 35). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Checking · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Verify c56675f (owner: Dana (developer))
+**Next action:** Verify c56675f (owner: Lee (lead engineer))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -33,7 +33,8 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 |---|---|---|---|---|---|
 | A-BK-128-1 | implement | Dana (developer) (person; claude-code, native seat) | superseded | sr-1:e50c54deb91e |  |
 | A-BK-128-2 | implement | Raj (developer, reviews) (person; codex, native seat) | candidate_ready · continues branch BK-128-session-wording @ bc482d2 | sr-1:e50c54deb91e |  |
-| A-BK-128-3 | verify | Dana (developer) (person) | offered | sr-1:e50c54deb91e | c56675f |
+| A-BK-128-3 | verify | Dana (developer) (person) | superseded | sr-1:e50c54deb91e | c56675f |
+| A-BK-128-4 | verify | Lee (lead engineer) (person; claude-code) | offered | sr-1:e50c54deb91e | c56675f |
 
 ## Scope questions
 - Q-1 from Dana (developer) to Iain (founder) (2026-12-08): The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?
@@ -88,3 +89,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 31 | 2026-12-08 22:14 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwP-qCQ) |
 | 32 | 2026-12-08 22:14 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwP-rnA) |
 | 33 | 2026-12-08 22:14 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwP-tPA) |
+| 34 | 2026-12-08 22:16 | Lee (lead engineer) | verify reassigned from A-BK-128-3 to github:lee-bookit as A-BK-128-4 |
+| 35 | 2026-12-08 22:16 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |

@@ -1,0 +1,33 @@
+{
+  "schema": "starterpack/assignment/0.1",
+  "assignment_id": "A-BK-128-4",
+  "case_id": "BK-128",
+  "step": "verify",
+  "executor": {
+    "type": "person",
+    "id": "github:lee-bookit",
+    "host": "claude-code"
+  },
+  "scope_revision": "sr-1:e50c54deb91e",
+  "base_revision": null,
+  "candidate_revision": "c56675f14c22320e97f4601e9309843677b10fd6",
+  "examples_version": "ex-1",
+  "limits": {
+    "paths": [],
+    "time_box_hours": null,
+    "budget": null
+  },
+  "reviewer": null,
+  "escalation_owner": null,
+  "status": "offered",
+  "route": {
+    "route": "team",
+    "policy": "mixed",
+    "policy_version": "bookit-routes-1",
+    "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
+    "rule": "outside-approved-surface",
+    "override": null,
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-08T21:58:05.516Z"
+  }
+}

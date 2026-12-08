@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 33,
+  "version": 35,
   "state": "checking",
   "closed_reason": null,
   "flags": {
@@ -20,7 +20,7 @@
   "decision_owner": "github:IainLickerish",
   "next_action": {
     "text": "Verify c56675f",
-    "owner": "github:dana-bookit"
+    "owner": "github:lee-bookit"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -185,6 +185,39 @@
       },
       "reviewer": null,
       "escalation_owner": null,
+      "status": "superseded",
+      "route": {
+        "route": "team",
+        "policy": "mixed",
+        "policy_version": "bookit-routes-1",
+        "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
+        "rule": "outside-approved-surface",
+        "override": null,
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-08T21:58:05.516Z"
+      }
+    },
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-BK-128-4",
+      "case_id": "BK-128",
+      "step": "verify",
+      "executor": {
+        "type": "person",
+        "id": "github:lee-bookit",
+        "host": "claude-code"
+      },
+      "scope_revision": "sr-1:e50c54deb91e",
+      "base_revision": null,
+      "candidate_revision": "c56675f14c22320e97f4601e9309843677b10fd6",
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [],
+        "time_box_hours": null,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": null,
       "status": "offered",
       "route": {
         "route": "team",
@@ -315,6 +348,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwP-tPA",
       "created_at": "2026-12-08T22:01:15.991Z",
       "confirmed_at": "2026-12-08T22:14:29.672Z"
+    },
+    {
+      "intent_id": "I-01M9BVNBVTNSJWCQJ9WYTP4TBV",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:16:22.140Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -339,8 +381,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T22:14:29.672Z",
-  "last_substantive_at": "2026-12-08T22:01:15.960Z",
+  "updated_at": "2026-12-08T22:16:22.140Z",
+  "last_substantive_at": "2026-12-08T22:16:22.122Z",
   "history": [
     {
       "version": 1,
@@ -572,6 +614,20 @@
       "actor": "system:github",
       "at": "2026-12-08T22:14:29.672Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwP-tPA)"
+    },
+    {
+      "version": 34,
+      "type": "reassign",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T22:16:22.122Z",
+      "summary": "verify reassigned from A-BK-128-3 to github:lee-bookit as A-BK-128-4"
+    },
+    {
+      "version": 35,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:16:22.140Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
     }
   ],
   "routing": {
