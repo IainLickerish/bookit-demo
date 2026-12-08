@@ -1,0 +1,3 @@
+cases/*/.lock
+.pack/locks/
+.pack/doctor-probe
