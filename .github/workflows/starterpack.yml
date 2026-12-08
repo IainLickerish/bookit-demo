@@ -28,17 +28,22 @@ jobs:
   pack:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           {
             ref: "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.repository.default_branch }}",
           }
       - if: github.event_name == 'pull_request'
         name: Use the case files from the default branch (they are not on the PR branch)
-        run: git fetch origin ${{ github.event.repository.default_branch }} --depth 1 && git checkout FETCH_HEAD -- starterpack
-      - uses: actions/setup-node@v4
+        # The runner and case files always come from the default branch, so a pull request can't change them. Until
+        # the pack itself is merged (its own set-up PR), there is nothing to check (D-101).
+        run: |
+          git fetch origin ${{ github.event.repository.default_branch }} --depth 1
+          git checkout FETCH_HEAD -- starterpack 2>/dev/null || { echo "::notice::The Starter Pack is not on the default branch yet, so there is nothing to check."; echo "PACK_SKIP=1" >> "$GITHUB_ENV"; }
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Apply the event
+        if: env.PACK_SKIP != '1'
         run: node starterpack/runner/action.mjs
         env:
           INPUT_PACK-DIR: starterpack
