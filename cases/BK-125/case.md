@@ -1,10 +1,11 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 35). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 37). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Ready to go live · **Work class:** fix (fix fast path)
+**State:** Live, checking with customer · **Work class:** fix (fix fast path)
+**Flags:** waiting for customer confirmation
 **Decision owner:** Iain (founder)
-**Next action:** Release 1d95c50 (owner: the release owner)
+**Next action:** Confirm with the customer that it helped (owner: Iain (founder))
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -50,8 +51,11 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 - Verdict **pass** on 38de891 against sr-1:3c78fb8f9833/ex-1 by Raj (developer, reviews) (stale: a newer revision exists)
 - Verdict **pass** on 1d95c50 against sr-1:3c78fb8f9833/ex-1 by Raj (developer, reviews)
 
+## Releases
+- R-1: 1d95c50 to **rehearsal demo copy (branch BK-125-late-cancellations, not merged)** on 2026-12-08 by Lee (lead engineer). released commit equals verified commit 1d95c50. Revert: revert PR #127
+
 ## Customer outcome
-- Not released yet.
+- Waiting for customer confirmation.
 
 ## AI use
 - Declared sessions: rehearsal-dana-1
@@ -95,3 +99,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 | 33 | 2026-12-08 21:53 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 34 | 2026-12-08 21:54 | Raj (developer, reviews) | Verdict on 1d95c50: pass |
 | 35 | 2026-12-08 21:54 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 36 | 2026-12-08 21:54 | Lee (lead engineer) | Released 1d95c50 to rehearsal demo copy (branch BK-125-late-cancellations, not merged) (released commit equals verified commit 1d95c50) |
+| 37 | 2026-12-08 21:54 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
