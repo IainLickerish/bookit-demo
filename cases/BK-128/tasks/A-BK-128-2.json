@@ -1,0 +1,35 @@
+{
+  "schema": "starterpack/assignment/0.1",
+  "assignment_id": "A-BK-128-2",
+  "case_id": "BK-128",
+  "step": "implement",
+  "executor": {
+    "type": "person",
+    "id": "github:raj-bookit",
+    "host": "codex",
+    "route": "native_seat"
+  },
+  "scope_revision": "sr-1:e50c54deb91e",
+  "base_revision": null,
+  "candidate_revision": null,
+  "examples_version": "ex-1",
+  "limits": {
+    "paths": [],
+    "time_box_hours": 2,
+    "budget": null
+  },
+  "reviewer": null,
+  "escalation_owner": null,
+  "status": "offered",
+  "resumes_from": "branch BK-128-session-wording @ bc482d2",
+  "route": {
+    "route": "team",
+    "policy": "mixed",
+    "policy_version": "bookit-routes-1",
+    "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
+    "rule": "outside-approved-surface",
+    "override": null,
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-08T21:58:05.516Z"
+  }
+}
