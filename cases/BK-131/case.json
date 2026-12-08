@@ -1,9 +1,9 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 43,
-  "state": "understanding",
-  "closed_reason": null,
+  "version": 46,
+  "state": "closed",
+  "closed_reason": "deferred",
   "flags": {
     "blocked": null,
     "awaiting_customer": false,
@@ -18,10 +18,7 @@
   },
   "success_example": "Staff block a physiotherapist's afternoon and no client can book a session in it.",
   "decision_owner": "github:IainLickerish",
-  "next_action": {
-    "text": "Decide what to do",
-    "owner": "github:IainLickerish"
-  },
+  "next_action": null,
   "work_class": "improvement",
   "fast_path": false,
   "evidence": [
@@ -159,6 +156,33 @@
       ],
       "learning_question": "will staff actually block time in advance, or only on the day?",
       "learning_owner": "github:IainLickerish"
+    },
+    {
+      "id": "D-2",
+      "option": "defer",
+      "reason": "the trial says blocking ahead already works with the workaround, and same-day absences still need phoning, which this feature would not fix",
+      "alternative": "keep the fake-booking workaround, written up in the staff guide",
+      "success_measure": "calls per planned absence stay at 0",
+      "displaced_work": null,
+      "reopening_condition": "the clinic adds a second physiotherapist or same-day absences stop being the main case",
+      "review_date": "2027-03-31",
+      "fast_path": false,
+      "decided_by": "github:IainLickerish",
+      "decided_at": "2026-12-08T22:28:45.740Z",
+      "status": "current",
+      "evidence_seen": [
+        "E-1",
+        "E-2",
+        "E-3",
+        "E-4",
+        "E-5",
+        "E-6",
+        "E-7",
+        "E-8"
+      ],
+      "informed_by": [
+        "X-1"
+      ]
     }
   ],
   "experiments": [
@@ -232,7 +256,14 @@
   "verifications": [],
   "releases": [],
   "observations": [],
-  "closures": [],
+  "closures": [
+    {
+      "reason": "deferred",
+      "at": "2026-12-08T22:28:45.740Z",
+      "by": "github:IainLickerish",
+      "note": "the trial says blocking ahead already works with the workaround, and same-day absences still need phoning, which this feature would not fix"
+    }
+  ],
   "intents": [
     {
       "intent_id": "I-01M9BVSYF4NDRYT8YX6YR9EK2B",
@@ -368,6 +399,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQSuwA",
       "created_at": "2026-12-08T22:28:20.153Z",
       "confirmed_at": "2026-12-08T22:28:20.883Z"
+    },
+    {
+      "intent_id": "I-01M9BWC47GV70HJ9Q5GTSJHS1F",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwQTZEA",
+      "created_at": "2026-12-08T22:28:47.986Z",
+      "confirmed_at": "2026-12-08T22:28:48.530Z"
     }
   ],
   "ai_use": {
@@ -379,8 +419,8 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:28:20.883Z",
-  "last_substantive_at": "2026-12-08T22:27:26.420Z",
+  "updated_at": "2026-12-08T22:28:48.530Z",
+  "last_substantive_at": "2026-12-08T22:28:45.740Z",
   "history": [
     {
       "version": 1,
@@ -703,6 +743,27 @@
       "actor": "system:github",
       "at": "2026-12-08T22:28:20.883Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQSuwA)"
+    },
+    {
+      "version": 44,
+      "type": "decide",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T22:28:45.740Z",
+      "summary": "Decided: defer. the trial says blocking ahead already works with the workaround, and same-day absences still need phoning, which this feature would not fix"
+    },
+    {
+      "version": 45,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:28:47.986Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
+    },
+    {
+      "version": 46,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T22:28:48.530Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQTZEA)"
     }
   ]
 }

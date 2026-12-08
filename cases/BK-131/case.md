@@ -1,10 +1,9 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 43). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 46). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Understanding · **Work class:** improvement
+**State:** Closed (deferred) · **Work class:** improvement
 **Decision owner:** Iain (founder)
-**Next action:** Decide what to do (owner: Iain (founder))
 **Linked to:** GitHub issue #131
 
 ## Request
@@ -15,6 +14,13 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 **Success looks like:** Staff block a physiotherapist's afternoon and no client can book a session in it.
 
 ## Decisions
+- D-2 **defer**: the trial says blocking ahead already works with the workaround, and same-day absences still need phoning, which this feature would not fix (Iain (founder), 2026-12-08)
+  - Alternative considered: keep the fake-booking workaround, written up in the staff guide
+  - Success measure: calls per planned absence stay at 0
+  - Reopen when: the clinic adds a second physiotherapist or same-day absences stop being the main case
+  - Review: by 2027-03-31
+  - Decided against evidence: E-1, E-2, E-3, E-4, E-5, E-6, E-7, E-8
+  - Informed by experiment X-1
 - D-1 **test** (earlier decision, kept as history): three absences this quarter, but the clinic manager thinks phoning is fine (Iain (founder), 2026-12-08)
   - Alternative considered: keep phoning clients, or keep the fake-booking workaround
   - Success measure: front-desk calls per absence drop from about 6 to 0
@@ -52,7 +58,7 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 | A-BK-131-1 | experiment | Mo (clinic front desk) (person; none, manual) | verification_complete | sr-1:6d490d35f9c0 |  |
 
 ## Customer outcome
-- Not released yet.
+- Nothing was released: closed (deferred).
 
 ## History
 | # | When | Who | What |
@@ -100,3 +106,6 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 | 41 | 2026-12-08 22:27 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQR_8g) |
 | 42 | 2026-12-08 22:28 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 43 | 2026-12-08 22:28 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQSuwA) |
+| 44 | 2026-12-08 22:28 | Iain (founder) | Decided: defer. the trial says blocking ahead already works with the workaround, and same-day absences still need phoning, which this feature would not fix |
+| 45 | 2026-12-08 22:28 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 46 | 2026-12-08 22:28 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQTZEA) |
