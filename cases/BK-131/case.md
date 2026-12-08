@@ -1,6 +1,6 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 10). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 12). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Understanding · **Work class:** improvement
 **Decision owner:** Iain (founder)
@@ -36,3 +36,5 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 | 8 | 2026-12-08 22:19 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 9 | 2026-12-08 22:19 | Mo (clinic front desk) | Evidence E-2 (for): Course day 19 Nov: manager blocked it with fake bookings under her own name |
 | 10 | 2026-12-08 22:19 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 11 | 2026-12-08 22:20 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQG9Ug) |
+| 12 | 2026-12-08 22:20 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQG-pw) |
