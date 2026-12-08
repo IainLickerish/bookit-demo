@@ -20847,12 +20847,12 @@ var require_log = __commonJS({
       if (logLevel === "debug")
         console.log(...messages);
     }
-    function warn(logLevel, warning) {
+    function warn(logLevel, warning2) {
       if (logLevel === "debug" || logLevel === "warn") {
         if (typeof node_process.emitWarning === "function")
-          node_process.emitWarning(warning);
+          node_process.emitWarning(warning2);
         else
-          console.warn(warning);
+          console.warn(warning2);
       }
     }
     exports.debug = debug2;
@@ -24322,9 +24322,9 @@ var require_composer = __commonJS({
         this.prelude = [];
         this.errors = [];
         this.warnings = [];
-        this.onError = (source, code2, message, warning) => {
+        this.onError = (source, code2, message, warning2) => {
           const pos = getErrorPos(source);
-          if (warning)
+          if (warning2)
             this.warnings.push(new errors.YAMLWarning(pos, code2, message));
           else
             this.errors.push(new errors.YAMLParseError(pos, code2, message));
@@ -24397,10 +24397,10 @@ ${cb}` : comment;
           console.dir(token, { depth: null });
         switch (token.type) {
           case "directive":
-            this.directives.add(token.source, (offset, message, warning) => {
+            this.directives.add(token.source, (offset, message, warning2) => {
               const pos = getErrorPos(token);
               pos[0] += offset;
-              this.onError(pos, "BAD_DIRECTIVE", message, warning);
+              this.onError(pos, "BAD_DIRECTIVE", message, warning2);
             });
             this.prelude.push(token.source);
             this.atDirectives = true;
@@ -26442,7 +26442,7 @@ var require_public_api = __commonJS({
       const doc = parseDocument(src, options);
       if (!doc)
         return null;
-      doc.warnings.forEach((warning) => log.warn(doc.options.logLevel, warning));
+      doc.warnings.forEach((warning2) => log.warn(doc.options.logLevel, warning2));
       if (doc.errors.length > 0) {
         if (doc.options.logLevel !== "silent")
           throw doc.errors[0];
@@ -35304,6 +35304,9 @@ function setFailed(message) {
 }
 function error(message, properties = {}) {
   issueCommand("error", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+}
+function warning(message, properties = {}) {
+  issueCommand("warning", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 function notice(message, properties = {}) {
   issueCommand("notice", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
@@ -50045,6 +50048,52 @@ async function confirm(pack, tool, caseId, intent_id, external_id) {
   });
   if (r.status === "rejected") throw new Error(r.rejection.message);
 }
+var MAX_ATTEMPTS = 3;
+var ATTEMPTS = ".pack/outbox-attempts.json";
+async function reconcile(pack, tools, opts = {}) {
+  const out = [];
+  const attempts = JSON.parse(await pack.store.readFile(ATTEMPTS) ?? "{}");
+  for (const c of await pack.readAll()) {
+    for (const i of c.intents.filter((x) => x.status === "pending")) {
+      const events = await pack.store.readEvents(c.case_id);
+      const ev = events.find((e) => e.type === "intent_created" && e.payload.intent_id === i.intent_id);
+      const tool = tools[ev.actor.id.replace(/^system:/, "")];
+      if (!tool) {
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "skipped", message: `no ${ev.actor.id.replace(/^system:/, "")} connection here` });
+        continue;
+      }
+      if (i.action !== "comment") {
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "skipped", message: `${i.action} is finished by its own command (for example "pack jira push")` });
+        continue;
+      }
+      const n = attempts[i.intent_id] ?? 0;
+      if (n >= MAX_ATTEMPTS && !opts.force) {
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "needs_operator", attempts: n, message: `gave up after ${n} attempts; check the destination, then run "pack reconcile --force"` });
+        continue;
+      }
+      try {
+        const marker = intentMarker(i.intent_id);
+        const found = await tool.findByMarker(i.target, marker);
+        if (found) {
+          await confirm(pack, tool, c.case_id, i.intent_id, found.external_id);
+          out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "found_existing", external_id: found.external_id });
+        } else {
+          const ref2 = await tool.postComment(i.target, `${ev.payload.body}
+
+${marker}`);
+          await confirm(pack, tool, c.case_id, i.intent_id, ref2.external_id);
+          out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "retried", external_id: ref2.external_id });
+        }
+        delete attempts[i.intent_id];
+      } catch (e) {
+        attempts[i.intent_id] = n + 1;
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: attempts[i.intent_id] >= MAX_ATTEMPTS ? "needs_operator" : "failed", attempts: attempts[i.intent_id], message: e.message });
+      }
+    }
+  }
+  await pack.store.writeFile(ATTEMPTS, JSON.stringify(attempts) + "\n");
+  return out;
+}
 
 // src/github/commands.ts
 var import_yaml2 = __toESM(require_dist(), 1);
@@ -50617,8 +50666,25 @@ async function main() {
   const pack = await Pack.open(dir);
   const usesJira = Object.values(pack.config.stages ?? {}).some((s) => s?.writer === "jira");
   const upstream = usesJira && pack.config.jira?.site && process.env.JIRA_EMAIL && process.env.JIRA_API_TOKEN ? { jira: new JiraWorkTool(new HttpJiraApi(pack.config.jira?.site, process.env.JIRA_EMAIL, process.env.JIRA_API_TOKEN)) } : void 0;
-  const r = await handleGitHubEvent(pack, new OctokitApi(token, owner, repo), eventName, payload, { repository, deliveryId: process.env.GITHUB_RUN_ID, upstream });
+  const api = new OctokitApi(token, owner, repo);
+  const r = await handleGitHubEvent(pack, api, eventName, payload, { repository, deliveryId: process.env.GITHUB_RUN_ID, upstream });
   info(JSON.stringify(r));
+  if (eventName !== "pull_request") {
+    try {
+      const gh = new GitHubWorkTool(api);
+      const done = /* @__PURE__ */ new Set();
+      for (const x of await reconcile(pack, { github: gh, ...upstream ?? {} })) {
+        info(`reconcile ${x.intent_id}: ${x.outcome}`);
+        if (x.outcome === "retried" || x.outcome === "found_existing") done.add(x.case_id);
+      }
+      for (const id of done) {
+        const c = await pack.read(id);
+        if (c?.external_refs.github_issue) await gh.showState(`${repository}#${c.external_refs.github_issue}`, stateText(c));
+      }
+    } catch (e) {
+      warning(`Could not deliver queued messages: ${e.message}`);
+    }
+  }
   setOutput("result", r.result ?? "");
   setOutput("case-id", r.case_id ?? "");
   if (r.result === "rejected" || r.result === "refused") notice(r.message ?? "refused");
