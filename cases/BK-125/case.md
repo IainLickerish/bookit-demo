@@ -1,11 +1,9 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 49). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 52). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Live, checking with customer · **Work class:** fix (fix fast path)
-**Flags:** waiting for customer confirmation
+**State:** Closed (helped) · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Confirm with the customer that it helped (owner: Iain (founder))
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -55,7 +53,7 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 - R-1: 1d95c50 to **rehearsal demo copy (branch BK-125-late-cancellations, not merged)** on 2026-12-08 by Lee (lead engineer). released commit equals verified commit 1d95c50. Revert: revert PR #127
 
 ## Customer outcome
-- Waiting for customer confirmation.
+- 2026-12-08: **helped**. Front desk cancelled a test session 3 hours ahead on the demo copy: it showed Cancelled (late) and Mo could book the same time for another client (observed by Iain (founder); release R-1)
 
 ## AI use
 - Declared sessions: rehearsal-dana-1
@@ -113,3 +111,6 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 | 47 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhPgQ) |
 | 48 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhSCA) |
 | 49 | 2026-12-08 21:54 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPhU4Q) |
+| 50 | 2026-12-08 21:55 | Iain (founder) | Observed on 2026-12-08: helped. Front desk cancelled a test session 3 hours ahead on the demo copy: it showed Cancelled (late) and Mo could book the same time for another client |
+| 51 | 2026-12-08 21:55 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 52 | 2026-12-08 21:55 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPibqA) |
