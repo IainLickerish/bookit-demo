@@ -1,6 +1,6 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 26). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 27). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Understanding · **Work class:** improvement
 **Decision owner:** Iain (founder)
@@ -57,3 +57,4 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 | 24 | 2026-12-08 22:23 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQLMsw) |
 | 25 | 2026-12-08 22:23 | Mo (clinic front desk) | Evidence E-7 (for): Third absence this quarter (Priya, dentist) |
 | 26 | 2026-12-08 22:23 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 27 | 2026-12-08 22:23 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQL_OQ) |
