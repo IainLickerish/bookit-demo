@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 45,
+  "version": 50,
   "state": "live",
   "closed_reason": null,
   "flags": {
@@ -19,8 +19,8 @@
   "success_example": "Every page and email a client sees says \"session\", never \"appointment\".",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Outcome inconclusive. Get what is missing: a week of front-desk calls",
-    "owner": "github:IainLickerish",
+    "text": "Ask the front desk on 15 Dec whether the calls stopped",
+    "owner": "github:sam-bookit",
     "due": null
   },
   "work_class": "fix",
@@ -433,6 +433,24 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQEePw",
       "created_at": "2026-12-08T22:18:22.625Z",
       "confirmed_at": "2026-12-08T22:18:23.235Z"
+    },
+    {
+      "intent_id": "I-01M9BWDT2CGF6GSXBCW0MNBWVK",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:29:43.119Z",
+      "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BWDYZDRNTJC7RTQ94MEQAH",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:29:48.145Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -457,8 +475,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T22:18:23.235Z",
-  "last_substantive_at": "2026-12-08T22:18:22.151Z",
+  "updated_at": "2026-12-08T22:29:48.145Z",
+  "last_substantive_at": "2026-12-08T22:29:48.119Z",
   "history": [
     {
       "version": 1,
@@ -774,6 +792,41 @@
       "actor": "system:github",
       "at": "2026-12-08T22:18:23.235Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQEePw)"
+    },
+    {
+      "version": 46,
+      "type": "set_next_action",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T22:29:37.550Z",
+      "summary": "Next action: Ask the front desk on 15 Dec whether the calls stopped"
+    },
+    {
+      "version": 47,
+      "type": "set_next_action",
+      "actor": "github:sam-bookit",
+      "at": "2026-12-08T22:29:43.099Z",
+      "summary": "Next action: x"
+    },
+    {
+      "version": 48,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:29:43.119Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
+    },
+    {
+      "version": 49,
+      "type": "set_next_action",
+      "actor": "github:sam-bookit",
+      "at": "2026-12-08T22:29:48.119Z",
+      "summary": "Next action: Ask the front desk on 15 Dec whether the calls stopped"
+    },
+    {
+      "version": 50,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:29:48.145Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
     }
   ],
   "routing": {
