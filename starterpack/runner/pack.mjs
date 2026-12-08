@@ -24101,6 +24101,9 @@ function renderCaseMd(c, opts = {}) {
   return L.join("\n");
 }
 
+// src/adapters/worktool.ts
+var intentMarker = (intentId) => `<!-- starterpack:intent:${intentId} -->`;
+
 // src/core/ids.ts
 import { randomBytes } from "node:crypto";
 var ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -24115,6 +24118,83 @@ function ulid(now = Date.now()) {
   let rand = "";
   for (let i = 0; i < 16; i++) rand += ALPHABET[bytes[i] % 32];
   return time + rand;
+}
+
+// src/outbox.ts
+var SimulatedCrash = class extends Error {
+};
+async function postCommentViaOutbox(pack, tool, caseId, target, body, opts = {}) {
+  const intent_id = `I-${ulid()}`;
+  const created = await pack.submit({
+    case_id: caseId,
+    type: "intent_created",
+    actor: { id: `system:${tool.name}`, via: tool.name },
+    payload: { intent_id, action: "comment", target, body },
+    idempotency_key: `intent:${intent_id}:created`
+  });
+  if (created.status === "rejected") throw new Error(created.rejection.message);
+  const ref2 = await tool.postComment(target, `${body}
+
+${intentMarker(intent_id)}`);
+  if (opts.crashAfterCreate) throw new SimulatedCrash(`simulated crash after creating ${ref2.external_id}`);
+  await confirm(pack, tool, caseId, intent_id, ref2.external_id);
+  return { intent_id, external_id: ref2.external_id };
+}
+async function confirm(pack, tool, caseId, intent_id, external_id) {
+  const r = await pack.submit({
+    case_id: caseId,
+    type: "intent_confirmed",
+    actor: { id: `system:${tool.name}`, via: tool.name },
+    payload: { intent_id, external_id },
+    idempotency_key: `intent:${intent_id}:confirmed`
+  });
+  if (r.status === "rejected") throw new Error(r.rejection.message);
+}
+var MAX_ATTEMPTS = 3;
+var ATTEMPTS = ".pack/outbox-attempts.json";
+async function reconcile(pack, tools, opts = {}) {
+  const out = [];
+  const attempts = JSON.parse(await pack.store.readFile(ATTEMPTS) ?? "{}");
+  for (const c of await pack.readAll()) {
+    for (const i of c.intents.filter((x) => x.status === "pending")) {
+      const events = await pack.store.readEvents(c.case_id);
+      const ev = events.find((e) => e.type === "intent_created" && e.payload.intent_id === i.intent_id);
+      const tool = tools[ev.actor.id.replace(/^system:/, "")];
+      if (!tool) {
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "skipped", message: `no ${ev.actor.id.replace(/^system:/, "")} connection here` });
+        continue;
+      }
+      if (i.action !== "comment") {
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "skipped", message: `${i.action} is finished by its own command (for example "pack jira push")` });
+        continue;
+      }
+      const n = attempts[i.intent_id] ?? 0;
+      if (n >= MAX_ATTEMPTS && !opts.force) {
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "needs_operator", attempts: n, message: `gave up after ${n} attempts; check the destination, then run "pack reconcile --force"` });
+        continue;
+      }
+      try {
+        const marker = intentMarker(i.intent_id);
+        const found = await tool.findByMarker(i.target, marker);
+        if (found) {
+          await confirm(pack, tool, c.case_id, i.intent_id, found.external_id);
+          out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "found_existing", external_id: found.external_id });
+        } else {
+          const ref2 = await tool.postComment(i.target, `${ev.payload.body}
+
+${marker}`);
+          await confirm(pack, tool, c.case_id, i.intent_id, ref2.external_id);
+          out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "retried", external_id: ref2.external_id });
+        }
+        delete attempts[i.intent_id];
+      } catch (e) {
+        attempts[i.intent_id] = n + 1;
+        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: attempts[i.intent_id] >= MAX_ATTEMPTS ? "needs_operator" : "failed", attempts: attempts[i.intent_id], message: e.message });
+      }
+    }
+  }
+  await pack.store.writeFile(ATTEMPTS, JSON.stringify(attempts) + "\n");
+  return out;
 }
 
 // node_modules/mdurl/index.mjs
@@ -33866,86 +33946,6 @@ var GitHubWorkTool = class {
   }
 };
 
-// src/adapters/worktool.ts
-var intentMarker = (intentId) => `<!-- starterpack:intent:${intentId} -->`;
-
-// src/outbox.ts
-var SimulatedCrash = class extends Error {
-};
-async function postCommentViaOutbox(pack, tool, caseId, target, body, opts = {}) {
-  const intent_id = `I-${ulid()}`;
-  const created = await pack.submit({
-    case_id: caseId,
-    type: "intent_created",
-    actor: { id: `system:${tool.name}`, via: tool.name },
-    payload: { intent_id, action: "comment", target, body },
-    idempotency_key: `intent:${intent_id}:created`
-  });
-  if (created.status === "rejected") throw new Error(created.rejection.message);
-  const ref2 = await tool.postComment(target, `${body}
-
-${intentMarker(intent_id)}`);
-  if (opts.crashAfterCreate) throw new SimulatedCrash(`simulated crash after creating ${ref2.external_id}`);
-  await confirm(pack, tool, caseId, intent_id, ref2.external_id);
-  return { intent_id, external_id: ref2.external_id };
-}
-async function confirm(pack, tool, caseId, intent_id, external_id) {
-  const r = await pack.submit({
-    case_id: caseId,
-    type: "intent_confirmed",
-    actor: { id: `system:${tool.name}`, via: tool.name },
-    payload: { intent_id, external_id },
-    idempotency_key: `intent:${intent_id}:confirmed`
-  });
-  if (r.status === "rejected") throw new Error(r.rejection.message);
-}
-var MAX_ATTEMPTS = 3;
-var ATTEMPTS = ".pack/outbox-attempts.json";
-async function reconcile(pack, tools, opts = {}) {
-  const out = [];
-  const attempts = JSON.parse(await pack.store.readFile(ATTEMPTS) ?? "{}");
-  for (const c of await pack.readAll()) {
-    for (const i of c.intents.filter((x) => x.status === "pending")) {
-      const events = await pack.store.readEvents(c.case_id);
-      const ev = events.find((e) => e.type === "intent_created" && e.payload.intent_id === i.intent_id);
-      const tool = tools[ev.actor.id.replace(/^system:/, "")];
-      if (!tool) {
-        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "skipped", message: `no ${ev.actor.id.replace(/^system:/, "")} connection here` });
-        continue;
-      }
-      if (i.action !== "comment") {
-        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "skipped", message: `${i.action} is finished by its own command (for example "pack jira push")` });
-        continue;
-      }
-      const n = attempts[i.intent_id] ?? 0;
-      if (n >= MAX_ATTEMPTS && !opts.force) {
-        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "needs_operator", attempts: n, message: `gave up after ${n} attempts; check the destination, then run "pack reconcile --force"` });
-        continue;
-      }
-      try {
-        const marker = intentMarker(i.intent_id);
-        const found = await tool.findByMarker(i.target, marker);
-        if (found) {
-          await confirm(pack, tool, c.case_id, i.intent_id, found.external_id);
-          out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "found_existing", external_id: found.external_id });
-        } else {
-          const ref2 = await tool.postComment(i.target, `${ev.payload.body}
-
-${marker}`);
-          await confirm(pack, tool, c.case_id, i.intent_id, ref2.external_id);
-          out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: "retried", external_id: ref2.external_id });
-        }
-        delete attempts[i.intent_id];
-      } catch (e) {
-        attempts[i.intent_id] = n + 1;
-        out.push({ case_id: c.case_id, intent_id: i.intent_id, outcome: attempts[i.intent_id] >= MAX_ATTEMPTS ? "needs_operator" : "failed", attempts: attempts[i.intent_id], message: e.message });
-      }
-    }
-  }
-  await pack.store.writeFile(ATTEMPTS, JSON.stringify(attempts) + "\n");
-  return out;
-}
-
 // src/github/commands.ts
 var import_yaml2 = __toESM(require_dist(), 1);
 var KEYS = {
@@ -35585,6 +35585,19 @@ async function submit(caseId, type, payload, via = "cli") {
 }
 async function afterAccepted(pack, r) {
   const tools = workTools(pack);
+  const issue = r.case.external_refs.github_issue;
+  if (tools.github && issue && pack.config.tool.repository) {
+    const target = `${pack.config.tool.repository}#${issue}`;
+    const next = r.case.next_action ? ` Next: ${r.case.next_action.text} (${displayName(pack.config, r.case.next_action.owner)}).` : "";
+    const body = `Recorded from the command line: ${displayName(pack.config, r.event.actor.id)} did "${EVENT_VERBS[r.event.type] ?? r.event.type}". **${r.case.case_id}** is now **${stateText(r.case)}**.${next}`;
+    try {
+      await postCommentViaOutbox(pack, tools.github, r.case.case_id, target, body);
+      await tools.github.showState?.(target, stateText(r.case));
+    } catch (e) {
+      process.stdout.write(`Could not update GitHub issue #${issue} (${e.message}). Run "pack reconcile" later.
+`);
+    }
+  }
   try {
     const u = await sendUpstream(pack, tools, r.case, r.event);
     if (u.sent) process.stdout.write(`Sent to ${u.target} (${u.intent_id}).
