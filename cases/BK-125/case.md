@@ -1,10 +1,10 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 29). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 31). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Ready to go live · **Work class:** fix (fix fast path)
+**State:** Checking · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Release 38de891 (owner: the release owner)
+**Next action:** Assign a verifier for 1d95c50 (owner: the engineering lead)
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -44,8 +44,9 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 Engineering team under the mixed policy (bookit-routes-1, rule override (policy: mixed-eligible)): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden.. Overridden by Lee (lead engineer): late-cancel records drive fees; a person should own this one
 
 ## Candidates and verification
-- Candidate 38de891 (iainlickerish/bookit-demo#127) by Dana (developer)
-- Verdict **pass** on 38de891 against sr-1:3c78fb8f9833/ex-1 by Raj (developer, reviews)
+- Candidate 38de891 (iainlickerish/bookit-demo#127) by Dana (developer) (superseded)
+- Candidate 1d95c50 (iainlickerish/bookit-demo#127) by Dana (developer)
+- Verdict **pass** on 38de891 against sr-1:3c78fb8f9833/ex-1 by Raj (developer, reviews) (stale: a newer revision exists)
 
 ## Customer outcome
 - Not released yet.
@@ -86,3 +87,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 | 27 | 2026-12-08 21:52 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 28 | 2026-12-08 21:53 | Raj (developer, reviews) | Verdict on 38de891: pass |
 | 29 | 2026-12-08 21:53 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 30 | 2026-12-08 21:53 | Dana (developer) | Candidate 1d95c50 submitted (iainlickerish/bookit-demo#127); earlier verdicts are now stale |
+| 31 | 2026-12-08 21:53 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |

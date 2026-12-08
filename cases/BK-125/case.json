@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-125",
-  "version": 29,
-  "state": "ready",
+  "version": 31,
+  "state": "checking",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "A late cancellation shows as \"Cancelled (late)\" for the client and the clinic, and another client can book the time.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Release 38de891",
-    "owner": "role:release_owner"
+    "text": "Assign a verifier for 1d95c50",
+    "owner": "role:engineering_lead"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -206,6 +206,18 @@
       "scope_revision": "sr-1:3c78fb8f9833",
       "author": "github:dana-bookit",
       "submitted_at": "2026-12-08T21:52:17.593Z",
+      "status": "superseded"
+    },
+    {
+      "id": "C-2",
+      "assignment_id": "A-BK-125-1",
+      "repository": "IainLickerish/bookit-demo",
+      "commit_sha": "1d95c50b33d201fe97487f743bb97f63cd41bd95",
+      "tree_sha": "ba8ec48790065b51c02030e37c226f5f8e651b6a",
+      "pr_ref": "iainlickerish/bookit-demo#127",
+      "scope_revision": "sr-1:3c78fb8f9833",
+      "author": "github:dana-bookit",
+      "submitted_at": "2026-12-08T21:53:38.394Z",
       "status": "current"
     }
   ],
@@ -223,7 +235,7 @@
       "verifier": "github:raj-bookit",
       "environment": "local Postgres 17, fixed clock",
       "recorded_at": "2026-12-08T21:53:05.002Z",
-      "status": "current"
+      "status": "stale"
     }
   ],
   "releases": [],
@@ -337,6 +349,15 @@
       "external_id": null,
       "created_at": "2026-12-08T21:53:05.024Z",
       "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BTBR38YVC7M2HYK8KV56EY",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#125",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:53:38.410Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -361,8 +382,8 @@
     "github_issue": "125"
   },
   "created_at": "2026-12-08T21:40:56.939Z",
-  "updated_at": "2026-12-08T21:53:05.024Z",
-  "last_substantive_at": "2026-12-08T21:53:05.002Z",
+  "updated_at": "2026-12-08T21:53:38.410Z",
+  "last_substantive_at": "2026-12-08T21:53:38.394Z",
   "history": [
     {
       "version": 1,
@@ -571,6 +592,20 @@
       "type": "intent_created",
       "actor": "system:github",
       "at": "2026-12-08T21:53:05.024Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
+    },
+    {
+      "version": 30,
+      "type": "submit_candidate",
+      "actor": "github:dana-bookit",
+      "at": "2026-12-08T21:53:38.394Z",
+      "summary": "Candidate 1d95c50 submitted (iainlickerish/bookit-demo#127); earlier verdicts are now stale"
+    },
+    {
+      "version": 31,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:53:38.410Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
     }
   ],
