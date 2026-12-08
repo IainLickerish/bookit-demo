@@ -1,0 +1,1 @@
+{"at":"2026-12-08T21:35:19.498Z","case_id":"BK-123","type":"decide","actor":{"id":"github:mo-bookit","via":"cli"},"idempotency_key":"cli:01M9BSA6YAQX10RD3CJXJ6BCSA","rejection":{"code":"not_authorised","message":"Mo (clinic front desk) can't decide. Only the decision owner (Iain (founder)) can.","current_version":6}}
