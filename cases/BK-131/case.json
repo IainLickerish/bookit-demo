@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 18,
+  "version": 21,
   "state": "understanding",
   "closed_reason": null,
   "flags": {
@@ -79,6 +79,19 @@
       "kind": "evidence",
       "status": "confirmed",
       "gap_kind": "unsearched"
+    },
+    {
+      "id": "E-5",
+      "direction": "for",
+      "summary": "Physio course again in January",
+      "source_ref": "clinic-manager:email-2026-12-08b",
+      "account": "Acme Physio clinic manager",
+      "access_class": "team",
+      "excerpt": null,
+      "added_by": "github:IainLickerish",
+      "added_at": "2026-12-08T22:21:41.810Z",
+      "kind": "evidence",
+      "status": "confirmed"
     }
   ],
   "proposals": [],
@@ -148,6 +161,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQHu_A",
       "created_at": "2026-12-08T22:20:30.840Z",
       "confirmed_at": "2026-12-08T22:20:39.199Z"
+    },
+    {
+      "intent_id": "I-01M9BVZ4M7DVKXAR3ATWCN06NH",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwQJRzQ",
+      "created_at": "2026-12-08T22:21:42.409Z",
+      "confirmed_at": "2026-12-08T22:21:43.408Z"
     }
   ],
   "ai_use": {
@@ -159,8 +181,8 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:20:39.199Z",
-  "last_substantive_at": "2026-12-08T22:20:30.823Z",
+  "updated_at": "2026-12-08T22:21:43.408Z",
+  "last_substantive_at": "2026-12-08T22:21:41.810Z",
   "history": [
     {
       "version": 1,
@@ -299,6 +321,30 @@
       "actor": "system:github",
       "at": "2026-12-08T22:20:39.199Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQHu_A)"
+    },
+    {
+      "version": 19,
+      "type": "add_evidence",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T22:21:41.810Z",
+      "summary": "Evidence E-5 (for): Physio course again in January",
+      "refs": [
+        "E-5"
+      ]
+    },
+    {
+      "version": 20,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:21:42.409Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
+    },
+    {
+      "version": 21,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T22:21:43.408Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQJRzQ)"
     }
   ]
 }
