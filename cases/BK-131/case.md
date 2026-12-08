@@ -1,10 +1,10 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 35). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 37). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Shaped · **Work class:** improvement
+**State:** In progress · **Work class:** improvement
 **Decision owner:** Iain (founder)
-**Next action:** Assign the work (owner: the engineering lead)
+**Next action:** Run the experiment (owner: Mo (clinic front desk))
 **Linked to:** GitHub issue #131
 
 ## Request
@@ -39,6 +39,11 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 Experiment plan: For four weeks the clinic manager blocks absences with the existing fake-booking workaround as soon as she knows, and the front desk logs every client call about a cancelled session. No code.
 - Not included: building a block-time feature before the review
 - Approved by Iain (founder) on 2026-12-08
+
+## Assignments
+| ID | Step | Executor | Status | Scope | Candidate |
+|---|---|---|---|---|---|
+| A-BK-131-1 | experiment | Mo (clinic front desk) (person; none, manual) | offered | sr-1:6d490d35f9c0 |  |
 
 ## Customer outcome
 - Not released yet.
@@ -81,3 +86,5 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 | 33 | 2026-12-08 22:26 | Iain (founder) | Scope sr-1:6d490d35f9c0 approved (0 examples) |
 | 34 | 2026-12-08 22:26 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 35 | 2026-12-08 22:26 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQQjTA) |
+| 36 | 2026-12-08 22:27 | Lee (lead engineer) | A-BK-131-1: experiment offered to github:mo-bookit (person) |
+| 37 | 2026-12-08 22:27 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |

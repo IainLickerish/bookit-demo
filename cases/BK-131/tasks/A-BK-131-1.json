@@ -1,0 +1,24 @@
+{
+  "schema": "starterpack/assignment/0.1",
+  "assignment_id": "A-BK-131-1",
+  "case_id": "BK-131",
+  "step": "experiment",
+  "executor": {
+    "type": "person",
+    "id": "github:mo-bookit",
+    "host": "none",
+    "route": "manual"
+  },
+  "scope_revision": "sr-1:6d490d35f9c0",
+  "base_revision": null,
+  "candidate_revision": null,
+  "examples_version": "ex-1",
+  "limits": {
+    "paths": [],
+    "time_box_hours": 2,
+    "budget": null
+  },
+  "reviewer": null,
+  "escalation_owner": null,
+  "status": "offered"
+}
