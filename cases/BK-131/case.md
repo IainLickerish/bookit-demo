@@ -1,6 +1,6 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 21). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 24). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Understanding · **Work class:** improvement
 **Decision owner:** Iain (founder)
@@ -15,13 +15,14 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 **Success looks like:** Staff block a physiotherapist's afternoon and no client can book a session in it.
 
 ## Evidence
-*3 reports for (2 distinct accounts), 1 against, 1 gap (1 not searched yet).*
+*3 reports for (2 distinct accounts), 2 against, 1 gap (1 not searched yet).*
 
 - E-1 [for] Priya off sick 3 Dec: 6 clients phoned, 2 came in anyway (front-desk:log-2026-12-03, Acme Physio front desk, 2026-12-03)
 - E-2 [for] Course day 19 Nov: manager blocked it with fake bookings under her own name (clinic-manager:email-2026-11-19, Acme Physio clinic manager, 2026-11-19)
 - E-3 [against] Only 2 absences in 3 months; phoning takes about 20 minutes each time (front-desk:log-2026-q4, Acme Physio front desk)
 - E-4 [gap] Other clinics: no data, BookIt has one clinic (none) *(not searched yet)*
 - E-5 [for] Physio course again in January (clinic-manager:email-2026-12-08b, Acme Physio clinic manager)
+- E-6 [against] Clinic manager: we could just close the diary by phone (clinic-manager:call-2026-12-08, Acme Physio clinic manager)
 
 ## Customer outcome
 - Not released yet.
@@ -50,3 +51,6 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 | 19 | 2026-12-08 22:21 | Iain (founder) | Evidence E-5 (for): Physio course again in January |
 | 20 | 2026-12-08 22:21 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 21 | 2026-12-08 22:21 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQJRzQ) |
+| 22 | 2026-12-08 22:23 | Iain (founder) | Evidence E-6 (against): Clinic manager: we could just close the diary by phone |
+| 23 | 2026-12-08 22:23 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 24 | 2026-12-08 22:23 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQLMsw) |
