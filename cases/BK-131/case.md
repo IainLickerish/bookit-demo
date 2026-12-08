@@ -1,6 +1,6 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 41). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 43). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Understanding · **Work class:** improvement
 **Decision owner:** Iain (founder)
@@ -98,3 +98,5 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 | 39 | 2026-12-08 22:27 | Mo (clinic front desk) | Experiment result (contradicts): Rehearsal (4 weeks compressed): two absences; the manager blocked one a day ahead and one on the morning itself. Calls per absence: 0 and 5. Blocking ahead works with the workaround; on-the-day absences still need phoning, which a block-time feature would not fix. (observed by github:mo-bookit, witnessed by github:lee-bookit) |
 | 40 | 2026-12-08 22:27 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 41 | 2026-12-08 22:27 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQR_8g) |
+| 42 | 2026-12-08 22:28 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 43 | 2026-12-08 22:28 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQSuwA) |
