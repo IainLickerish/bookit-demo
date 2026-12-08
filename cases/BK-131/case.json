@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 38,
-  "state": "in_progress",
+  "version": 40,
+  "state": "understanding",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "Staff block a physiotherapist's afternoon and no client can book a session in it.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Run the experiment",
-    "owner": "github:mo-bookit"
+    "text": "Decide what to do",
+    "owner": "github:IainLickerish"
   },
   "work_class": "improvement",
   "fast_path": false,
@@ -118,6 +118,19 @@
       "added_at": "2026-12-08T22:23:24.106Z",
       "kind": "evidence",
       "status": "confirmed"
+    },
+    {
+      "id": "E-8",
+      "direction": "against",
+      "summary": "Same-day absences still need phone calls even with blocking",
+      "source_ref": "front-desk:log-2027-01",
+      "account": "Acme Physio front desk",
+      "access_class": "team",
+      "excerpt": null,
+      "added_by": "github:mo-bookit",
+      "added_at": "2026-12-08T22:27:26.420Z",
+      "kind": "experiment",
+      "status": "confirmed"
     }
   ],
   "proposals": [],
@@ -134,7 +147,7 @@
       "fast_path": false,
       "decided_by": "github:IainLickerish",
       "decided_at": "2026-12-08T22:26:23.634Z",
-      "status": "current",
+      "status": "retained",
       "evidence_seen": [
         "E-1",
         "E-2",
@@ -148,7 +161,28 @@
       "learning_owner": "github:IainLickerish"
     }
   ],
-  "experiments": [],
+  "experiments": [
+    {
+      "id": "X-1",
+      "assignment_id": "A-BK-131-1",
+      "decision_id": "D-1",
+      "learning_question": "will staff actually block time in advance, or only on the day?",
+      "result": "contradicts",
+      "observation": "Rehearsal (4 weeks compressed): two absences; the manager blocked one a day ahead and one on the morning itself. Calls per absence: 0 and 5. Blocking ahead works with the workaround; on-the-day absences still need phoning, which a block-time feature would not fix.",
+      "observer": "github:mo-bookit",
+      "witnessed_by": "github:lee-bookit",
+      "strength": "weak",
+      "limits": "two absences, one clinic",
+      "missing": null,
+      "next_owner": null,
+      "access_class": "team",
+      "evidence_ids": [
+        "E-8"
+      ],
+      "recorded_by": "github:mo-bookit",
+      "recorded_at": "2026-12-08T22:27:26.420Z"
+    }
+  ],
   "dependencies": [],
   "escalation": null,
   "scope_revisions": [
@@ -191,7 +225,7 @@
       },
       "reviewer": null,
       "escalation_owner": null,
-      "status": "offered"
+      "status": "verification_complete"
     }
   ],
   "candidates": [],
@@ -316,6 +350,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQRPfg",
       "created_at": "2026-12-08T22:27:01.116Z",
       "confirmed_at": "2026-12-08T22:27:18.032Z"
+    },
+    {
+      "intent_id": "I-01M9BW9MK43BY1ZQAE9V7R2TT6",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:27:26.438Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -327,8 +370,8 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:27:18.032Z",
-  "last_substantive_at": "2026-12-08T22:27:01.092Z",
+  "updated_at": "2026-12-08T22:27:26.438Z",
+  "last_substantive_at": "2026-12-08T22:27:26.420Z",
   "history": [
     {
       "version": 1,
@@ -616,6 +659,20 @@
       "actor": "system:github",
       "at": "2026-12-08T22:27:18.032Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQRPfg)"
+    },
+    {
+      "version": 39,
+      "type": "record_experiment_result",
+      "actor": "github:mo-bookit",
+      "at": "2026-12-08T22:27:26.420Z",
+      "summary": "Experiment result (contradicts): Rehearsal (4 weeks compressed): two absences; the manager blocked one a day ahead and one on the morning itself. Calls per absence: 0 and 5. Blocking ahead works with the workaround; on-the-day absences still need phoning, which a block-time feature would not fix. (observed by github:mo-bookit, witnessed by github:lee-bookit)"
+    },
+    {
+      "version": 40,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:27:26.438Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
     }
   ]
 }

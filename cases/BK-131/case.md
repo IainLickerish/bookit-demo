@@ -1,10 +1,10 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 38). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 40). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** In progress · **Work class:** improvement
+**State:** Understanding · **Work class:** improvement
 **Decision owner:** Iain (founder)
-**Next action:** Run the experiment (owner: Mo (clinic front desk))
+**Next action:** Decide what to do (owner: Iain (founder))
 **Linked to:** GitHub issue #131
 
 ## Request
@@ -15,7 +15,7 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 **Success looks like:** Staff block a physiotherapist's afternoon and no client can book a session in it.
 
 ## Decisions
-- D-1 **test**: three absences this quarter, but the clinic manager thinks phoning is fine (Iain (founder), 2026-12-08)
+- D-1 **test** (earlier decision, kept as history): three absences this quarter, but the clinic manager thinks phoning is fine (Iain (founder), 2026-12-08)
   - Alternative considered: keep phoning clients, or keep the fake-booking workaround
   - Success measure: front-desk calls per absence drop from about 6 to 0
   - Review: by 2027-01-31
@@ -24,7 +24,7 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
   - Decided against evidence: E-1, E-2, E-3, E-4, E-5, E-6, E-7
 
 ## Evidence
-*4 reports for (2 distinct accounts, 1 with the account unknown), 2 against, 1 gap (1 not searched yet).*
+*4 reports for (2 distinct accounts, 1 with the account unknown), 3 against, 1 gap (1 not searched yet).*
 
 - E-1 [for] Priya off sick 3 Dec: 6 clients phoned, 2 came in anyway (front-desk:log-2026-12-03, Acme Physio front desk, 2026-12-03)
 - E-2 [for] Course day 19 Nov: manager blocked it with fake bookings under her own name (clinic-manager:email-2026-11-19, Acme Physio clinic manager, 2026-11-19)
@@ -33,6 +33,12 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 - E-5 [for] Physio course again in January (clinic-manager:email-2026-12-08b, Acme Physio clinic manager)
 - E-6 [against] Clinic manager: we could just close the diary by phone (clinic-manager:call-2026-12-08, Acme Physio clinic manager)
 - E-7 [for] Third absence this quarter (Priya, dentist) (front-desk:log-2026-12-08, account unknown)
+- E-8 [against] Same-day absences still need phone calls even with blocking (front-desk:log-2027-01, Acme Physio front desk)
+
+## Experiments and learning
+- X-1 **contradicts** on "will staff actually block time in advance, or only on the day?": Rehearsal (4 weeks compressed): two absences; the manager blocked one a day ahead and one on the morning itself. Calls per absence: 0 and 5. Blocking ahead works with the workaround; on-the-day absences still need phoning, which a block-time feature would not fix. (observed by Mo (clinic front desk), witnessed by Lee (lead engineer), 2026-12-08)
+  - Strength: weak. Limits: two absences, one clinic
+  - Evidence added: E-8
 
 ## Scope
 ### sr-1:6d490d35f9c0 (ex-1) (current)
@@ -43,7 +49,7 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 ## Assignments
 | ID | Step | Executor | Status | Scope | Candidate |
 |---|---|---|---|---|---|
-| A-BK-131-1 | experiment | Mo (clinic front desk) (person; none, manual) | offered | sr-1:6d490d35f9c0 |  |
+| A-BK-131-1 | experiment | Mo (clinic front desk) (person; none, manual) | verification_complete | sr-1:6d490d35f9c0 |  |
 
 ## Customer outcome
 - Not released yet.
@@ -89,3 +95,5 @@ Experiment plan: For four weeks the clinic manager blocks absences with the exis
 | 36 | 2026-12-08 22:27 | Lee (lead engineer) | A-BK-131-1: experiment offered to github:mo-bookit (person) |
 | 37 | 2026-12-08 22:27 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 38 | 2026-12-08 22:27 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQRPfg) |
+| 39 | 2026-12-08 22:27 | Mo (clinic front desk) | Experiment result (contradicts): Rehearsal (4 weeks compressed): two absences; the manager blocked one a day ahead and one on the morning itself. Calls per absence: 0 and 5. Blocking ahead works with the workaround; on-the-day absences still need phoning, which a block-time feature would not fix. (observed by github:mo-bookit, witnessed by github:lee-bookit) |
+| 40 | 2026-12-08 22:27 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
