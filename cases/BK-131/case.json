@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 14,
+  "version": 16,
   "state": "understanding",
   "closed_reason": null,
   "flags": {
@@ -65,6 +65,20 @@
       "added_at": "2026-12-08T22:20:26.924Z",
       "kind": "evidence",
       "status": "confirmed"
+    },
+    {
+      "id": "E-4",
+      "direction": "gap",
+      "summary": "Other clinics: no data, BookIt has one clinic",
+      "source_ref": "none",
+      "account": null,
+      "access_class": "team",
+      "excerpt": null,
+      "added_by": "github:mo-bookit",
+      "added_at": "2026-12-08T22:20:30.823Z",
+      "kind": "evidence",
+      "status": "confirmed",
+      "gap_kind": "unsearched"
     }
   ],
   "proposals": [],
@@ -125,6 +139,15 @@
       "external_id": null,
       "created_at": "2026-12-08T22:20:26.940Z",
       "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BVWYQQBSZ1YWH3XT87AQ7E",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T22:20:30.840Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -136,8 +159,8 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:20:26.940Z",
-  "last_substantive_at": "2026-12-08T22:20:26.924Z",
+  "updated_at": "2026-12-08T22:20:30.840Z",
+  "last_substantive_at": "2026-12-08T22:20:30.823Z",
   "history": [
     {
       "version": 1,
@@ -244,6 +267,23 @@
       "type": "intent_created",
       "actor": "system:github",
       "at": "2026-12-08T22:20:26.940Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
+    },
+    {
+      "version": 15,
+      "type": "add_evidence",
+      "actor": "github:mo-bookit",
+      "at": "2026-12-08T22:20:30.823Z",
+      "summary": "Evidence E-4 (gap): Other clinics: no data, BookIt has one clinic",
+      "refs": [
+        "E-4"
+      ]
+    },
+    {
+      "version": 16,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:20:30.840Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
     }
   ]
