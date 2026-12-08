@@ -1,6 +1,6 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 7). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 11). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** New
 **Decision owner:** Iain (founder)
@@ -33,3 +33,7 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 | 5 | 2026-12-08 21:41 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 6 | 2026-12-08 21:41 | Mo (clinic front desk) | Evidence E-2 (for): Same call, logged again by the other receptionist (repeat of E-1: same source ID) |
 | 7 | 2026-12-08 21:41 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 8 | 2026-12-08 21:48 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 9 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPXFRA) |
+| 10 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPXHKw) |
+| 11 | 2026-12-08 21:48 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPXJXA) |
