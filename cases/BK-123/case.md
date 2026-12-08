@@ -1,6 +1,6 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 16). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 18). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Ready to go live · **Work class:** fix (fix fast path)
 **Flags:** reassessment suggested
@@ -69,3 +69,5 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 | 14 | 2026-12-08 21:36 | factory:iain-software-factory | Candidate bcc40fe submitted (IainLickerish/bookit-demo#120) |
 | 15 | 2026-12-08 21:37 | Lee (lead engineer) | A-BK-123-2: verify offered to github:raj-bookit (person) |
 | 16 | 2026-12-08 21:37 | Raj (developer, reviews) | Verdict on bcc40fe: pass |
+| 17 | 2026-12-08 21:37 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
+| 18 | 2026-12-08 21:37 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPHsGQ) |
