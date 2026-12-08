@@ -49,6 +49,16 @@ export async function cancelBooking(
     if (!booking) {
       throw new Error('A booking updated in this transaction could not be read back.');
     }
+    if (late) {
+      deps.log.info(
+        {
+          event: 'booking.cancel.late',
+          booking_id: booking.id,
+          late_cancellation_hours: settings.lateCancellationHours,
+        },
+        'Late cancellation',
+      );
+    }
     deps.log.info({ event: 'booking.cancelled', booking_id: booking.id, late }, 'Booking cancelled');
     return { ok: true as const, late, booking };
   });
