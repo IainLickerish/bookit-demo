@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 11,
+  "version": 12,
   "state": "shaped",
   "closed_reason": null,
   "flags": {
@@ -142,8 +142,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:36:07.668Z",
-  "last_substantive_at": "2026-12-08T21:36:07.668Z",
+  "updated_at": "2026-12-08T21:36:15.876Z",
+  "last_substantive_at": "2026-12-08T21:36:15.876Z",
   "history": [
     {
       "version": 1,
@@ -224,16 +224,26 @@
       "actor": "github:lee-bookit",
       "at": "2026-12-08T21:36:07.668Z",
       "summary": "Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team."
+    },
+    {
+      "version": 12,
+      "type": "route_selected",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:36:15.876Z",
+      "summary": "Route: software factory (mixed policy, rule override (policy: outside-approved-surface), overridden by github:lee-bookit: The factory already has a reviewed candidate (PR #120); export code is low risk and has tests): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden."
     }
   ],
   "routing": {
-    "route": "team",
+    "route": "factory",
     "policy": "mixed",
     "policy_version": "bookit-routes-1",
-    "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
-    "rule": "outside-approved-surface",
-    "override": null,
+    "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden.",
+    "rule": "override (policy: outside-approved-surface)",
+    "override": {
+      "by": "github:lee-bookit",
+      "reason": "The factory already has a reviewed candidate (PR #120); export code is low risk and has tests"
+    },
     "selected_by": "github:lee-bookit",
-    "selected_at": "2026-12-08T21:36:07.668Z"
+    "selected_at": "2026-12-08T21:36:15.876Z"
   }
 }

@@ -1,6 +1,6 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 11). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 12). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Shaped · **Work class:** fix (fix fast path)
 **Flags:** reassessment suggested
@@ -35,7 +35,7 @@ Source: front-desk:call-2026-12-08 · Account: Acme Physio front desk
 - Approved by Iain (founder) on 2026-12-08
 
 ## Route
-Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team.
+Software factory under the mixed policy (bookit-routes-1, rule override (policy: outside-approved-surface)): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden.. Overridden by Lee (lead engineer): The factory already has a reviewed candidate (PR #120); export code is low risk and has tests
 
 ## Customer outcome
 - Not released yet.
@@ -54,3 +54,4 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 9 | 2026-12-08 21:35 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
 | 10 | 2026-12-08 21:35 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPExnA) |
 | 11 | 2026-12-08 21:36 | Lee (lead engineer) | Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team. |
+| 12 | 2026-12-08 21:36 | Lee (lead engineer) | Route: software factory (mixed policy, rule override (policy: outside-approved-surface), overridden by github:lee-bookit: The factory already has a reviewed candidate (PR #120); export code is low risk and has tests): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden. |
