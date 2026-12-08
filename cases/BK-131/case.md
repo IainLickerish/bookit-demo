@@ -1,10 +1,10 @@
 # BK-131: Let staff block a physiotherapist's time
 
-*Generated from events.jsonl (version 29). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 32). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Understanding · **Work class:** improvement
+**State:** Decided · **Work class:** improvement
 **Decision owner:** Iain (founder)
-**Next action:** Decide what to do (owner: Iain (founder))
+**Next action:** Approve the experiment plan (owner: Iain (founder))
 **Linked to:** GitHub issue #131
 
 ## Request
@@ -13,6 +13,15 @@
 Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 
 **Success looks like:** Staff block a physiotherapist's afternoon and no client can book a session in it.
+
+## Decisions
+- D-1 **test**: three absences this quarter, but the clinic manager thinks phoning is fine (Iain (founder), 2026-12-08)
+  - Alternative considered: keep phoning clients, or keep the fake-booking workaround
+  - Success measure: front-desk calls per absence drop from about 6 to 0
+  - Review: by 2027-01-31
+  - Learning question: will staff actually block time in advance, or only on the day?
+  - Learning owner: Iain (founder)
+  - Decided against evidence: E-1, E-2, E-3, E-4, E-5, E-6, E-7
 
 ## Evidence
 *4 reports for (2 distinct accounts, 1 with the account unknown), 2 against, 1 gap (1 not searched yet).*
@@ -60,3 +69,6 @@ Source: clinic-manager:email-2026-12-08 · Account: Acme Physio clinic manager
 | 27 | 2026-12-08 22:23 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQL_OQ) |
 | 28 | 2026-12-08 22:25 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
 | 29 | 2026-12-08 22:25 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQPMmA) |
+| 30 | 2026-12-08 22:26 | Iain (founder) | Decided: test. three absences this quarter, but the clinic manager thinks phoning is fine |
+| 31 | 2026-12-08 22:26 | system:github | External action pending: comment on IainLickerish/bookit-demo#131 |
+| 32 | 2026-12-08 22:26 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQQCxg) |

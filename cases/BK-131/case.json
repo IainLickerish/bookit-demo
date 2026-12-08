@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-131",
-  "version": 29,
-  "state": "understanding",
+  "version": 32,
+  "state": "decided",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,7 +19,7 @@
   "success_example": "Staff block a physiotherapist's afternoon and no client can book a session in it.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Decide what to do",
+    "text": "Approve the experiment plan",
     "owner": "github:IainLickerish"
   },
   "work_class": "improvement",
@@ -121,7 +121,33 @@
     }
   ],
   "proposals": [],
-  "decisions": [],
+  "decisions": [
+    {
+      "id": "D-1",
+      "option": "test",
+      "reason": "three absences this quarter, but the clinic manager thinks phoning is fine",
+      "alternative": "keep phoning clients, or keep the fake-booking workaround",
+      "success_measure": "front-desk calls per absence drop from about 6 to 0",
+      "displaced_work": null,
+      "reopening_condition": null,
+      "review_date": "2027-01-31",
+      "fast_path": false,
+      "decided_by": "github:IainLickerish",
+      "decided_at": "2026-12-08T22:26:23.634Z",
+      "status": "current",
+      "evidence_seen": [
+        "E-1",
+        "E-2",
+        "E-3",
+        "E-4",
+        "E-5",
+        "E-6",
+        "E-7"
+      ],
+      "learning_question": "will staff actually block time in advance, or only on the day?",
+      "learning_owner": "github:IainLickerish"
+    }
+  ],
   "experiments": [],
   "dependencies": [],
   "escalation": null,
@@ -223,6 +249,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwQPMmA",
       "created_at": "2026-12-08T22:25:49.903Z",
       "confirmed_at": "2026-12-08T22:25:50.567Z"
+    },
+    {
+      "intent_id": "I-01M9BW7S8KE51GF04W5S379091",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#131",
+      "status": "confirmed",
+      "external_id": "IC_kwDOVUdXUM8AAAABwQQCxg",
+      "created_at": "2026-12-08T22:26:25.686Z",
+      "confirmed_at": "2026-12-08T22:26:26.277Z"
     }
   ],
   "ai_use": {
@@ -234,8 +269,8 @@
     "github_issue": "131"
   },
   "created_at": "2026-12-08T22:18:50.982Z",
-  "updated_at": "2026-12-08T22:25:50.567Z",
-  "last_substantive_at": "2026-12-08T22:23:24.106Z",
+  "updated_at": "2026-12-08T22:26:26.277Z",
+  "last_substantive_at": "2026-12-08T22:26:23.634Z",
   "history": [
     {
       "version": 1,
@@ -460,6 +495,27 @@
       "actor": "system:github",
       "at": "2026-12-08T22:25:50.567Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQPMmA)"
+    },
+    {
+      "version": 30,
+      "type": "decide",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-08T22:26:23.634Z",
+      "summary": "Decided: test. three absences this quarter, but the clinic manager thinks phoning is fine"
+    },
+    {
+      "version": 31,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T22:26:25.686Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#131"
+    },
+    {
+      "version": 32,
+      "type": "intent_confirmed",
+      "actor": "system:github",
+      "at": "2026-12-08T22:26:26.277Z",
+      "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQQCxg)"
     }
   ]
 }
