@@ -1,6 +1,6 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 38). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 39). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Ready to go live · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
@@ -95,3 +95,4 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 36 | 2026-12-08 22:16 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQBt5A) |
 | 37 | 2026-12-08 22:17 | Lee (lead engineer) | Verdict on c56675f: pass |
 | 38 | 2026-12-08 22:17 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 39 | 2026-12-08 22:17 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQCt_g) |
