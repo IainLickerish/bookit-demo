@@ -1,10 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 26). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 28). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** In progress · **Work class:** fix (fix fast path)
+**State:** Checking · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Deliver a candidate change (owner: Raj (developer, reviews))
+**Next action:** Assign a verifier for c56675f (owner: the engineering lead)
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -32,7 +32,7 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 | ID | Step | Executor | Status | Scope | Candidate |
 |---|---|---|---|---|---|
 | A-BK-128-1 | implement | Dana (developer) (person; claude-code, native seat) | superseded | sr-1:e50c54deb91e |  |
-| A-BK-128-2 | implement | Raj (developer, reviews) (person; codex, native seat) | offered · continues branch BK-128-session-wording @ bc482d2 | sr-1:e50c54deb91e |  |
+| A-BK-128-2 | implement | Raj (developer, reviews) (person; codex, native seat) | candidate_ready · continues branch BK-128-session-wording @ bc482d2 | sr-1:e50c54deb91e |  |
 
 ## Scope questions
 - Q-1 from Dana (developer) to Iain (founder) (2026-12-08): The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?
@@ -41,8 +41,15 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 ## Route
 Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team.
 
+## Candidates and verification
+- Candidate c56675f (iainlickerish/bookit-demo#129) by Raj (developer, reviews)
+
 ## Customer outcome
 - Not released yet.
+
+## AI use
+- Declared sessions: rehearsal-raj-1
+- PRs with an AI-Host trailer (PRs, not sessions): iainlickerish/bookit-demo#129 (codex)
 
 ## History
 | # | When | Who | What |
@@ -73,3 +80,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 24 | 2026-12-08 21:59 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPndQA) |
 | 25 | 2026-12-08 21:59 | Lee (lead engineer) | implement reassigned from A-BK-128-1 to github:raj-bookit as A-BK-128-2 |
 | 26 | 2026-12-08 21:59 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 27 | 2026-12-08 22:01 | Raj (developer, reviews) | Candidate c56675f submitted (iainlickerish/bookit-demo#129) |
+| 28 | 2026-12-08 22:01 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
