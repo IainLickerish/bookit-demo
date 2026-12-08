@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-125",
-  "version": 5,
+  "version": 7,
   "state": "new",
   "closed_reason": null,
   "flags": {
@@ -38,6 +38,21 @@
       "added_at": "2026-12-08T21:41:07.324Z",
       "kind": "evidence",
       "status": "confirmed"
+    },
+    {
+      "id": "E-2",
+      "direction": "for",
+      "summary": "Same call, logged again by the other receptionist",
+      "source_ref": "front-desk:call-2026-12-08-3",
+      "account": null,
+      "access_class": "team",
+      "excerpt": null,
+      "added_by": "github:mo-bookit",
+      "added_at": "2026-12-08T21:41:11.490Z",
+      "kind": "evidence",
+      "status": "confirmed",
+      "duplicate_of": "E-1",
+      "duplicate_reason": "same source ID"
     }
   ],
   "proposals": [],
@@ -71,6 +86,15 @@
       "external_id": null,
       "created_at": "2026-12-08T21:41:07.340Z",
       "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BSMYPMZ3Y33HCYV14G2KW3",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#125",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:41:11.509Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -82,8 +106,8 @@
     "github_issue": "125"
   },
   "created_at": "2026-12-08T21:40:56.939Z",
-  "updated_at": "2026-12-08T21:41:07.340Z",
-  "last_substantive_at": "2026-12-08T21:41:07.324Z",
+  "updated_at": "2026-12-08T21:41:11.509Z",
+  "last_substantive_at": "2026-12-08T21:41:11.490Z",
   "history": [
     {
       "version": 1,
@@ -121,6 +145,23 @@
       "type": "intent_created",
       "actor": "system:github",
       "at": "2026-12-08T21:41:07.340Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
+    },
+    {
+      "version": 6,
+      "type": "add_evidence",
+      "actor": "github:mo-bookit",
+      "at": "2026-12-08T21:41:11.490Z",
+      "summary": "Evidence E-2 (for): Same call, logged again by the other receptionist (repeat of E-1: same source ID)",
+      "refs": [
+        "E-2"
+      ]
+    },
+    {
+      "version": 7,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:41:11.509Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
     }
   ]
