@@ -1,11 +1,11 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 13). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 14). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** In progress · **Work class:** fix (fix fast path)
+**State:** Checking · **Work class:** fix (fix fast path)
 **Flags:** reassessment suggested
 **Decision owner:** Iain (founder)
-**Next action:** Deliver a candidate change (owner: factory:iain-software-factory)
+**Next action:** Assign a verifier for bcc40fe (owner: the engineering lead)
 **Linked to:** GitHub issue #123
 
 ## Request
@@ -37,10 +37,13 @@ Source: front-desk:call-2026-12-08 · Account: Acme Physio front desk
 ## Assignments
 | ID | Step | Executor | Status | Scope | Candidate |
 |---|---|---|---|---|---|
-| A-BK-123-1 | implement | factory:iain-software-factory (factory) | offered | sr-1:6e1787a7fc7a |  |
+| A-BK-123-1 | implement | factory:iain-software-factory (factory) | candidate_ready | sr-1:6e1787a7fc7a |  |
 
 ## Route
 Software factory under the mixed policy (bookit-routes-1, rule override (policy: outside-approved-surface)): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden.. Overridden by Lee (lead engineer): The factory already has a reviewed candidate (PR #120); export code is low risk and has tests
+
+## Candidates and verification
+- Candidate bcc40fe (IainLickerish/bookit-demo#120) by factory:iain-software-factory
 
 ## Customer outcome
 - Not released yet.
@@ -61,3 +64,4 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 | 11 | 2026-12-08 21:36 | Lee (lead engineer) | Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team. |
 | 12 | 2026-12-08 21:36 | Lee (lead engineer) | Route: software factory (mixed policy, rule override (policy: outside-approved-surface), overridden by github:lee-bookit: The factory already has a reviewed candidate (PR #120); export code is low risk and has tests): The change is not entirely on a surface approved for the factory, so it goes to the team. Overridden. |
 | 13 | 2026-12-08 21:36 | Lee (lead engineer) | A-BK-123-1: implement offered to factory:iain-software-factory (factory) |
+| 14 | 2026-12-08 21:36 | factory:iain-software-factory | Candidate bcc40fe submitted (IainLickerish/bookit-demo#120) |

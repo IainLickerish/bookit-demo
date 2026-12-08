@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 13,
-  "state": "in_progress",
+  "version": 14,
+  "state": "checking",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Deliver a candidate change",
-    "owner": "factory:iain-software-factory"
+    "text": "Assign a verifier for bcc40fe",
+    "owner": "role:engineering_lead"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -123,7 +123,7 @@
       },
       "reviewer": null,
       "escalation_owner": null,
-      "status": "offered",
+      "status": "candidate_ready",
       "route": {
         "route": "factory",
         "policy": "mixed",
@@ -139,7 +139,20 @@
       }
     }
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "C-1",
+      "assignment_id": "A-BK-123-1",
+      "repository": "IainLickerish/bookit-demo",
+      "commit_sha": "bcc40fe5dfeaca528043c0e64ae6ee47b09d205c",
+      "tree_sha": "7ffccbca86308a92727c8a4bfd2aa0dbfe538f9d",
+      "pr_ref": "IainLickerish/bookit-demo#120",
+      "scope_revision": "sr-1:6e1787a7fc7a",
+      "author": "factory:iain-software-factory",
+      "submitted_at": "2026-12-08T21:36:27.919Z",
+      "status": "current"
+    }
+  ],
   "verifications": [],
   "releases": [],
   "observations": [],
@@ -182,8 +195,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:36:19.340Z",
-  "last_substantive_at": "2026-12-08T21:36:19.340Z",
+  "updated_at": "2026-12-08T21:36:27.919Z",
+  "last_substantive_at": "2026-12-08T21:36:27.919Z",
   "history": [
     {
       "version": 1,
@@ -278,6 +291,13 @@
       "actor": "github:lee-bookit",
       "at": "2026-12-08T21:36:19.340Z",
       "summary": "A-BK-123-1: implement offered to factory:iain-software-factory (factory)"
+    },
+    {
+      "version": 14,
+      "type": "submit_candidate",
+      "actor": "factory:iain-software-factory",
+      "at": "2026-12-08T21:36:27.919Z",
+      "summary": "Candidate bcc40fe submitted (IainLickerish/bookit-demo#120)"
     }
   ],
   "routing": {
