@@ -1,11 +1,11 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 15). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 17). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** In progress · **Work class:** fix (fix fast path)
-**Flags:** blocked (waiting on the engineering lead: A-BK-128-1 paused: quota exhausted (Claude seat weekly limit reached; email and refusals done, pages and user guide not started))
+**Flags:** blocked (waiting on Iain (founder): Scope question Q-1: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?)
 **Decision owner:** Iain (founder)
-**Next action:** Resume A-BK-128-1 when the allowance resets, or reassign it (partial work branch BK-128-session-wording @ bc482d2 carries over) (owner: the engineering lead)
+**Next action:** Answer scope question Q-1: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside? (owner: Iain (founder))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -34,6 +34,10 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 |---|---|---|---|---|---|
 | A-BK-128-1 | implement | Dana (developer) (person; claude-code, native seat) | paused: quota exhausted (work kept in branch BK-128-session-wording @ bc482d2) | sr-1:e50c54deb91e |  |
 
+## Scope questions
+- Q-1 from Dana (developer) to Iain (founder) (2026-12-08): The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside?
+  - Waiting for an answer
+
 ## Route
 Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team.
 
@@ -58,3 +62,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 13 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 14 | 2026-12-08 21:58 | Dana (developer) | A-BK-128-1 paused (quota exhausted): Claude seat weekly limit reached; email and refusals done, pages and user guide not started; work kept in branch BK-128-session-wording @ bc482d2 |
 | 15 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 16 | 2026-12-08 21:58 | Dana (developer) | Scope question Q-1 sent to github:IainLickerish: The client user guide file is called 03-cancelling-an-appointment.md. Rename the file too, or only change the words inside? |
+| 17 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
