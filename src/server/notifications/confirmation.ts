@@ -32,7 +32,7 @@ export function composeConfirmation(input: ConfirmationInput): OutgoingEmail {
   const lines = [
     `Dear ${patient.name},`,
     '',
-    `Your appointment at ${settings.clinicName} is confirmed.`,
+    `Your session at ${settings.clinicName} is confirmed.`,
     '',
     `When: ${when} (${settings.timeZone})`,
     `With: ${booking.practitionerName}`,
