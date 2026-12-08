@@ -6,3 +6,7 @@ test-results/
 playwright-report/
 bun.lock
 .terraform/
+# Starter Pack: generated files
+starterpack/
+.github/workflows/starterpack.yml
+.github/ISSUE_TEMPLATE/starterpack-case.yml

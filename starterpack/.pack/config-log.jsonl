@@ -1,0 +1,6 @@
+{"at":"2026-12-08T21:22:06.158Z","key":"factory.executors","before":[],"after":["factory:iain-software-factory"],"by":"github:lee-bookit","reason":"the consultancy's software factory works on BookIt","proposal":null}
+{"at":"2026-12-08T21:22:06.340Z","key":"factory.approved_paths","before":[],"after":["src/app/**","src/server/admin/**","src/server/bookings/**","src/lib/**","tests/**","docs/**"],"by":"github:lee-bookit","reason":null,"proposal":null}
+{"at":"2026-12-08T21:22:06.542Z","key":"factory.team_only_paths","before":[],"after":["src/db/**","drizzle/**","src/server/auth/**",".github/**"],"by":"github:lee-bookit","reason":null,"proposal":null}
+{"at":"2026-12-08T21:22:06.762Z","key":"route_policy.fix","before":"team","after":"mixed","by":"github:lee-bookit","reason":null,"proposal":null}
+{"at":"2026-12-08T21:22:06.946Z","key":"route_policy.improvement","before":"team","after":"mixed","by":"github:lee-bookit","reason":null,"proposal":null}
+{"at":"2026-12-08T21:22:07.141Z","key":"factory.policy_version","before":"routes-0.1","after":"bookit-routes-1","by":"github:lee-bookit","reason":null,"proposal":null}

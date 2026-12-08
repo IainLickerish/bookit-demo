@@ -1,0 +1,87 @@
+# Starter Pack configuration. Credentials never go in this file.
+schema: starterpack/config/0.1
+pack_name: Acme Physio (BookIt)
+timezone: Europe/London
+profile: startup
+case_prefix: BK
+store:
+  type: folder
+  path: .
+tool:
+  type: github
+  columns:
+    Inbox:
+      - new
+      - understanding
+    Up next:
+      - decided
+      - shaped
+    Doing:
+      - in_progress
+      - checking
+      - ready
+    Live:
+      - live
+    Done:
+      - closed
+  repository: IainLickerish/bookit-demo
+  intake_label: starterpack
+route_policy:
+  fix: mixed
+  improvement: mixed
+  bet: team
+  incident: team
+visibility:
+  default_access_class: team
+people:
+  - name: Iain (founder)
+    identities:
+      - github:IainLickerish
+    roles:
+      - decision_owner
+  - name: Lee (lead engineer)
+    identities:
+      - github:lee-bookit
+    roles:
+      - engineering_lead
+      - engineer
+      - release_owner
+      - operator
+  - name: Dana (developer)
+    identities:
+      - github:dana-bookit
+    roles:
+      - engineer
+  - name: Raj (developer, reviews)
+    identities:
+      - github:raj-bookit
+    roles:
+      - engineer
+      - reviewer
+  - name: Mo (clinic front desk)
+    identities:
+      - github:mo-bookit
+    roles:
+      - member
+  - name: Sam (second operator)
+    identities:
+      - github:sam-bookit
+    roles:
+      - operator
+      - engineering_lead
+factory:
+  executors:
+    - factory:iain-software-factory
+  approved_paths:
+    - src/app/**
+    - src/server/admin/**
+    - src/server/bookings/**
+    - src/lib/**
+    - tests/**
+    - docs/**
+  team_only_paths:
+    - src/db/**
+    - drizzle/**
+    - src/server/auth/**
+    - .github/**
+  policy_version: bookit-routes-1

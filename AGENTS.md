@@ -97,3 +97,36 @@ Direct packages have exact versions in `package.json`, and `bun.lock` is the onl
 ## Examples
 
 Do: add a booking refusal to the shared error list, and test it. Don't: copy its wording into several pages.
+
+## Starter Pack rules
+
+This repository uses the AI Product Delivery Starter Pack. Every change belongs to a case (for example CSV-42),
+and every case has an approved scope. These rules apply to any assistant: Claude Code, Codex, Copilot or others.
+
+## Before you change code
+
+- Work from an assignment. Open its task file (`starterpack/cases/<case>/tasks/<assignment>.md`) or ask the
+  engineer for it. Use the `starterpack-implementation-handoff` skill.
+- Change only files under the assignment's allowed paths. If the work needs anything else, stop and return a
+  partial result or a scope question. Never widen the scope yourself.
+
+## While you work
+
+- Make every approved example pass, and keep the "preserve" behaviour unchanged. Run the test command.
+- Never put secrets, tokens, customer data beyond an account name, or restricted text in prompts, code, commits or
+  logs.
+- If your allowance runs out, stop, push what you have, and report `paused` with the branch. Never switch to a
+  paid key or another account to finish.
+
+## When you finish
+
+- Commit on a branch named for the case, with these trailers:
+
+  ```
+  Case: CSV-42
+  AI-Host: claude-code
+  AI-Session: <session id, if shown>
+  ```
+
+- Open a pull request with the repository's template. Do not merge, approve or release: people do those.
+- A verification must be done by someone other than the author, with the `starterpack-independent-check` skill.
