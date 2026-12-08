@@ -1,11 +1,11 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 19). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 22). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Live, checking with customer · **Work class:** fix (fix fast path)
 **Flags:** waiting for customer confirmation; reassessment suggested
 **Decision owner:** Iain (founder)
-**Next action:** Confirm with the customer that it helped (owner: Iain (founder))
+**Next action:** Outcome inconclusive. Get what is missing: a real week that includes Zoë Brontë (owner: Iain (founder))
 **Linked to:** GitHub issue #123
 
 ## Request
@@ -51,7 +51,9 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 - R-1: bcc40fe to **front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main)** on 2026-12-08 by Lee (lead engineer). released commit equals verified commit bcc40fe. Revert: close the demo copy
 
 ## Customer outcome
-- Waiting for customer confirmation.
+- 2026-12-08: **inconclusive**. Front desk has not had a week with an accented name since the demo copy went up (observed by Iain (founder); release R-1)
+  - Missing: a real week that includes Zoë Brontë. Next: Iain (founder)
+- Still waiting for a conclusive customer observation.
 
 ## History
 | # | When | Who | What |
@@ -75,3 +77,6 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 | 17 | 2026-12-08 21:37 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
 | 18 | 2026-12-08 21:37 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPHsGQ) |
 | 19 | 2026-12-08 21:38 | Lee (lead engineer) | Released bcc40fe to front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main) (released commit equals verified commit bcc40fe) |
+| 20 | 2026-12-08 21:40 | Iain (founder) | Observed on 2026-12-08: inconclusive. Front desk has not had a week with an accented name since the demo copy went up Missing: a real week that includes Zoë Brontë |
+| 21 | 2026-12-08 21:40 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
+| 22 | 2026-12-08 21:40 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPLjuw) |
