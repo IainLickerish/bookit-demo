@@ -1,11 +1,11 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 42). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 45). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Live, checking with customer · **Work class:** fix (fix fast path)
 **Flags:** waiting for customer confirmation
 **Decision owner:** Iain (founder)
-**Next action:** Confirm with the customer that it helped (owner: Iain (founder))
+**Next action:** Outcome inconclusive. Get what is missing: a week of front-desk calls (owner: Iain (founder))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -52,7 +52,9 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 - R-1: c56675f to **rehearsal demo copy (branch, not merged)** on 2026-12-08 by Lee (lead engineer). released commit equals verified commit c56675f. Revert: revert PR #129
 
 ## Customer outcome
-- Waiting for customer confirmation.
+- 2026-12-08: **inconclusive**. Only one client has booked on the demo copy since; no calls about it yet (observed by Iain (founder); release R-1)
+  - Missing: a week of front-desk calls. Next: Iain (founder)
+- Still waiting for a conclusive customer observation.
 
 ## AI use
 - Declared sessions: rehearsal-raj-1
@@ -103,3 +105,6 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 40 | 2026-12-08 22:17 | Lee (lead engineer) | Released c56675f to rehearsal demo copy (branch, not merged) (released commit equals verified commit c56675f) |
 | 41 | 2026-12-08 22:17 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 42 | 2026-12-08 22:17 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQDyGg) |
+| 43 | 2026-12-08 22:18 | Iain (founder) | Observed on 2026-12-08: inconclusive. Only one client has booked on the demo copy since; no calls about it yet Missing: a week of front-desk calls |
+| 44 | 2026-12-08 22:18 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 45 | 2026-12-08 22:18 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwQEePw) |
