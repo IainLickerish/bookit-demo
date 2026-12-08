@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 24,
+  "version": 26,
   "state": "in_progress",
   "closed_reason": null,
   "flags": {
@@ -20,7 +20,7 @@
   "decision_owner": "github:IainLickerish",
   "next_action": {
     "text": "Deliver a candidate change",
-    "owner": "github:dana-bookit"
+    "owner": "github:raj-bookit"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -112,7 +112,7 @@
       },
       "reviewer": "github:lee-bookit",
       "escalation_owner": null,
-      "status": "blocked",
+      "status": "superseded",
       "route": {
         "route": "team",
         "policy": "mixed",
@@ -128,6 +128,41 @@
         "note": "Claude seat weekly limit reached; email and refusals done, pages and user guide not started",
         "partial_ref": "branch BK-128-session-wording @ bc482d2",
         "at": "2026-12-08T21:58:28.053Z"
+      }
+    },
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-BK-128-2",
+      "case_id": "BK-128",
+      "step": "implement",
+      "executor": {
+        "type": "person",
+        "id": "github:raj-bookit",
+        "host": "codex",
+        "route": "native_seat"
+      },
+      "scope_revision": "sr-1:e50c54deb91e",
+      "base_revision": null,
+      "candidate_revision": null,
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [],
+        "time_box_hours": 2,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": null,
+      "status": "offered",
+      "resumes_from": "branch BK-128-session-wording @ bc482d2",
+      "route": {
+        "route": "team",
+        "policy": "mixed",
+        "policy_version": "bookit-routes-1",
+        "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
+        "rule": "outside-approved-surface",
+        "override": null,
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-08T21:58:05.516Z"
       }
     }
   ],
@@ -208,6 +243,15 @@
       "external_id": "IC_kwDOVUdXUM8AAAABwPnWhA",
       "created_at": "2026-12-08T21:59:01.259Z",
       "confirmed_at": "2026-12-08T21:59:01.871Z"
+    },
+    {
+      "intent_id": "I-01M9BTPCH7J0VM0BJVYGJ019EC",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:59:27.017Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -219,8 +263,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T21:59:06.418Z",
-  "last_substantive_at": "2026-12-08T21:58:58.726Z",
+  "updated_at": "2026-12-08T21:59:27.017Z",
+  "last_substantive_at": "2026-12-08T21:59:26.998Z",
   "history": [
     {
       "version": 1,
@@ -389,6 +433,20 @@
       "actor": "system:github",
       "at": "2026-12-08T21:59:06.418Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPndQA)"
+    },
+    {
+      "version": 25,
+      "type": "reassign",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:59:26.998Z",
+      "summary": "implement reassigned from A-BK-128-1 to github:raj-bookit as A-BK-128-2"
+    },
+    {
+      "version": 26,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:59:27.017Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
     }
   ],
   "routing": {
