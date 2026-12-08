@@ -1,7 +1,7 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-125",
-  "version": 31,
+  "version": 33,
   "state": "checking",
   "closed_reason": null,
   "flags": {
@@ -19,8 +19,8 @@
   "success_example": "A late cancellation shows as \"Cancelled (late)\" for the client and the clinic, and another client can book the time.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Assign a verifier for 1d95c50",
-    "owner": "role:engineering_lead"
+    "text": "Verify 1d95c50",
+    "owner": "github:raj-bookit"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -180,6 +180,42 @@
       "reviewer": null,
       "escalation_owner": null,
       "status": "verification_complete",
+      "route": {
+        "route": "team",
+        "policy": "mixed",
+        "policy_version": "bookit-routes-1",
+        "reason": "A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden.",
+        "rule": "override (policy: mixed-eligible)",
+        "override": {
+          "by": "github:lee-bookit",
+          "reason": "late-cancel records drive fees; a person should own this one"
+        },
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-08T21:49:59.199Z"
+      }
+    },
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-BK-125-3",
+      "case_id": "BK-125",
+      "step": "verify",
+      "executor": {
+        "type": "person",
+        "id": "github:raj-bookit",
+        "host": "codex"
+      },
+      "scope_revision": "sr-1:3c78fb8f9833",
+      "base_revision": null,
+      "candidate_revision": "1d95c50b33d201fe97487f743bb97f63cd41bd95",
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [],
+        "time_box_hours": null,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": null,
+      "status": "offered",
       "route": {
         "route": "team",
         "policy": "mixed",
@@ -358,6 +394,15 @@
       "external_id": null,
       "created_at": "2026-12-08T21:53:38.410Z",
       "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BTC6FMCFMBX1BC9P5S3XFD",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#125",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:53:53.141Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -382,8 +427,8 @@
     "github_issue": "125"
   },
   "created_at": "2026-12-08T21:40:56.939Z",
-  "updated_at": "2026-12-08T21:53:38.410Z",
-  "last_substantive_at": "2026-12-08T21:53:38.394Z",
+  "updated_at": "2026-12-08T21:53:53.141Z",
+  "last_substantive_at": "2026-12-08T21:53:53.123Z",
   "history": [
     {
       "version": 1,
@@ -606,6 +651,20 @@
       "type": "intent_created",
       "actor": "system:github",
       "at": "2026-12-08T21:53:38.410Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
+    },
+    {
+      "version": 32,
+      "type": "dispatch",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:53:53.123Z",
+      "summary": "A-BK-125-3: verify offered to github:raj-bookit (person)"
+    },
+    {
+      "version": 33,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:53:53.141Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
     }
   ],

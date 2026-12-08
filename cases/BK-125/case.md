@@ -1,10 +1,10 @@
 # BK-125: Late cancellations disappear and the time stays blocked
 
-*Generated from events.jsonl (version 31). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 33). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
 **State:** Checking · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Assign a verifier for 1d95c50 (owner: the engineering lead)
+**Next action:** Verify 1d95c50 (owner: Raj (developer, reviews))
 **Linked to:** GitHub issue #125
 
 ## Request
@@ -39,6 +39,7 @@ Source: front-desk:call-2026-12-08-2 · Account: Acme Physio front desk
 |---|---|---|---|---|---|
 | A-BK-125-1 | implement | Dana (developer) (person; claude-code, native seat) | candidate_ready | sr-1:3c78fb8f9833 |  |
 | A-BK-125-2 | verify | Raj (developer, reviews) (person; codex) | verification_complete | sr-1:3c78fb8f9833 | 38de891 |
+| A-BK-125-3 | verify | Raj (developer, reviews) (person; codex) | offered | sr-1:3c78fb8f9833 | 1d95c50 |
 
 ## Route
 Engineering team under the mixed policy (bookit-routes-1, rule override (policy: mixed-eligible)): A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden.. Overridden by Lee (lead engineer): late-cancel records drive fees; a person should own this one
@@ -89,3 +90,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule override (policy:
 | 29 | 2026-12-08 21:53 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
 | 30 | 2026-12-08 21:53 | Dana (developer) | Candidate 1d95c50 submitted (iainlickerish/bookit-demo#127); earlier verdicts are now stale |
 | 31 | 2026-12-08 21:53 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
+| 32 | 2026-12-08 21:53 | Lee (lead engineer) | A-BK-125-3: verify offered to github:raj-bookit (person) |
+| 33 | 2026-12-08 21:53 | system:github | External action pending: comment on IainLickerish/bookit-demo#125 |
