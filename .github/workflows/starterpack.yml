@@ -1,6 +1,11 @@
 # Starter Pack: copied into the customer's repository by "pack setup github". The runner is vendored as a
 # bundle in starterpack/runner/ (proprietary; not open source), so nothing is downloaded at run time.
 # The founder works in issues (form + comment commands). Engineers use "Run workflow" for explicit commands.
+#
+# Where things live (D-102): the runner and pack.config.yaml are on the default branch, so changing them goes
+# through the customer's normal review. The case records, weekly pages and outbox are on their own branch,
+# "starterpack-data", so the pack never needs to push to a protected default branch and never triggers the
+# customer's CI with record-keeping commits.
 name: Starter Pack
 on:
   issues: { types: [opened, labeled] }
@@ -24,6 +29,8 @@ on:
 permissions:
   { contents: write, issues: write, statuses: write, pull-requests: read }
 concurrency: { group: starterpack, cancel-in-progress: false } # one writer at a time
+env:
+  DATA_BRANCH: starterpack-data
 jobs:
   pack:
     runs-on: ubuntu-latest
@@ -33,28 +40,39 @@ jobs:
           {
             ref: "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.repository.default_branch }}",
           }
-      - if: github.event_name == 'pull_request'
-        name: Use the case files from the default branch (they are not on the PR branch)
-        # The runner and case files always come from the default branch, so a pull request can't change them. Until
-        # the pack itself is merged (its own set-up PR), there is nothing to check (D-101).
+      - name: Use the runner and settings from the default branch (a pull request can't change them)
+        if: github.event_name == 'pull_request'
         run: |
           git fetch origin ${{ github.event.repository.default_branch }} --depth 1
           git checkout FETCH_HEAD -- starterpack 2>/dev/null || { echo "::notice::The Starter Pack is not on the default branch yet, so there is nothing to check."; echo "PACK_SKIP=1" >> "$GITHUB_ENV"; }
+      - name: Load the case records
+        if: env.PACK_SKIP != '1'
+        run: |
+          git config user.name "starter-pack"
+          git config user.email "starter-pack@users.noreply.github.com"
+          if git fetch origin "$DATA_BRANCH" --depth 1 2>/dev/null; then git worktree add .pack-data FETCH_HEAD;
+          else git worktree add --orphan -b "$DATA_BRANCH" .pack-data; fi
+          cp starterpack/pack.config.yaml .pack-data/pack.config.yaml
+          printf 'pack.config.yaml\ncases/*/.lock\n.pack/locks/\n.pack/doctor-probe\n' > .pack-data/.gitignore
       - uses: actions/setup-node@v5
+        if: env.PACK_SKIP != '1'
         with: { node-version: 22 }
       - name: Apply the event
         if: env.PACK_SKIP != '1'
         run: node starterpack/runner/action.mjs
         env:
-          INPUT_PACK-DIR: starterpack
+          INPUT_PACK-DIR: .pack-data
           INPUT_GITHUB-TOKEN: ${{ github.token }}
-      - name: Commit case files (one commit per event; runs even if a later API call failed)
-        if: always() && github.event_name != 'pull_request'
+      - name: Save the case records (one commit per event; runs even if a later API call failed)
+        id: save
+        if: always() && env.PACK_SKIP != '1' && github.event_name != 'pull_request'
+        working-directory: .pack-data
         run: |
-          git config user.name "starter-pack"
-          git config user.email "starter-pack@users.noreply.github.com"
-          git add -A starterpack
+          git add -A
           git diff --cached --quiet && exit 0
-          git commit -m "Starter Pack: ${{ github.event_name }} run ${{ github.run_id }}"
-          B=${{ github.event.repository.default_branch }}
-          for i in 1 2 3 4; do git push origin HEAD:$B && exit 0; git pull --rebase origin $B; sleep $((i*2)); done; exit 1
+          git commit -q -m "Starter Pack: ${{ github.event_name }} run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git push origin "HEAD:$DATA_BRANCH" && exit 0; git pull --rebase origin "$DATA_BRANCH"; sleep $((i*2)); done; exit 1
+      - name: Say so on the issue if the record could not be saved
+        if: failure() && steps.save.outcome == 'failure' && (github.event.issue.number != '')
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh issue comment ${{ github.event.issue.number }} --body "⚠️ The Starter Pack could not save this step's record (the push to the \`$DATA_BRANCH\` branch was refused). Nothing was lost from the run log; ask your operator to check the branch rules, then repeat the step."
