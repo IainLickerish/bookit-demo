@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-125",
-  "version": 27,
-  "state": "checking",
+  "version": 29,
+  "state": "ready",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "A late cancellation shows as \"Cancelled (late)\" for the client and the clinic, and another client can book the time.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Verify 38de891",
-    "owner": "github:raj-bookit"
+    "text": "Release 38de891",
+    "owner": "role:release_owner"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -179,7 +179,7 @@
       },
       "reviewer": null,
       "escalation_owner": null,
-      "status": "offered",
+      "status": "verification_complete",
       "route": {
         "route": "team",
         "policy": "mixed",
@@ -209,7 +209,23 @@
       "status": "current"
     }
   ],
-  "verifications": [],
+  "verifications": [
+    {
+      "id": "V-1",
+      "assignment_id": "A-BK-125-2",
+      "candidate_sha": "38de891e4232233e2523d867e6219c187ad4fc5e",
+      "candidate_tree_sha": "2b05672400c3946cbb87aebe837167360dcb37ac",
+      "scope_revision": "sr-1:3c78fb8f9833",
+      "examples_version": "ex-1",
+      "expected": "late cancel saved as Cancelled (late); slot rebookable; on-time cancels unchanged",
+      "observed": "45/45 integration and 113/113 unit tests pass on 38de891; new BK-125 test fails on main",
+      "verdict": "pass",
+      "verifier": "github:raj-bookit",
+      "environment": "local Postgres 17, fixed clock",
+      "recorded_at": "2026-12-08T21:53:05.002Z",
+      "status": "current"
+    }
+  ],
   "releases": [],
   "observations": [],
   "closures": [],
@@ -312,6 +328,15 @@
       "external_id": null,
       "created_at": "2026-12-08T21:52:30.843Z",
       "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BTAQFY34819EXRAEKJ808W",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#125",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:53:05.024Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -336,8 +361,8 @@
     "github_issue": "125"
   },
   "created_at": "2026-12-08T21:40:56.939Z",
-  "updated_at": "2026-12-08T21:52:30.843Z",
-  "last_substantive_at": "2026-12-08T21:52:30.820Z",
+  "updated_at": "2026-12-08T21:53:05.024Z",
+  "last_substantive_at": "2026-12-08T21:53:05.002Z",
   "history": [
     {
       "version": 1,
@@ -532,6 +557,20 @@
       "type": "intent_created",
       "actor": "system:github",
       "at": "2026-12-08T21:52:30.843Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
+    },
+    {
+      "version": 28,
+      "type": "verify",
+      "actor": "github:raj-bookit",
+      "at": "2026-12-08T21:53:05.002Z",
+      "summary": "Verdict on 38de891: pass"
+    },
+    {
+      "version": 29,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:53:05.024Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#125"
     }
   ],
