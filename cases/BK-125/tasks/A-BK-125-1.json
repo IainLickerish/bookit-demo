@@ -1,0 +1,40 @@
+{
+  "schema": "starterpack/assignment/0.1",
+  "assignment_id": "A-BK-125-1",
+  "case_id": "BK-125",
+  "step": "implement",
+  "executor": {
+    "type": "person",
+    "id": "github:dana-bookit",
+    "host": "claude-code",
+    "route": "native_seat"
+  },
+  "scope_revision": "sr-1:3c78fb8f9833",
+  "base_revision": "50332a1f0c89528969089c4b4e40aac9219c7f19",
+  "candidate_revision": null,
+  "examples_version": "ex-1",
+  "limits": {
+    "paths": [
+      "src/server/bookings/**",
+      "tests/**"
+    ],
+    "time_box_hours": 4,
+    "budget": null
+  },
+  "reviewer": "github:raj-bookit",
+  "escalation_owner": null,
+  "status": "offered",
+  "route": {
+    "route": "team",
+    "policy": "mixed",
+    "policy_version": "bookit-routes-1",
+    "reason": "A known, reproducible fix with examples, on an approved surface, with a revert route: eligible for the factory. Overridden.",
+    "rule": "override (policy: mixed-eligible)",
+    "override": {
+      "by": "github:lee-bookit",
+      "reason": "late-cancel records drive fees; a person should own this one"
+    },
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-08T21:49:59.199Z"
+  }
+}
