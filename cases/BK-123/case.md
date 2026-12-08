@@ -1,11 +1,11 @@
 # BK-123: Bookings download fails when a client name has an accent
 
-*Generated from events.jsonl (version 18). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 19). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Ready to go live · **Work class:** fix (fix fast path)
-**Flags:** reassessment suggested
+**State:** Live, checking with customer · **Work class:** fix (fix fast path)
+**Flags:** waiting for customer confirmation; reassessment suggested
 **Decision owner:** Iain (founder)
-**Next action:** Release bcc40fe (owner: the release owner)
+**Next action:** Confirm with the customer that it helped (owner: Iain (founder))
 **Linked to:** GitHub issue #123
 
 ## Request
@@ -47,8 +47,11 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 - Candidate bcc40fe (IainLickerish/bookit-demo#120) by factory:iain-software-factory
 - Verdict **pass** on bcc40fe against sr-1:6e1787a7fc7a/ex-1 by Raj (developer, reviews)
 
+## Releases
+- R-1: bcc40fe to **front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main)** on 2026-12-08 by Lee (lead engineer). released commit equals verified commit bcc40fe. Revert: close the demo copy
+
 ## Customer outcome
-- Not released yet.
+- Waiting for customer confirmation.
 
 ## History
 | # | When | Who | What |
@@ -71,3 +74,4 @@ Software factory under the mixed policy (bookit-routes-1, rule override (policy:
 | 16 | 2026-12-08 21:37 | Raj (developer, reviews) | Verdict on bcc40fe: pass |
 | 17 | 2026-12-08 21:37 | system:github | External action pending: comment on IainLickerish/bookit-demo#123 |
 | 18 | 2026-12-08 21:37 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPHsGQ) |
+| 19 | 2026-12-08 21:38 | Lee (lead engineer) | Released bcc40fe to front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main) (released commit equals verified commit bcc40fe) |

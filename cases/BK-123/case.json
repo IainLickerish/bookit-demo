@@ -1,12 +1,12 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 18,
-  "state": "ready",
+  "version": 19,
+  "state": "live",
   "closed_reason": null,
   "flags": {
     "blocked": null,
-    "awaiting_customer": false,
+    "awaiting_customer": true,
     "reassessment_suggested": true
   },
   "request": {
@@ -19,8 +19,8 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Release bcc40fe",
-    "owner": "role:release_owner"
+    "text": "Confirm with the customer that it helped",
+    "owner": "github:IainLickerish"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -205,7 +205,25 @@
       "status": "current"
     }
   ],
-  "releases": [],
+  "releases": [
+    {
+      "id": "R-1",
+      "released_sha": "bcc40fe5dfeaca528043c0e64ae6ee47b09d205c",
+      "artifact_digest": null,
+      "equivalence": {
+        "kind": "same_commit",
+        "verified_sha": "bcc40fe5dfeaca528043c0e64ae6ee47b09d205c",
+        "verification_id": "V-1",
+        "detail": "released commit equals verified commit bcc40fe"
+      },
+      "audience": "front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main)",
+      "revert_route": "close the demo copy",
+      "released_by": "github:lee-bookit",
+      "released_at": "2026-12-08T21:38:04.623Z",
+      "status": "live",
+      "reverted_reason": null
+    }
+  ],
   "observations": [],
   "closures": [],
   "intents": [
@@ -255,8 +273,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:37:49.661Z",
-  "last_substantive_at": "2026-12-08T21:37:21.402Z",
+  "updated_at": "2026-12-08T21:38:04.623Z",
+  "last_substantive_at": "2026-12-08T21:38:04.623Z",
   "history": [
     {
       "version": 1,
@@ -386,6 +404,13 @@
       "actor": "system:github",
       "at": "2026-12-08T21:37:49.661Z",
       "summary": "External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPHsGQ)"
+    },
+    {
+      "version": 19,
+      "type": "release",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:38:04.623Z",
+      "summary": "Released bcc40fe to front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main) (released commit equals verified commit bcc40fe)"
     }
   ],
   "routing": {
