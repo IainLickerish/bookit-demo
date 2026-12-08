@@ -33995,11 +33995,26 @@ var OBSERVED_WORDS = {
 var MISSING_HINTS = [
   ["a reproducible example", "example: what to do to see the problem"],
   ["a success example", 'success: what "fixed" looks like'],
-  ["a reason", "reason: why"],
+  ["the alternative considered", "alternative: what else you could do"],
   ["a success measure", "measure: how you will know"],
+  ["a learning question or a baseline", "question: what you want to learn"],
+  ["a review date or review trigger", "review: YYYY-MM-DD"],
   ["a reopening condition", "reopen-when: what would bring it back"],
-  ["a review date", "review: YYYY-MM-DD"]
+  ["a review date", "review: YYYY-MM-DD"],
+  ["the work this displaces", "displaces: what waits because of this"],
+  ["a reason", "reason: why"],
+  ["the date of the observation", "on: YYYY-MM-DD"],
+  ["what is missing", "missing: what you still need to know"]
 ];
+function missingHints(message) {
+  let rest = message;
+  const out = [];
+  for (const [label, key] of MISSING_HINTS) if (rest.includes(label)) {
+    out.push(key);
+    rest = rest.split(label).join("");
+  }
+  return out;
+}
 var KEYS = {
   reason: "reason",
   alternative: "alternative",
@@ -34360,8 +34375,8 @@ Record: ${record}`);
       await reply2(r.case, issue.number, `Recorded. ${summarise2(r.case)}`);
       await upstream(r.case, r.event);
     } else if (r.status === "rejected") {
-      const hints = MISSING_HINTS.filter(([label]) => r.rejection.message.includes(label)).map(([, key]) => `\`${key}\``);
-      const how = hints.length ? ` Comment again with ${hints.join(" and ")}, for example \`/${(comment.body ?? "").trim().split(/\s+/).slice(0, 2).join(" ").replace(/^\//, "")} ${hints[0].slice(1, -1)}\`.` : "";
+      const hints = missingHints(r.rejection.message).map((key) => `\`${key}\``);
+      const how = hints.length ? ` Comment again with ${hints.length > 1 ? `${hints.slice(0, -1).join(", ")} and ${hints.at(-1)}` : hints[0]}, for example \`/${(comment.body ?? "").trim().split(/\s+/).slice(0, 2).join(" ").replace(/^\//, "")} ${hints[0].slice(1, -1)}\`.` : "";
       await reply2(c, issue.number, `Not recorded: ${r.rejection.message}${how}`);
     }
     return { action: "comment", case_id: c.case_id, result: r.status, message: r.status === "rejected" ? r.rejection.message : void 0 };
@@ -36272,6 +36287,65 @@ program2.command("guardrails").description("copy the guardrails pack (AGENTS.md,
     process.stdout.write(`  wrote ${to}
 `);
   }
+});
+program2.command("sync").description("share your case-record steps: replay them on top of the shared branch, then push").option("--remote <name>", "git remote", "origin").option("--branch <name>", "the case-record branch", "starterpack-data").action(async (o) => {
+  const { execFileSync } = await import("node:child_process");
+  const dir = path4.resolve(g().dir);
+  const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    if (git("status", "--porcelain")) git("add", "-A"), git("commit", "-q", "-m", "Starter Pack: local steps");
+    git("fetch", "-q", o.remote, o.branch);
+    let ahead = false;
+    try {
+      git("merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD");
+      ahead = true;
+    } catch {
+    }
+    if (!ahead) {
+      const remoteIds = /* @__PURE__ */ new Set();
+      const local = [];
+      const caseIds = new Set([...git("ls-tree", "--name-only", "HEAD", "cases/").split("\n"), ...git("ls-tree", "--name-only", "FETCH_HEAD", "cases/").split("\n")].filter(Boolean).map((x) => x.replace(/^cases\//, "")));
+      const lines = (ref2, id) => {
+        try {
+          return git("show", `${ref2}:cases/${id}/events.jsonl`).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+        } catch {
+          return [];
+        }
+      };
+      for (const id of caseIds) for (const e of lines("FETCH_HEAD", id)) remoteIds.add(e.event_id);
+      for (const id of caseIds) local.push(...lines("HEAD", id).filter((e) => !remoteIds.has(e.event_id) && !e.type.startsWith("intent_")));
+      const localHead = git("rev-parse", "HEAD");
+      const base = (() => {
+        try {
+          return git("merge-base", "FETCH_HEAD", "HEAD");
+        } catch {
+          return null;
+        }
+      })();
+      const others = (base ? git("diff", "--name-only", "--diff-filter=AM", base, "HEAD") : git("ls-tree", "-r", "--name-only", "HEAD")).split("\n").filter((f) => f && !f.startsWith("cases/") && !f.startsWith(".pack/") && f !== ".gitignore");
+      git("reset", "-q", "--hard", "FETCH_HEAD");
+      if (others.length) git("checkout", localHead, "--", ...others);
+      const pack = await open();
+      for (const e of local.sort((a, b) => a.recorded_at.localeCompare(b.recorded_at))) {
+        const r = await pack.submit({ case_id: e.case_id, type: e.type, actor: e.actor, payload: e.payload, idempotency_key: e.idempotency_key, origin: e.origin, occurred_at: e.occurred_at });
+        process.stdout.write(r.status === "rejected" ? `\u2717 ${e.case_id} ${e.type}: no longer allowed after the shared changes: ${r.rejection.message}
+` : `\u2713 ${e.case_id} ${e.type} replayed (${r.status})
+`);
+        if (r.status === "accepted") await afterAccepted(pack, r);
+      }
+      if (git("status", "--porcelain")) git("add", "-A"), git("commit", "-q", "-m", "Starter Pack: local steps (replayed by pack sync)");
+    }
+    try {
+      git("push", "-q", o.remote, `HEAD:${o.branch}`);
+      process.stdout.write(`Shared: ${o.branch} is up to date.
+`);
+      return;
+    } catch {
+      process.stdout.write(`Someone else saved at the same moment; trying again (${attempt}/4).
+`);
+    }
+  }
+  fail('Could not share the steps after 4 tries. Run "pack sync" again in a minute.');
 });
 var DATA_BRANCH_NOTE = `Once the first case exists, copy the workflow to the case-record branch too, so command-line steps reach the issue within a minute:
   git fetch origin starterpack-data && git worktree add .pack-data starterpack-data
