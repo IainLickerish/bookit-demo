@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-123",
-  "version": 15,
-  "state": "checking",
+  "version": 16,
+  "state": "ready",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "The front desk downloads the week's bookings, and names are spelled exactly as on screen.",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Verify bcc40fe",
-    "owner": "github:raj-bookit"
+    "text": "Release bcc40fe",
+    "owner": "role:release_owner"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -158,7 +158,7 @@
       },
       "reviewer": null,
       "escalation_owner": null,
-      "status": "offered",
+      "status": "verification_complete",
       "route": {
         "route": "factory",
         "policy": "mixed",
@@ -188,7 +188,23 @@
       "status": "current"
     }
   ],
-  "verifications": [],
+  "verifications": [
+    {
+      "id": "V-1",
+      "assignment_id": "A-BK-123-2",
+      "candidate_sha": "bcc40fe5dfeaca528043c0e64ae6ee47b09d205c",
+      "candidate_tree_sha": "7ffccbca86308a92727c8a4bfd2aa0dbfe538f9d",
+      "scope_revision": "sr-1:6e1787a7fc7a",
+      "examples_version": "ex-1",
+      "expected": "accented and non-Latin names exported as shown; plain names unchanged; formulas neutralised; only staff can download",
+      "observed": "own test (3 names + formula) fails on main, passes on bcc40fe; 115 unit + 45 database tests pass; typecheck clean",
+      "verdict": "pass",
+      "verifier": "github:raj-bookit",
+      "environment": "local: Node 22, Bun 1.4.4, PostgreSQL 16",
+      "recorded_at": "2026-12-08T21:37:21.402Z",
+      "status": "current"
+    }
+  ],
   "releases": [],
   "observations": [],
   "closures": [],
@@ -230,8 +246,8 @@
     "github_issue": "123"
   },
   "created_at": "2026-12-08T21:34:39.235Z",
-  "updated_at": "2026-12-08T21:37:16.769Z",
-  "last_substantive_at": "2026-12-08T21:37:16.769Z",
+  "updated_at": "2026-12-08T21:37:21.402Z",
+  "last_substantive_at": "2026-12-08T21:37:21.402Z",
   "history": [
     {
       "version": 1,
@@ -340,6 +356,13 @@
       "actor": "github:lee-bookit",
       "at": "2026-12-08T21:37:16.769Z",
       "summary": "A-BK-123-2: verify offered to github:raj-bookit (person)"
+    },
+    {
+      "version": 16,
+      "type": "verify",
+      "actor": "github:raj-bookit",
+      "at": "2026-12-08T21:37:21.402Z",
+      "summary": "Verdict on bcc40fe: pass"
     }
   ],
   "routing": {
