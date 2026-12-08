@@ -9,7 +9,7 @@ audience: patient
 
 BookIt helps you arrange sessions with your physiotherapist at Acme Physio.
 Sign in at `/auth/sign-in` using the account supplied by the clinic. Choose **Book**
-to find a session or **My bookings** to review your appointments. Times are shown
+to find a session or **My bookings** to review your sessions. Times are shown
 in Europe/London, including changes between summer and winter time.
 
 For help, contact Alice Archer, Practice Manager, at `alice@acmephysio.test`.

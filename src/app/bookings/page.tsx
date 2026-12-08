@@ -79,7 +79,7 @@ export default async function MyBookingsPage({ searchParams }: { searchParams: S
       <h2>Upcoming</h2>
       {upcoming.length === 0 ? (
         <p data-testid="no-upcoming">
-          You have no upcoming appointments.{' '}
+          You have no upcoming sessions.{' '}
           <Link href="/slots" prefetch={false} className="underline">
             Book one
           </Link>
