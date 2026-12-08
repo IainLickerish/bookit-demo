@@ -1,10 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 6). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 9). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Decided · **Work class:** fix (fix fast path)
+**State:** Shaped · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Approve the scope (examples, behaviour to keep, exclusions) (owner: Iain (founder))
+**Next action:** Assign the work (owner: the engineering lead)
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -19,6 +19,15 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
   - Decided against evidence: none recorded
   - Fix fast path: understanding was skipped
 
+## Scope
+### sr-1:e50c54deb91e (ex-1) (current)
+- Example "confirmation email": input `A client books a session` → The email says "Your session at Acme Physio is confirmed"
+- Example "booking pages": input `A client opens Book, My bookings and Reschedule` → Headings and empty-list text say session, never appointment
+- Example "refusals": input `A client tries to change a session that has already started` → The message says session, not appointment
+- Keep: email subject and times unchanged apart from the word; staff pages keep working as today
+- Not included: renaming database tables or code identifiers
+- Approved by Iain (founder) on 2026-12-08
+
 ## Customer outcome
 - Not released yet.
 
@@ -31,3 +40,6 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 | 4 | 2026-12-08 21:57 | Iain (founder) | Decided: fix (fix fast path; understanding skipped). clients phone the front desk to ask what the difference is |
 | 5 | 2026-12-08 21:57 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
 | 6 | 2026-12-08 21:57 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPlEag) |
+| 7 | 2026-12-08 21:57 | Iain (founder) | Scope sr-1:e50c54deb91e approved (3 examples) |
+| 8 | 2026-12-08 21:57 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 9 | 2026-12-08 21:57 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPlrtw) |
