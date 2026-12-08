@@ -1,10 +1,10 @@
 # BK-128: Clients see "appointment" but the clinic says "session"
 
-*Generated from events.jsonl (version 11). Do not edit by hand: the journal is the source of truth. Audience: team.*
+*Generated from events.jsonl (version 13). Do not edit by hand: the journal is the source of truth. Audience: team.*
 
-**State:** Shaped · **Work class:** fix (fix fast path)
+**State:** In progress · **Work class:** fix (fix fast path)
 **Decision owner:** Iain (founder)
-**Next action:** Assign the work (owner: the engineering lead)
+**Next action:** Deliver a candidate change (owner: Dana (developer))
 **Linked to:** GitHub issue #128
 
 ## Request
@@ -28,6 +28,11 @@ Source: front-desk:call-2026-12-08-5 · Account: Acme Physio front desk
 - Not included: renaming database tables or code identifiers
 - Approved by Iain (founder) on 2026-12-08
 
+## Assignments
+| ID | Step | Executor | Status | Scope | Candidate |
+|---|---|---|---|---|---|
+| A-BK-128-1 | implement | Dana (developer) (person; claude-code, native seat) | offered | sr-1:e50c54deb91e |  |
+
 ## Route
 Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team.
 
@@ -48,3 +53,5 @@ Engineering team under the mixed policy (bookit-routes-1, rule outside-approved-
 | 9 | 2026-12-08 21:57 | system:github | External action confirmed: comment (IC_kwDOVUdXUM8AAAABwPlrtw) |
 | 10 | 2026-12-08 21:58 | Lee (lead engineer) | Route: engineering team (mixed policy, rule outside-approved-surface): The change is not entirely on a surface approved for the factory, so it goes to the team. |
 | 11 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |
+| 12 | 2026-12-08 21:58 | Lee (lead engineer) | A-BK-128-1: implement offered to github:dana-bookit (person) |
+| 13 | 2026-12-08 21:58 | system:github | External action pending: comment on IainLickerish/bookit-demo#128 |

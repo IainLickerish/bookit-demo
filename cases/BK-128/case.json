@@ -1,8 +1,8 @@
 {
   "schema": "starterpack/case/0.1",
   "case_id": "BK-128",
-  "version": 11,
-  "state": "shaped",
+  "version": 13,
+  "state": "in_progress",
   "closed_reason": null,
   "flags": {
     "blocked": null,
@@ -19,8 +19,8 @@
   "success_example": "Every page and email a client sees says \"session\", never \"appointment\".",
   "decision_owner": "github:IainLickerish",
   "next_action": {
-    "text": "Assign the work",
-    "owner": "role:engineering_lead"
+    "text": "Deliver a candidate change",
+    "owner": "github:dana-bookit"
   },
   "work_class": "fix",
   "fast_path": true,
@@ -84,7 +84,47 @@
     }
   ],
   "pending_scope_draft": null,
-  "assignments": [],
+  "assignments": [
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-BK-128-1",
+      "case_id": "BK-128",
+      "step": "implement",
+      "executor": {
+        "type": "person",
+        "id": "github:dana-bookit",
+        "host": "claude-code",
+        "route": "native_seat"
+      },
+      "scope_revision": "sr-1:e50c54deb91e",
+      "base_revision": "50332a1f0c89528969089c4b4e40aac9219c7f19",
+      "candidate_revision": null,
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [
+          "src/app/**",
+          "src/server/**",
+          "tests/**",
+          "docs/user-guide/**"
+        ],
+        "time_box_hours": 2,
+        "budget": null
+      },
+      "reviewer": "github:lee-bookit",
+      "escalation_owner": null,
+      "status": "offered",
+      "route": {
+        "route": "team",
+        "policy": "mixed",
+        "policy_version": "bookit-routes-1",
+        "reason": "The change is not entirely on a surface approved for the factory, so it goes to the team.",
+        "rule": "outside-approved-surface",
+        "override": null,
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-08T21:58:05.516Z"
+      }
+    }
+  ],
   "candidates": [],
   "verifications": [],
   "releases": [],
@@ -126,6 +166,15 @@
       "external_id": null,
       "created_at": "2026-12-08T21:58:05.534Z",
       "confirmed_at": null
+    },
+    {
+      "intent_id": "I-01M9BTM0JDKMQXG4HAESSMFB3T",
+      "action": "comment",
+      "target": "IainLickerish/bookit-demo#128",
+      "status": "pending",
+      "external_id": null,
+      "created_at": "2026-12-08T21:58:09.230Z",
+      "confirmed_at": null
     }
   ],
   "ai_use": {
@@ -137,8 +186,8 @@
     "github_issue": "128"
   },
   "created_at": "2026-12-08T21:56:56.769Z",
-  "updated_at": "2026-12-08T21:58:05.534Z",
-  "last_substantive_at": "2026-12-08T21:58:05.516Z",
+  "updated_at": "2026-12-08T21:58:09.230Z",
+  "last_substantive_at": "2026-12-08T21:58:09.213Z",
   "history": [
     {
       "version": 1,
@@ -215,6 +264,20 @@
       "type": "intent_created",
       "actor": "system:github",
       "at": "2026-12-08T21:58:05.534Z",
+      "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
+    },
+    {
+      "version": 12,
+      "type": "dispatch",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-08T21:58:09.213Z",
+      "summary": "A-BK-128-1: implement offered to github:dana-bookit (person)"
+    },
+    {
+      "version": 13,
+      "type": "intent_created",
+      "actor": "system:github",
+      "at": "2026-12-08T21:58:09.230Z",
       "summary": "External action pending: comment on IainLickerish/bookit-demo#128"
     }
   ],
