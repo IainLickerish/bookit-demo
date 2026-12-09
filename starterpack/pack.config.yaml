@@ -85,3 +85,17 @@ factory:
     - src/server/auth/**
     - .github/**
   policy_version: bookit-routes-1
+releases:
+  term: merged
+agents:
+  - id: agent:evidence-skill
+    name: Evidence skill
+    skill: evidence
+  - id: agent:shaping-skill
+    name: Shaping skill
+    skill: shaping
+  - id: agent:outcome-skill
+    name: Outcome-review skill
+    skill: outcome-review
+  - id: agent:decision-skill
+    name: Decision helper
