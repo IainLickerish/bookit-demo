@@ -41,7 +41,7 @@ export default async function ReschedulePage({
 
   return (
     <section>
-      <h1>Reschedule your appointment</h1>
+      <h1>Reschedule your session</h1>
       {error ? (
         <p role="alert" className="alert" data-testid="booking-error">
           {error}
