@@ -1,8 +1,8 @@
 import { and, eq } from 'drizzle-orm';
-import { bookings, slots } from '@/db/schema';
+import { bookings, practitioners, slots } from '@/db/schema';
 import { isUniqueViolation } from '../errors';
 import { loadClinicSettings } from '../settings';
-import { findBookableSlot } from '../slots/queries';
+import { findBookableSlot, isSlotBlocked } from '../slots/queries';
 import type { BookingDependencies } from './book';
 import { BookingError } from './errors';
 import { findBookingForPatient, isUuid, ONE_CONFIRMED_BOOKING_PER_SLOT, type BookingView } from './queries';
@@ -42,6 +42,15 @@ export async function rescheduleBooking(
     const target = await findBookableSlot(tx, request.newSlotId);
     if (!target) {
       throw new BookingError('slot_not_found');
+    }
+    // Waits for a block of this practitioner being saved at the same moment, so the check below sees it.
+    await tx
+      .select({ id: practitioners.id })
+      .from(practitioners)
+      .where(eq(practitioners.id, target.practitionerId))
+      .for('share');
+    if (await isSlotBlocked(tx, target.id)) {
+      throw new BookingError('slot_blocked');
     }
     assertSlotBookable(target.startsAt, now, settings);
     try {

@@ -1,5 +1,6 @@
+import { eq } from 'drizzle-orm';
 import type { Database } from '@/db/client';
-import { bookings } from '@/db/schema';
+import { bookings, practitioners } from '@/db/schema';
 import type { Clock } from '@/lib/clock';
 import { newId } from '@/lib/ids';
 import type { Logger } from '@/lib/logger';
@@ -7,7 +8,7 @@ import { isUniqueViolation } from '../errors';
 import { composeConfirmation } from '../notifications/confirmation';
 import { deliverEmail, type MailSettings } from '../notifications/deliver';
 import { loadClinicSettings } from '../settings';
-import { findBookableSlot } from '../slots/queries';
+import { findBookableSlot, isSlotBlocked } from '../slots/queries';
 import { findUserById } from '../users';
 import { BookingError } from './errors';
 import { findBookingForPatient, ONE_CONFIRMED_BOOKING_PER_SLOT, type BookingView } from './queries';
@@ -38,6 +39,15 @@ export async function bookSlot(deps: BookingDependencies, request: BookSlotReque
     const slot = await findBookableSlot(tx, request.slotId);
     if (!slot) {
       throw new BookingError('slot_not_found');
+    }
+    // Waits for a block of this practitioner being saved at the same moment, so the check below sees it.
+    await tx
+      .select({ id: practitioners.id })
+      .from(practitioners)
+      .where(eq(practitioners.id, slot.practitionerId))
+      .for('share');
+    if (await isSlotBlocked(tx, slot.id)) {
+      throw new BookingError('slot_blocked');
     }
     assertSlotBookable(slot.startsAt, now, settings);
     const id = newId(deps.clock);
