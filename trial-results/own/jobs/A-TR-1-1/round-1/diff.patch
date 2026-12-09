@@ -1,0 +1,139 @@
+diff --git a/src/server/admin/http.ts b/src/server/admin/http.ts
+index 8df9ff6..28e70af 100644
+--- a/src/server/admin/http.ts
++++ b/src/server/admin/http.ts
+@@ -1,7 +1,7 @@
+ import type { BookingDependencies } from '@/server/bookings/book';
+ import { findSessionUser } from '@/server/auth/session';
+ import { loadClinicSettings } from '@/server/settings';
+-import { bookingsCsv, ExportEncodingError } from '@/server/export/csv';
++import { bookingsCsv } from '@/server/export/csv';
+ import { reportError } from '@/server/error-reporting';
+ import { listAdminBookings, parseBookingFilters } from './bookings';
+ import { UnknownReportTypeError } from './report-type';
+@@ -64,7 +64,6 @@ export async function adminReportResponse(
+         : { bookings: rows };
+     return Response.json(data, { headers: privateHeaders });
+   } catch (error) {
+-    if (error instanceof ExportEncodingError) reportError(error, { operation: 'admin.export' });
+     if (error instanceof UnknownReportTypeError) reportError(error, { operation: 'admin.report' });
+     // Database/provider exceptions may include bound personal data. Do not log them.
+     deps.log.error({ event: 'admin.report_failed' }, 'Admin report unavailable');
+diff --git a/src/server/export/csv.ts b/src/server/export/csv.ts
+index 2102749..4bf5652 100644
+--- a/src/server/export/csv.ts
++++ b/src/server/export/csv.ts
+@@ -1,17 +1,5 @@
+ import type { AdminBooking } from '@/server/admin/bookings';
+ 
+-export class ExportEncodingError extends Error {
+-  override readonly name = 'ExportEncodingError';
+-
+-  constructor() {
+-    super('Unsupported character in client name');
+-  }
+-}
+-
+-function assertAscii(value: string): void {
+-  if (/[^\p{ASCII}]/u.test(value)) throw new ExportEncodingError();
+-}
+-
+ /** RFC 4180 quoting plus spreadsheet-formula neutralisation for untrusted text. */
+ export function csvField(value: string): string {
+   const safe = /^[\s\u0000-\u001f]*[=+\-@]/u.test(value) || /^[\t\r\n]/u.test(value) ? `'${value}` : value;
+@@ -19,7 +7,6 @@ export function csvField(value: string): string {
+ }
+ 
+ export function bookingsCsv(rows: readonly AdminBooking[]): string {
+-  for (const row of rows) assertAscii(row.patientName);
+   const header = [
+     'Booking ID',
+     'Patient',
+diff --git a/tests/helpers/admin-fixture.ts b/tests/helpers/admin-fixture.ts
+index 6ea2fbe..64095d1 100644
+--- a/tests/helpers/admin-fixture.ts
++++ b/tests/helpers/admin-fixture.ts
+@@ -6,7 +6,7 @@ import { createPractitioner } from '@/server/practitioners';
+ import { createUser } from '@/server/users';
+ import { TEST_PASSWORD } from './clinic';
+ 
+-export const ADMIN_PATIENT_NAMES = ['Zoe Bronte', 'Lukasz Wisniewski', 'Siobhan O Briain', 'Ada, "Clinic"\nTest'];
++export const ADMIN_PATIENT_NAMES = ['Zoë Brontë', 'Lukasz Wisniewski', 'Siobhan O Briain', 'Ada, "Clinic"\nTest'];
+ 
+ /** Fictional records on both sides of the London clock-change day's boundaries. */
+ export async function seedAdminBookings(db: Database, clock: Clock, prefix = 'admin-fixture') {
+diff --git a/tests/integration/admin-reports.int.test.ts b/tests/integration/admin-reports.int.test.ts
+index eeb4c73..09e0ca8 100644
+--- a/tests/integration/admin-reports.int.test.ts
++++ b/tests/integration/admin-reports.int.test.ts
+@@ -36,7 +36,7 @@ function report(query = '', token: string | undefined = adminToken, format: 'csv
+ }
+ 
+ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin export, filters and security', () => {
+-  it('exports fictional ASCII names, with attachment headers and privacy-safe count logs', async () => {
++  it('exports fictional names, including accented ones, with attachment headers and privacy-safe count logs', async () => {
+     const response = await report();
+     expect(response.status).toBe(200);
+     expect(response.headers.get('content-type')).toBe('text/csv; charset=utf-8');
+diff --git a/tests/unit/admin-csv.test.ts b/tests/unit/admin-csv.test.ts
+index be9d1c7..6dd00be 100644
+--- a/tests/unit/admin-csv.test.ts
++++ b/tests/unit/admin-csv.test.ts
+@@ -1,8 +1,22 @@
+ import { describe, expect, it } from 'vitest';
+-import { parseBookingFilters } from '@/server/admin/bookings';
++import { parseBookingFilters, type AdminBooking } from '@/server/admin/bookings';
+ import { adminSettingsInput } from '@/server/admin/settings';
+ import { bookingsCsv, csvField } from '@/server/export/csv';
+ 
++function rowWith(patientName: string): AdminBooking {
++  return {
++    id: 'booking-1',
++    patientName,
++    practitionerId: 'p1',
++    practitionerName: 'Pat',
++    startsAt: new Date('2026-10-25T09:00:00Z'),
++    endsAt: new Date('2026-10-25T09:45:00Z'),
++    status: 'confirmed',
++    lateCancellation: false,
++    phone: null,
++  };
++}
++
+ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin CSV and validation', () => {
+   it('writes a BOM, RFC 4180 quotes and CRLF records with embedded newlines', () => {
+     const csv = bookingsCsv([
+@@ -32,6 +46,33 @@ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin CSV and validation', () => {
+       expect(csvField(value)).toBe(`"'${value.replaceAll('"', '""')}"`);
+     },
+   );
++  it('exports accented patient names without failing', () => {
++    let csv = '';
++    expect(() => {
++      csv = bookingsCsv([rowWith('Zoë Brontë')]);
++    }).not.toThrow();
++    expect(csv).toContain('"Zoë Brontë"');
++  });
++  it('writes accented names as UTF-8 after a BOM so spreadsheets show them unchanged', () => {
++    const bytes = Buffer.from(bookingsCsv([rowWith('Zoë Brontë')]), 'utf8');
++    expect([...bytes.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
++    expect(bytes.includes(Buffer.from([0xc3, 0xab]))).toBe(true);
++    expect(bytes.includes(Buffer.from('Zoë Brontë', 'utf8'))).toBe(true);
++    const text = bytes.toString('utf8');
++    expect(text).toContain('Zoë Brontë');
++    expect(text).not.toContain('Zoe Bronte');
++  });
++  it('keeps the same columns in the same order', () => {
++    const [header] = bookingsCsv([rowWith('Zoë Brontë')])
++      .slice(1)
++      .split('\r\n');
++    expect(header).toBe(
++      '"Booking ID","Patient","Practitioner","Start (UTC)","End (UTC)","Status","Late cancellation","Phone"',
++    );
++  });
++  it.each(['=Zoë', '+Zoë', '-Zoë', '@Zoë'])('still neutralises formula-leading accented names: %j', (value) => {
++    expect(bookingsCsv([rowWith(value)])).toContain(`"'${value}"`);
++  });
+   it('keeps normal commas, quotes and newlines inside one field', () => {
+     expect(csvField('Ada, "Clinic"\nTest')).toBe('"Ada, ""Clinic""\nTest"');
+   });

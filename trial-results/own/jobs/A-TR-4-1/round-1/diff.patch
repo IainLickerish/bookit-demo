@@ -1,0 +1,1921 @@
+diff --git a/docs/user-guide/acme/02-booking-an-appointment.md b/docs/user-guide/acme/02-booking-an-appointment.md
+index 0967df3..5dad6cc 100644
+--- a/docs/user-guide/acme/02-booking-an-appointment.md
++++ b/docs/user-guide/acme/02-booking-an-appointment.md
+@@ -13,4 +13,5 @@ details before confirming. You can provide a phone number, but it is optional.
+ 
+ Slots are offered up to 220 days ahead. All times use Europe/London. A slot can
+ be booked by only one patient; if somebody books it first, choose another time.
++If your physiotherapist is away, those times are not offered.
+ Your confirmed session appears under **My bookings** at `/bookings`.
+diff --git a/docs/user-guide/acme/06-viewing-bookings.md b/docs/user-guide/acme/06-viewing-bookings.md
+index d476635..31b15a2 100644
+--- a/docs/user-guide/acme/06-viewing-bookings.md
++++ b/docs/user-guide/acme/06-viewing-bookings.md
+@@ -14,3 +14,17 @@ the view; an empty list means no appointments match the current selection.
+ 
+ The table includes patient names and booking status. Only authorised Acme clinic
+ staff should use this page. Patients see their own appointments through **My bookings**.
++
++## Blocking a physiotherapist's time
++
++When a physiotherapist is away, for example on a course or off sick, open
++**Blocked time** from `/admin` (it is at `/admin/blocks`). Choose the
++physiotherapist, the date, and the **From** and **Until** times (Europe/London),
++then choose **Block time**.
++
++Clients can no longer book or move a session into any slot that overlaps the
++blocked time. Sessions already booked in that time are listed under the block
++and are **not** cancelled. BookIt does not email those clients, so contact them
++yourself.
++
++To make the time bookable again, choose **Remove block**.
+diff --git a/drizzle/0002_practitioner_block.sql b/drizzle/0002_practitioner_block.sql
+new file mode 100644
+index 0000000..1475695
+--- /dev/null
++++ b/drizzle/0002_practitioner_block.sql
+@@ -0,0 +1,11 @@
++CREATE TABLE "practitioner_block" (
++	"id" uuid PRIMARY KEY NOT NULL,
++	"practitioner_id" uuid NOT NULL,
++	"starts_at" timestamp with time zone NOT NULL,
++	"ends_at" timestamp with time zone NOT NULL,
++	"created_at" timestamp with time zone NOT NULL,
++	CONSTRAINT "practitioner_block_ends_after_start" CHECK ("ends_at" > "starts_at")
++);
++--> statement-breakpoint
++ALTER TABLE "practitioner_block" ADD CONSTRAINT "practitioner_block_practitioner_id_practitioner_id_fk" FOREIGN KEY ("practitioner_id") REFERENCES "public"."practitioner"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
++CREATE INDEX "practitioner_block_practitioner_ends_idx" ON "practitioner_block" USING btree ("practitioner_id","ends_at");
+\ No newline at end of file
+diff --git a/drizzle/meta/0002_snapshot.json b/drizzle/meta/0002_snapshot.json
+new file mode 100644
+index 0000000..e9da90e
+--- /dev/null
++++ b/drizzle/meta/0002_snapshot.json
+@@ -0,0 +1,813 @@
++{
++  "id": "ed99d0d5-deea-4af2-8070-621e9329e946",
++  "prevId": "1eadf702-42f7-4ac6-867f-a3bb0b0e5e6a",
++  "version": "7",
++  "dialect": "postgresql",
++  "tables": {
++    "public.booking": {
++      "name": "booking",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "patient_id": {
++          "name": "patient_id",
++          "type": "uuid",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "slot_id": {
++          "name": "slot_id",
++          "type": "uuid",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "status": {
++          "name": "status",
++          "type": "booking_status",
++          "typeSchema": "public",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "late_cancellation": {
++          "name": "late_cancellation",
++          "type": "boolean",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "phone": {
++          "name": "phone",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "reschedule_count": {
++          "name": "reschedule_count",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "cancelled_at": {
++          "name": "cancelled_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": false
++        }
++      },
++      "indexes": {
++        "booking_one_confirmed_per_slot": {
++          "name": "booking_one_confirmed_per_slot",
++          "columns": [
++            {
++              "expression": "slot_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": true,
++          "where": "\"status\" = 'confirmed'",
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        },
++        "booking_patient_idx": {
++          "name": "booking_patient_idx",
++          "columns": [
++            {
++              "expression": "patient_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "booking_patient_id_user_id_fk": {
++          "name": "booking_patient_id_user_id_fk",
++          "tableFrom": "booking",
++          "tableTo": "user",
++          "columnsFrom": [
++            "patient_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "booking_slot_id_slot_id_fk": {
++          "name": "booking_slot_id_slot_id_fk",
++          "tableFrom": "booking",
++          "tableTo": "slot",
++          "columnsFrom": [
++            "slot_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "booking_cancelled_at_matches_status": {
++          "name": "booking_cancelled_at_matches_status",
++          "value": "(\"status\" = 'cancelled') = (\"cancelled_at\" is not null)"
++        },
++        "booking_late_only_when_cancelled": {
++          "name": "booking_late_only_when_cancelled",
++          "value": "not \"late_cancellation\" or \"status\" = 'cancelled'"
++        },
++        "booking_reschedule_count_nonnegative": {
++          "name": "booking_reschedule_count_nonnegative",
++          "value": "\"reschedule_count\" >= 0"
++        }
++      },
++      "isRLSEnabled": false
++    },
++    "public.clinic_settings": {
++      "name": "clinic_settings",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "smallint",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "clinic_name": {
++          "name": "clinic_name",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "time_zone": {
++          "name": "time_zone",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "late_cancellation_hours": {
++          "name": "late_cancellation_hours",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "include_contact_in_confirmation": {
++          "name": "include_contact_in_confirmation",
++          "type": "boolean",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "slot_horizon_days": {
++          "name": "slot_horizon_days",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "session_minutes": {
++          "name": "session_minutes",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "max_reschedules_per_booking": {
++          "name": "max_reschedules_per_booking",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "clinic_settings_single_row": {
++          "name": "clinic_settings_single_row",
++          "value": "\"id\" = 1"
++        },
++        "clinic_settings_ranges": {
++          "name": "clinic_settings_ranges",
++          "value": "\"late_cancellation_hours\" between 0 and 336 and \"slot_horizon_days\" between 1 and 366 and \"session_minutes\" between 5 and 480 and \"max_reschedules_per_booking\" between 0 and 20"
++        }
++      },
++      "isRLSEnabled": false
++    },
++    "public.password_reset_token": {
++      "name": "password_reset_token",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "user_id": {
++          "name": "user_id",
++          "type": "uuid",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "tenant": {
++          "name": "tenant",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "token_hash": {
++          "name": "token_hash",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "expires_at": {
++          "name": "expires_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "used_at": {
++          "name": "used_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": false
++        }
++      },
++      "indexes": {
++        "password_reset_token_hash_key": {
++          "name": "password_reset_token_hash_key",
++          "columns": [
++            {
++              "expression": "token_hash",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": true,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        },
++        "password_reset_token_user_idx": {
++          "name": "password_reset_token_user_idx",
++          "columns": [
++            {
++              "expression": "user_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "password_reset_token_user_id_user_id_fk": {
++          "name": "password_reset_token_user_id_user_id_fk",
++          "tableFrom": "password_reset_token",
++          "tableTo": "user",
++          "columnsFrom": [
++            "user_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "cascade",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "password_reset_token_expires_after_created": {
++          "name": "password_reset_token_expires_after_created",
++          "value": "\"expires_at\" > \"created_at\""
++        }
++      },
++      "isRLSEnabled": false
++    },
++    "public.practitioner_block": {
++      "name": "practitioner_block",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "practitioner_id": {
++          "name": "practitioner_id",
++          "type": "uuid",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "starts_at": {
++          "name": "starts_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "ends_at": {
++          "name": "ends_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "practitioner_block_practitioner_ends_idx": {
++          "name": "practitioner_block_practitioner_ends_idx",
++          "columns": [
++            {
++              "expression": "practitioner_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            },
++            {
++              "expression": "ends_at",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "practitioner_block_practitioner_id_practitioner_id_fk": {
++          "name": "practitioner_block_practitioner_id_practitioner_id_fk",
++          "tableFrom": "practitioner_block",
++          "tableTo": "practitioner",
++          "columnsFrom": [
++            "practitioner_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "practitioner_block_ends_after_start": {
++          "name": "practitioner_block_ends_after_start",
++          "value": "\"ends_at\" > \"starts_at\""
++        }
++      },
++      "isRLSEnabled": false
++    },
++    "public.practitioner": {
++      "name": "practitioner",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "name": {
++          "name": "name",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "bio": {
++          "name": "bio",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "working_days": {
++          "name": "working_days",
++          "type": "smallint[]",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "workday_start": {
++          "name": "workday_start",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "workday_end": {
++          "name": "workday_end",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "active": {
++          "name": "active",
++          "type": "boolean",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "practitioner_active_idx": {
++          "name": "practitioner_active_idx",
++          "columns": [
++            {
++              "expression": "active",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "practitioner_workday_format": {
++          "name": "practitioner_workday_format",
++          "value": "\"workday_start\" ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' and \"workday_end\" ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'"
++        },
++        "practitioner_workday_order": {
++          "name": "practitioner_workday_order",
++          "value": "\"workday_end\" > \"workday_start\""
++        },
++        "practitioner_working_days_valid": {
++          "name": "practitioner_working_days_valid",
++          "value": "\"working_days\" <@ array[1,2,3,4,5,6,7]::smallint[]"
++        }
++      },
++      "isRLSEnabled": false
++    },
++    "public.session": {
++      "name": "session",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "user_id": {
++          "name": "user_id",
++          "type": "uuid",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "token_hash": {
++          "name": "token_hash",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "expires_at": {
++          "name": "expires_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "session_token_hash_key": {
++          "name": "session_token_hash_key",
++          "columns": [
++            {
++              "expression": "token_hash",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": true,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        },
++        "session_user_idx": {
++          "name": "session_user_idx",
++          "columns": [
++            {
++              "expression": "user_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "session_user_id_user_id_fk": {
++          "name": "session_user_id_user_id_fk",
++          "tableFrom": "session",
++          "tableTo": "user",
++          "columnsFrom": [
++            "user_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "cascade",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.slot": {
++      "name": "slot",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "practitioner_id": {
++          "name": "practitioner_id",
++          "type": "uuid",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "starts_at": {
++          "name": "starts_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "ends_at": {
++          "name": "ends_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "slot_practitioner_start_key": {
++          "name": "slot_practitioner_start_key",
++          "columns": [
++            {
++              "expression": "practitioner_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            },
++            {
++              "expression": "starts_at",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": true,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        },
++        "slot_starts_at_idx": {
++          "name": "slot_starts_at_idx",
++          "columns": [
++            {
++              "expression": "starts_at",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "slot_practitioner_id_practitioner_id_fk": {
++          "name": "slot_practitioner_id_practitioner_id_fk",
++          "tableFrom": "slot",
++          "tableTo": "practitioner",
++          "columnsFrom": [
++            "practitioner_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "slot_ends_after_start": {
++          "name": "slot_ends_after_start",
++          "value": "\"ends_at\" > \"starts_at\""
++        }
++      },
++      "isRLSEnabled": false
++    },
++    "public.user": {
++      "name": "user",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "uuid",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "email": {
++          "name": "email",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "name": {
++          "name": "name",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "role": {
++          "name": "role",
++          "type": "user_role",
++          "typeSchema": "public",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "phone": {
++          "name": "phone",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "password_hash": {
++          "name": "password_hash",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "user_email_key": {
++          "name": "user_email_key",
++          "columns": [
++            {
++              "expression": "email",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": true,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {
++        "user_email_lowercase": {
++          "name": "user_email_lowercase",
++          "value": "\"email\" = lower(\"email\")"
++        }
++      },
++      "isRLSEnabled": false
++    }
++  },
++  "enums": {
++    "public.booking_status": {
++      "name": "booking_status",
++      "schema": "public",
++      "values": [
++        "confirmed",
++        "cancelled"
++      ]
++    },
++    "public.user_role": {
++      "name": "user_role",
++      "schema": "public",
++      "values": [
++        "patient",
++        "admin"
++      ]
++    }
++  },
++  "schemas": {},
++  "sequences": {},
++  "roles": {},
++  "policies": {},
++  "views": {},
++  "_meta": {
++    "columns": {},
++    "schemas": {},
++    "tables": {}
++  }
++}
+\ No newline at end of file
+diff --git a/drizzle/meta/_journal.json b/drizzle/meta/_journal.json
+index 734b758..9a85425 100644
+--- a/drizzle/meta/_journal.json
++++ b/drizzle/meta/_journal.json
+@@ -15,6 +15,13 @@
+       "when": 1792777770223,
+       "tag": "0001_password_reset",
+       "breakpoints": true
++    },
++    {
++      "idx": 2,
++      "version": "7",
++      "when": 1796834186331,
++      "tag": "0002_practitioner_block",
++      "breakpoints": true
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/src/app/admin/blocks/actions.ts b/src/app/admin/blocks/actions.ts
+new file mode 100644
+index 0000000..878319f
+--- /dev/null
++++ b/src/app/admin/blocks/actions.ts
+@@ -0,0 +1,57 @@
++'use server';
++
++import { revalidatePath } from 'next/cache';
++import { redirect } from 'next/navigation';
++import { getDatabase } from '@/db/client';
++import { createTimeBlock, parseTimeBlockInput, removeTimeBlock, TimeBlockError } from '@/server/admin/blocks';
++import { adminDependencies, requireAdmin } from '@/server/admin/context';
++import { withoutQueryDetails } from '@/server/errors';
++import { loadClinicSettings } from '@/server/settings';
++
++function formText(form: FormData, name: string): string {
++  const value = form.get(name);
++  return typeof value === 'string' ? value : '';
++}
++
++/** The code of a refused block operation; anything else is rethrown. */
++function refusalCode(error: unknown): string {
++  if (error instanceof TimeBlockError) return error.code;
++  throw withoutQueryDetails(error);
++}
++
++export async function blockTimeAction(form: FormData): Promise<void> {
++  const user = await requireAdmin();
++  const settings = await loadClinicSettings(getDatabase());
++  const input = parseTimeBlockInput(
++    {
++      practitionerId: formText(form, 'practitionerId'),
++      date: formText(form, 'date'),
++      startTime: formText(form, 'startTime'),
++      endTime: formText(form, 'endTime'),
++    },
++    settings.timeZone,
++  );
++  if (!input) redirect('/admin/blocks?error=invalid');
++  let destination: string;
++  try {
++    const { affected } = await createTimeBlock(await adminDependencies(), user.id, input);
++    destination = affected.length === 0 ? '/admin/blocks?notice=blocked' : '/admin/blocks?notice=blocked_with_bookings';
++  } catch (error) {
++    destination = `/admin/blocks?error=${refusalCode(error)}`;
++  }
++  revalidatePath('/admin/blocks');
++  redirect(destination);
++}
++
++export async function removeBlockAction(form: FormData): Promise<void> {
++  const user = await requireAdmin();
++  let destination: string;
++  try {
++    await removeTimeBlock(await adminDependencies(), user.id, formText(form, 'blockId'));
++    destination = '/admin/blocks?notice=block_removed';
++  } catch (error) {
++    destination = `/admin/blocks?error=${refusalCode(error)}`;
++  }
++  revalidatePath('/admin/blocks');
++  redirect(destination);
++}
+diff --git a/src/app/admin/blocks/page.tsx b/src/app/admin/blocks/page.tsx
+new file mode 100644
+index 0000000..fef8e32
+--- /dev/null
++++ b/src/app/admin/blocks/page.tsx
+@@ -0,0 +1,121 @@
++import Link from 'next/link';
++import { getDatabase } from '@/db/client';
++import { getClock } from '@/lib/clock';
++import { formatLocalTime, formatSlot } from '@/lib/time';
++import { listUpcomingBlocks } from '@/server/admin/blocks';
++import { listAdminPractitioners } from '@/server/admin/bookings';
++import { requireAdmin } from '@/server/admin/context';
++import { loadClinicSettings } from '@/server/settings';
++import { blockErrorText, noticeText, single, type SearchParams } from '../../messages';
++import { blockTimeAction, removeBlockAction } from './actions';
++
++export default async function AdminBlocksPage({ searchParams }: { searchParams: SearchParams }) {
++  await requireAdmin();
++  const params = await searchParams;
++  const notice = noticeText(single(params.notice));
++  const error = blockErrorText(single(params.error));
++  const db = getDatabase();
++  const settings = await loadClinicSettings(db);
++  const [practitioners, blocks] = await Promise.all([
++    listAdminPractitioners(db),
++    listUpcomingBlocks(db, getClock().now(), settings.timeZone),
++  ]);
++  return (
++    <section>
++      <h1>Blocked time</h1>
++      <p>
++        <Link href="/admin" prefetch={false} className="underline">
++          Back to bookings
++        </Link>
++      </p>
++      {notice ? (
++        <p role="status" className="notice" data-testid="block-notice">
++          {notice}
++        </p>
++      ) : null}
++      {error ? (
++        <p role="alert" className="alert" data-testid="block-error">
++          {error}
++        </p>
++      ) : null}
++      <form action={blockTimeAction} className="my-6 grid gap-4 sm:grid-cols-2">
++        <label>
++          Physiotherapist
++          <select name="practitionerId" required defaultValue="" data-testid="block-practitioner">
++            <option value="" disabled>
++              Choose a physiotherapist
++            </option>
++            {practitioners.map((person) => (
++              <option key={person.id} value={person.id}>
++                {person.name}
++              </option>
++            ))}
++          </select>
++        </label>
++        <label>
++          Date ({settings.timeZone})
++          <input type="date" name="date" required data-testid="block-date" />
++        </label>
++        <label>
++          From
++          <input type="time" name="startTime" required data-testid="block-start" />
++        </label>
++        <label>
++          Until
++          <input type="time" name="endTime" required data-testid="block-end" />
++        </label>
++        <div>
++          <button type="submit" className="button" data-testid="block-submit">
++            Block time
++          </button>
++        </div>
++      </form>
++      {blocks.length === 0 ? (
++        <p data-testid="no-blocks">No time is blocked.</p>
++      ) : (
++        <ul className="space-y-2" data-testid="blocks">
++          {blocks.map((block) => (
++            <li
++              key={block.id}
++              className="rounded border border-slate-200 bg-white p-4"
++              data-testid="block-row"
++              data-block-id={block.id}
++            >
++              <div className="flex flex-wrap items-center justify-between gap-3">
++                <div>
++                  <p className="font-medium" data-testid="block-when">
++                    {formatSlot(block.startsAt, settings.timeZone)} to{' '}
++                    {formatLocalTime(block.endsAt, settings.timeZone)}
++                  </p>
++                  <p className="text-sm text-slate-600">{block.practitionerName}</p>
++                </div>
++                <form action={removeBlockAction}>
++                  <input type="hidden" name="blockId" value={block.id} />
++                  <button type="submit" className="button-secondary" data-testid="block-remove">
++                    Remove block
++                  </button>
++                </form>
++              </div>
++              {block.affected.length === 0 ? (
++                <p className="mt-2 text-sm" data-testid="block-no-affected">
++                  No sessions are booked in this time.
++                </p>
++              ) : (
++                <>
++                  <p className="mt-2 text-sm">Still booked in this time (not cancelled):</p>
++                  <ul className="text-sm" data-testid="block-affected">
++                    {block.affected.map((booking) => (
++                      <li key={booking.id} data-testid="block-affected-booking">
++                        {booking.patientName}, {formatSlot(booking.startsAt, settings.timeZone)}
++                      </li>
++                    ))}
++                  </ul>
++                </>
++              )}
++            </li>
++          ))}
++        </ul>
++      )}
++    </section>
++  );
++}
+diff --git a/src/app/admin/page.tsx b/src/app/admin/page.tsx
+index 862fbd5..36acb99 100644
+--- a/src/app/admin/page.tsx
++++ b/src/app/admin/page.tsx
+@@ -36,6 +36,10 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
+         <Link href="/admin/settings" prefetch={false} className="underline" data-testid="admin-settings-link">
+           Clinic settings
+         </Link>
++        {' · '}
++        <Link href="/admin/blocks" prefetch={false} className="underline" data-testid="admin-blocks-link">
++          Blocked time
++        </Link>
+       </p>
+       <form method="get" action="/admin" className="my-6 grid gap-4 sm:grid-cols-3">
+         <label>
+diff --git a/src/app/messages.ts b/src/app/messages.ts
+index 5d7f988..3071f1f 100644
+--- a/src/app/messages.ts
++++ b/src/app/messages.ts
+@@ -1,3 +1,4 @@
++import type { TimeBlockRefusalCode } from '@/server/admin/blocks';
+ import { BOOKING_ERRORS, isBookingErrorCode } from '@/server/bookings/errors';
+ 
+ const NOTICES = {
+@@ -5,8 +6,18 @@ const NOTICES = {
+   cancelled: 'Booking cancelled.',
+   cancelled_late: 'Booking cancelled. This was a late cancellation.',
+   rescheduled: 'Booking rescheduled.',
++  blocked: 'Time blocked.',
++  blocked_with_bookings: 'Time blocked. The sessions listed below are still booked; contact those clients.',
++  block_removed: 'Block removed. The time can be booked again.',
+ } as const;
+ 
++const BLOCK_ERRORS = {
++  invalid: 'Choose a physiotherapist, a date, and an end time after the start time.',
++  ended: 'That time has already passed. Choose a time that has not ended yet.',
++  not_found: 'We could not find that block. It may already have been removed.',
++  not_staff: 'Only clinic staff can block time.',
++} as const satisfies Record<TimeBlockRefusalCode, string>;
++
+ export type NoticeCode = keyof typeof NOTICES;
+ 
+ export function single(value: string | string[] | undefined): string | undefined {
+@@ -23,4 +34,9 @@ export function errorText(code: string | undefined): string | null {
+   return isBookingErrorCode(code) ? BOOKING_ERRORS[code].message : null;
+ }
+ 
++/** Text for a time block error code from the query string; unknown codes show nothing. */
++export function blockErrorText(code: string | undefined): string | null {
++  return code !== undefined && Object.hasOwn(BLOCK_ERRORS, code) ? BLOCK_ERRORS[code as TimeBlockRefusalCode] : null;
++}
++
+ export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+diff --git a/src/db/schema.ts b/src/db/schema.ts
+index f514b14..a075aed 100644
+--- a/src/db/schema.ts
++++ b/src/db/schema.ts
+@@ -116,6 +116,24 @@ export const slots = pgTable(
+   ],
+ );
+ 
++/** Time when a practitioner cannot be booked, for example a course or sick leave. */
++export const practitionerBlocks = pgTable(
++  'practitioner_block',
++  {
++    id: uuid('id').primaryKey(),
++    practitionerId: uuid('practitioner_id')
++      .notNull()
++      .references(() => practitioners.id),
++    startsAt: instant('starts_at').notNull(),
++    endsAt: instant('ends_at').notNull(),
++    createdAt: instant('created_at').notNull(),
++  },
++  (t) => [
++    index('practitioner_block_practitioner_ends_idx').on(t.practitionerId, t.endsAt),
++    check('practitioner_block_ends_after_start', sql`"ends_at" > "starts_at"`),
++  ],
++);
++
+ export const bookings = pgTable(
+   'booking',
+   {
+@@ -172,5 +190,6 @@ export const clinicSettings = pgTable(
+ export type UserRow = typeof users.$inferSelect;
+ export type PractitionerRow = typeof practitioners.$inferSelect;
+ export type SlotRow = typeof slots.$inferSelect;
++export type PractitionerBlockRow = typeof practitionerBlocks.$inferSelect;
+ export type BookingRow = typeof bookings.$inferSelect;
+ export type ClinicSettingsRow = typeof clinicSettings.$inferSelect;
+diff --git a/src/server/admin/blocks.ts b/src/server/admin/blocks.ts
+new file mode 100644
+index 0000000..14b3dd8
+--- /dev/null
++++ b/src/server/admin/blocks.ts
+@@ -0,0 +1,153 @@
++import { asc, eq, gt } from 'drizzle-orm';
++import { z } from 'zod';
++import type { Executor } from '@/db/client';
++import { practitionerBlocks, practitioners } from '@/db/schema';
++import { newId } from '@/lib/ids';
++import { isLocalDate, zonedTimeToUtc } from '@/lib/time';
++import { isUuid } from '../bookings/queries';
++import { loadClinicSettings } from '../settings';
++import { findUserById } from '../users';
++import { listAdminBookings, type AdminBooking } from './bookings';
++import type { AdminReportDependencies } from './http';
++
++export type TimeBlockRefusalCode = 'not_staff' | 'invalid' | 'ended' | 'not_found';
++
++export class TimeBlockError extends Error {
++  override readonly name = 'TimeBlockError';
++  readonly code: TimeBlockRefusalCode;
++
++  constructor(code: TimeBlockRefusalCode) {
++    super(`Time block refused: ${code}`);
++    this.code = code;
++  }
++}
++
++const localTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
++
++export const timeBlockFormInput = z.strictObject({
++  practitionerId: z.uuid(),
++  date: z.string().refine(isLocalDate),
++  startTime: localTime,
++  endTime: localTime,
++});
++
++export interface TimeBlockInput {
++  practitionerId: string;
++  startsAt: Date;
++  endsAt: Date;
++}
++
++/** Form values to instants in the clinic's time zone; null when they do not make a valid block. */
++export function parseTimeBlockInput(raw: unknown, timeZone: string): TimeBlockInput | null {
++  const parsed = timeBlockFormInput.safeParse(raw);
++  if (!parsed.success) return null;
++  const { practitionerId, date, startTime, endTime } = parsed.data;
++  const startsAt = zonedTimeToUtc(date, startTime, timeZone);
++  const endsAt = zonedTimeToUtc(date, endTime, timeZone);
++  if (!startsAt || !endsAt || endsAt <= startsAt) return null;
++  return { practitionerId, startsAt, endsAt };
++}
++
++export type TimeBlockDependencies = AdminReportDependencies;
++
++async function assertStaff(db: Executor, actorId: string): Promise<void> {
++  const actor = isUuid(actorId) ? await findUserById(db, actorId) : null;
++  if (!actor || actor.role !== 'admin') {
++    throw new TimeBlockError('not_staff');
++  }
++}
++
++function affectedBookings(db: Executor, block: TimeBlockInput, timeZone: string): Promise<AdminBooking[]> {
++  return listAdminBookings(db, { practitionerId: block.practitionerId, status: 'confirmed' }, timeZone, block);
++}
++
++/**
++ * Blocks a physiotherapist's time. Sessions already booked in it stay booked;
++ * they are returned so staff can contact those clients.
++ */
++export async function createTimeBlock(
++  deps: TimeBlockDependencies,
++  actorId: string,
++  input: TimeBlockInput,
++): Promise<{ id: string; affected: AdminBooking[] }> {
++  const result = await deps.db.transaction(async (tx) => {
++    await assertStaff(tx, actorId);
++    if (input.endsAt <= deps.clock.now()) {
++      throw new TimeBlockError('ended');
++    }
++    if (!isUuid(input.practitionerId) || input.endsAt <= input.startsAt) {
++      throw new TimeBlockError('invalid');
++    }
++    // Waits for bookings of this practitioner in progress (they hold a share lock),
++    // so the affected list below includes them and later bookings see the block.
++    const [practitioner] = await tx
++      .select({ id: practitioners.id })
++      .from(practitioners)
++      .where(eq(practitioners.id, input.practitionerId))
++      .for('no key update');
++    if (!practitioner) {
++      throw new TimeBlockError('invalid');
++    }
++    const id = newId(deps.clock);
++    await tx.insert(practitionerBlocks).values({
++      id,
++      practitionerId: input.practitionerId,
++      startsAt: input.startsAt,
++      endsAt: input.endsAt,
++      createdAt: deps.clock.now(),
++    });
++    const settings = await loadClinicSettings(tx);
++    return { id, affected: await affectedBookings(tx, input, settings.timeZone) };
++  });
++  deps.log.info(
++    {
++      event: 'admin.block_created',
++      block_id: result.id,
++      practitioner_id: input.practitionerId,
++      affected_count: result.affected.length,
++    },
++    'Time blocked',
++  );
++  return result;
++}
++
++/** Removes a block, so its time can be booked again. */
++export async function removeTimeBlock(deps: TimeBlockDependencies, actorId: string, blockId: string): Promise<void> {
++  await assertStaff(deps.db, actorId);
++  if (!isUuid(blockId)) {
++    throw new TimeBlockError('not_found');
++  }
++  const removed = await deps.db
++    .delete(practitionerBlocks)
++    .where(eq(practitionerBlocks.id, blockId))
++    .returning({ id: practitionerBlocks.id });
++  if (removed.length === 0) {
++    throw new TimeBlockError('not_found');
++  }
++  deps.log.info({ event: 'admin.block_removed', block_id: blockId }, 'Block removed');
++}
++
++export interface UpcomingBlock extends TimeBlockInput {
++  id: string;
++  practitionerName: string;
++  affected: AdminBooking[];
++}
++
++/** Blocks that have not ended yet, earliest first, each with the sessions still booked in it. */
++export async function listUpcomingBlocks(db: Executor, now: Date, timeZone: string): Promise<UpcomingBlock[]> {
++  const blocks = await db
++    .select({
++      id: practitionerBlocks.id,
++      practitionerId: practitionerBlocks.practitionerId,
++      practitionerName: practitioners.name,
++      startsAt: practitionerBlocks.startsAt,
++      endsAt: practitionerBlocks.endsAt,
++    })
++    .from(practitionerBlocks)
++    .innerJoin(practitioners, eq(practitioners.id, practitionerBlocks.practitionerId))
++    .where(gt(practitionerBlocks.endsAt, now))
++    .orderBy(asc(practitionerBlocks.startsAt), asc(practitionerBlocks.id));
++  return Promise.all(
++    blocks.map(async (block) => ({ ...block, affected: await affectedBookings(db, block, timeZone) })),
++  );
++}
+diff --git a/src/server/admin/bookings.ts b/src/server/admin/bookings.ts
+index a103e23..376fc17 100644
+--- a/src/server/admin/bookings.ts
++++ b/src/server/admin/bookings.ts
+@@ -1,4 +1,4 @@
+-import { and, asc, eq, gte, lt } from 'drizzle-orm';
++import { and, asc, eq, gt, gte, lt } from 'drizzle-orm';
+ import { z } from 'zod';
+ import type { Executor } from '@/db/client';
+ import { bookings, practitioners, slots, users } from '@/db/schema';
+@@ -26,8 +26,16 @@ export function parseBookingFilters(params: URLSearchParams): BookingFilters {
+   return result.data;
+ }
+ 
+-/** The executor belongs to this server's clinic; no request chooses another database. */
+-export async function listAdminBookings(db: Executor, filters: BookingFilters, timeZone: string) {
++/**
++ * The executor belongs to this server's clinic; no request chooses another database.
++ * With `during`, only bookings whose slot overlaps that time are listed.
++ */
++export async function listAdminBookings(
++  db: Executor,
++  filters: BookingFilters,
++  timeZone: string,
++  during?: { startsAt: Date; endsAt: Date },
++) {
+   const start = filters.date ? startOfLocalDate(filters.date, timeZone) : undefined;
+   const end = filters.date ? startOfLocalDate(addDaysToLocalDate(filters.date, 1), timeZone) : undefined;
+   return db
+@@ -52,6 +60,8 @@ export async function listAdminBookings(db: Executor, filters: BookingFilters, t
+         filters.status ? eq(bookings.status, filters.status) : undefined,
+         start ? gte(slots.startsAt, start) : undefined,
+         end ? lt(slots.startsAt, end) : undefined,
++        during ? lt(slots.startsAt, during.endsAt) : undefined,
++        during ? gt(slots.endsAt, during.startsAt) : undefined,
+       ),
+     )
+     .orderBy(asc(slots.startsAt), asc(bookings.id));
+diff --git a/src/server/bookings/book.ts b/src/server/bookings/book.ts
+index 3aa5675..dfad80c 100644
+--- a/src/server/bookings/book.ts
++++ b/src/server/bookings/book.ts
+@@ -7,6 +7,7 @@ import { isUniqueViolation } from '../errors';
+ import { composeConfirmation } from '../notifications/confirmation';
+ import { deliverEmail, type MailSettings } from '../notifications/deliver';
+ import { loadClinicSettings } from '../settings';
++import { assertSlotNotBlocked } from '../slots/blocks';
+ import { findBookableSlot } from '../slots/queries';
+ import { findUserById } from '../users';
+ import { BookingError } from './errors';
+@@ -40,6 +41,7 @@ export async function bookSlot(deps: BookingDependencies, request: BookSlotReque
+       throw new BookingError('slot_not_found');
+     }
+     assertSlotBookable(slot.startsAt, now, settings);
++    await assertSlotNotBlocked(tx, slot);
+     const id = newId(deps.clock);
+     try {
+       await tx.insert(bookings).values({
+diff --git a/src/server/bookings/errors.ts b/src/server/bookings/errors.ts
+index f2eaf4f..ce62aaf 100644
+--- a/src/server/bookings/errors.ts
++++ b/src/server/bookings/errors.ts
+@@ -11,6 +11,10 @@ export const BOOKING_ERRORS = {
+     status: 409,
+     message: 'Sorry, that slot has just been booked. Please choose another.',
+   },
++  slot_blocked: {
++    status: 409,
++    message: 'Sorry, that time is no longer available. Please choose another.',
++  },
+   slot_in_past: {
+     status: 409,
+     message: 'That slot has already started. Please choose a later one.',
+diff --git a/src/server/bookings/reschedule.ts b/src/server/bookings/reschedule.ts
+index 011c6a3..6305765 100644
+--- a/src/server/bookings/reschedule.ts
++++ b/src/server/bookings/reschedule.ts
+@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
+ import { bookings, slots } from '@/db/schema';
+ import { isUniqueViolation } from '../errors';
+ import { loadClinicSettings } from '../settings';
++import { assertSlotNotBlocked } from '../slots/blocks';
+ import { findBookableSlot } from '../slots/queries';
+ import type { BookingDependencies } from './book';
+ import { BookingError } from './errors';
+@@ -44,6 +45,7 @@ export async function rescheduleBooking(
+       throw new BookingError('slot_not_found');
+     }
+     assertSlotBookable(target.startsAt, now, settings);
++    await assertSlotNotBlocked(tx, target);
+     try {
+       await tx
+         .update(bookings)
+diff --git a/src/server/slots/blocks.ts b/src/server/slots/blocks.ts
+new file mode 100644
+index 0000000..c1e704e
+--- /dev/null
++++ b/src/server/slots/blocks.ts
+@@ -0,0 +1,42 @@
++import { and, eq, exists, gt, lt, sql } from 'drizzle-orm';
++import type { Executor } from '@/db/client';
++import { practitionerBlocks, practitioners, slots } from '@/db/schema';
++import { BookingError } from '../bookings/errors';
++
++/**
++ * True when a block of the slot's practitioner overlaps the slot. A slot only
++ * partly inside a block counts as blocked, so no session runs into an absence.
++ */
++export const slotIsBlocked = exists(
++  sql`(select 1 from ${practitionerBlocks} where ${practitionerBlocks.practitionerId} = ${slots.practitionerId} and ${practitionerBlocks.startsAt} < ${slots.endsAt} and ${practitionerBlocks.endsAt} > ${slots.startsAt})`,
++);
++
++/**
++ * Refuses a slot inside a block. Call it in the booking's transaction: the
++ * share lock on the practitioner waits for a block being created at the same
++ * time (which holds a stronger lock), so the two cannot both slip through.
++ */
++export async function assertSlotNotBlocked(
++  tx: Executor,
++  slot: { practitionerId: string; startsAt: Date; endsAt: Date },
++): Promise<void> {
++  await tx
++    .select({ id: practitioners.id })
++    .from(practitioners)
++    .where(eq(practitioners.id, slot.practitionerId))
++    .for('share');
++  const [block] = await tx
++    .select({ id: practitionerBlocks.id })
++    .from(practitionerBlocks)
++    .where(
++      and(
++        eq(practitionerBlocks.practitionerId, slot.practitionerId),
++        lt(practitionerBlocks.startsAt, slot.endsAt),
++        gt(practitionerBlocks.endsAt, slot.startsAt),
++      ),
++    )
++    .limit(1);
++  if (block) {
++    throw new BookingError('slot_blocked');
++  }
++}
+diff --git a/src/server/slots/queries.ts b/src/server/slots/queries.ts
+index a17bcbf..1e52f1d 100644
+--- a/src/server/slots/queries.ts
++++ b/src/server/slots/queries.ts
+@@ -1,7 +1,8 @@
+-import { and, asc, eq, gt, lte, notExists, sql } from 'drizzle-orm';
++import { and, asc, eq, gt, lte, not, notExists, sql } from 'drizzle-orm';
+ import type { Executor } from '@/db/client';
+ import { bookings, practitioners, slots } from '@/db/schema';
+ import { isUuid } from '../bookings/queries';
++import { slotIsBlocked } from './blocks';
+ 
+ export interface SlotView {
+   id: string;
+@@ -57,7 +58,7 @@ export async function isSlotFree(db: Executor, slotId: string): Promise<boolean>
+   const [row] = await db
+     .select({ id: slots.id })
+     .from(slots)
+-    .where(and(eq(slots.id, slotId), noConfirmedBooking));
++    .where(and(eq(slots.id, slotId), noConfirmedBooking, not(slotIsBlocked)));
+   return row !== undefined;
+ }
+ 
+@@ -69,7 +70,7 @@ export interface AvailableSlotsQuery {
+   until: Date;
+ }
+ 
+-/** Unbooked slots of an active practitioner, earliest first. */
++/** Unbooked, unblocked slots of an active practitioner, earliest first. */
+ export async function listAvailableSlots(db: Executor, query: AvailableSlotsQuery): Promise<SlotView[]> {
+   if (!isUuid(query.practitionerId) || query.until <= query.after) {
+     return [];
+@@ -85,6 +86,7 @@ export async function listAvailableSlots(db: Executor, query: AvailableSlotsQuer
+         gt(slots.startsAt, query.after),
+         lte(slots.startsAt, query.until),
+         noConfirmedBooking,
++        not(slotIsBlocked),
+       ),
+     )
+     .orderBy(asc(slots.startsAt));
+diff --git a/tests/helpers/database.ts b/tests/helpers/database.ts
+index f16946e..af24fed 100644
+--- a/tests/helpers/database.ts
++++ b/tests/helpers/database.ts
+@@ -85,6 +85,6 @@ const isStarting = (error: unknown): boolean =>
+ 
+ export async function emptyDatabase(db: Database): Promise<void> {
+   await db.execute(
+-    sql`truncate table "booking", "session", "password_reset_token", "slot", "practitioner", "user", "clinic_settings"`,
++    sql`truncate table "booking", "session", "password_reset_token", "practitioner_block", "slot", "practitioner", "user", "clinic_settings"`,
+   );
+ }
+diff --git a/tests/integration/time-blocks.int.test.ts b/tests/integration/time-blocks.int.test.ts
+new file mode 100644
+index 0000000..610c137
+--- /dev/null
++++ b/tests/integration/time-blocks.int.test.ts
+@@ -0,0 +1,333 @@
++import { and, eq } from 'drizzle-orm';
++import { Client } from 'pg';
++import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
++import { bookings, practitionerBlocks } from '@/db/schema';
++import { formatLocalTime, localDateOf } from '@/lib/time';
++import {
++  createTimeBlock,
++  listUpcomingBlocks,
++  parseTimeBlockInput,
++  removeTimeBlock,
++  TimeBlockError,
++  type TimeBlockDependencies,
++  type TimeBlockInput,
++} from '@/server/admin/blocks';
++import { bookSlot, type BookingDependencies } from '@/server/bookings/book';
++import { cancelBooking } from '@/server/bookings/cancel';
++import { BookingError } from '@/server/bookings/errors';
++import { listBookingsForPatient } from '@/server/bookings/queries';
++import { rescheduleBooking } from '@/server/bookings/reschedule';
++import { isSlotFree, listAvailableSlots, type SlotView } from '@/server/slots/queries';
++import { seedClinic, type SeededClinic } from '../helpers/clinic';
++import { manualClock } from '../helpers/clock';
++import { emptyDatabase, startTestDatabase, type TestDatabase } from '../helpers/database';
++import { captureLogs, type CapturedLogs } from '../helpers/logs';
++import { recordingMailer, testMail, type RecordingMailer } from '../helpers/mail';
++
++const LONDON = 'Europe/London';
++// A Tuesday after the clocks go back, so London time is UTC. Slots run 09:00 to 16:30, 45 minutes each.
++const DAY = '2026-10-27';
++
++let database: TestDatabase;
++let clinic: SeededClinic;
++let logs: CapturedLogs;
++let mailer: RecordingMailer;
++let deps: BookingDependencies;
++let staff: TimeBlockDependencies;
++const clock = manualClock('2026-10-20T07:00:00Z');
++
++function blockInput(
++  startTime: string,
++  endTime: string,
++  practitionerId = clinic.practitioners.weekdays,
++): TimeBlockInput {
++  const input = parseTimeBlockInput({ practitionerId, date: DAY, startTime, endTime }, LONDON);
++  if (!input) throw new Error(`Not a valid block: ${startTime} to ${endTime}`);
++  return input;
++}
++
++async function freeTimesOn(localDate = DAY): Promise<string[]> {
++  const slots = await listAvailableSlots(database.db, {
++    practitionerId: clinic.practitioners.weekdays,
++    after: clock.now(),
++    until: new Date('2027-01-31T00:00:00Z'),
++  });
++  return slots
++    .filter((s) => localDateOf(s.startsAt, LONDON) === localDate)
++    .map((s) => formatLocalTime(s.startsAt, LONDON));
++}
++
++async function slotAt(localTime: string): Promise<SlotView> {
++  const slots = await listAvailableSlots(database.db, {
++    practitionerId: clinic.practitioners.weekdays,
++    after: clock.now(),
++    until: new Date('2027-01-31T00:00:00Z'),
++  });
++  const slot = slots.find(
++    (s) => localDateOf(s.startsAt, LONDON) === DAY && formatLocalTime(s.startsAt, LONDON) === localTime,
++  );
++  if (!slot) throw new Error(`No free slot at ${DAY} ${localTime}`);
++  return slot;
++}
++
++async function refusalOf(promise: Promise<unknown>): Promise<string> {
++  try {
++    await promise;
++    return 'none';
++  } catch (error) {
++    if (error instanceof BookingError || error instanceof TimeBlockError) return error.code;
++    throw error;
++  }
++}
++
++async function confirmedFor(slotId: string): Promise<number> {
++  const rows = await database.db
++    .select({ id: bookings.id })
++    .from(bookings)
++    .where(and(eq(bookings.slotId, slotId), eq(bookings.status, 'confirmed')));
++  return rows.length;
++}
++
++async function blockCount(): Promise<number> {
++  return (await database.db.select({ id: practitionerBlocks.id }).from(practitionerBlocks)).length;
++}
++
++beforeAll(async () => {
++  database = await startTestDatabase();
++});
++
++afterAll(async () => {
++  await database?.stop();
++});
++
++beforeEach(async () => {
++  clock.set('2026-10-20T07:00:00Z');
++  await emptyDatabase(database.db);
++  clinic = await seedClinic(database.db, clock);
++  logs = captureLogs(clock);
++  mailer = recordingMailer();
++  deps = { db: database.db, clock, log: logs.log, mail: testMail(mailer) };
++  staff = { db: database.db, clock, log: logs.log };
++});
++
++describe('staff block a physiotherapist’s time (TR-4 E1)', () => {
++  it('saves the block with the chosen times and lists it with the physiotherapist', async () => {
++    await bookSlot(deps, { patientId: clinic.patient1.id, slotId: (await slotAt('13:30')).id });
++    const { id } = await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++
++    const [saved] = await database.db.select().from(practitionerBlocks).where(eq(practitionerBlocks.id, id));
++    expect(saved).toMatchObject({
++      practitionerId: clinic.practitioners.weekdays,
++      startsAt: new Date('2026-10-27T13:00:00Z'),
++      endsAt: new Date('2026-10-27T17:00:00Z'),
++      createdAt: clock.now(),
++    });
++    const blocks = await listUpcomingBlocks(database.db, clock.now(), LONDON);
++    expect(blocks).toHaveLength(1);
++    expect(blocks[0]).toMatchObject({ id, practitionerName: 'Pat Physio' });
++
++    const created = logs.lines.filter((line) => line.event === 'admin.block_created');
++    expect(created).toHaveLength(1);
++    expect(created[0]).toMatchObject({ block_id: id, affected_count: 1 });
++    expect(JSON.stringify(created)).not.toContain(clinic.patient1.name);
++    expect(JSON.stringify(created)).not.toContain(clinic.patient1.email);
++  });
++});
++
++describe('clients cannot book blocked time (TR-4 E2)', () => {
++  it('hides slots inside the block and keeps the ones before and after it', async () => {
++    expect(await freeTimesOn()).toEqual(expect.arrayContaining(['09:00', '09:45', '10:30', '11:15', '12:00', '12:45']));
++    await createTimeBlock(staff, clinic.admin.id, blockInput('10:30', '12:00'));
++    const free = await freeTimesOn();
++    expect(free).not.toContain('10:30');
++    expect(free).not.toContain('11:15');
++    expect(free).toEqual(expect.arrayContaining(['09:00', '09:45', '12:00', '12:45']));
++    // Another day of the same physiotherapist is unaffected.
++    expect(await freeTimesOn('2026-10-28')).toContain('10:30');
++  });
++
++  it('hides a slot that only partly overlaps the block', async () => {
++    await createTimeBlock(staff, clinic.admin.id, blockInput('13:20', '13:30'));
++    const free = await freeTimesOn();
++    expect(free).not.toContain('12:45');
++    expect(free).toEqual(expect.arrayContaining(['12:00', '13:30']));
++  });
++
++  it('refuses booking a blocked slot and saves no booking', async () => {
++    const slot = await slotAt('14:15');
++    await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++    expect(await isSlotFree(database.db, slot.id)).toBe(false);
++    expect(await refusalOf(bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id }))).toBe('slot_blocked');
++    expect(await confirmedFor(slot.id)).toBe(0);
++    expect(mailer.sent).toHaveLength(0);
++  });
++
++  it('refuses moving a booking into a blocked slot and leaves it where it was', async () => {
++    const original = await slotAt('09:00');
++    const target = await slotAt('15:00');
++    const booking = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: original.id });
++    await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++    expect(
++      await refusalOf(
++        rescheduleBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id, newSlotId: target.id }),
++      ),
++    ).toBe('slot_blocked');
++    const [after] = await listBookingsForPatient(database.db, clinic.patient1.id);
++    expect(after).toMatchObject({ id: booking.id, slotId: original.id, status: 'confirmed', rescheduleCount: 0 });
++  });
++
++  it('a block of another physiotherapist leaves the slot bookable', async () => {
++    const slot = await slotAt('14:15');
++    const other = parseTimeBlockInput(
++      { practitionerId: clinic.practitioners.saturdays, date: DAY, startTime: '13:00', endTime: '17:00' },
++      LONDON,
++    )!;
++    await createTimeBlock(staff, clinic.admin.id, other);
++    expect(await isSlotFree(database.db, slot.id)).toBe(true);
++    expect((await bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id })).status).toBe('confirmed');
++  });
++});
++
++describe('staff see the clients already booked in blocked time (TR-4 E3)', () => {
++  it('lists the confirmed sessions inside the block and cancels none of them', async () => {
++    const first = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: (await slotAt('13:30')).id });
++    const second = await bookSlot(deps, { patientId: clinic.patient2.id, slotId: (await slotAt('15:00')).id });
++    const cancelled = await bookSlot(deps, { patientId: clinic.patient2.id, slotId: (await slotAt('14:15')).id });
++    await cancelBooking(deps, { patientId: clinic.patient2.id, bookingId: cancelled.id });
++    const outside = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: (await slotAt('09:00')).id });
++    const sentBefore = mailer.sent.length;
++
++    const { affected } = await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++
++    const expected = [
++      { id: first.id, patientName: 'Patient One', startsAt: new Date('2026-10-27T13:30:00Z') },
++      { id: second.id, patientName: 'Patient Two', startsAt: new Date('2026-10-27T15:00:00Z') },
++    ];
++    expect(affected.map(({ id, patientName, startsAt }) => ({ id, patientName, startsAt }))).toEqual(expected);
++    expect(affected.map((b) => b.id)).not.toContain(outside.id);
++    const statuses = await database.db.select({ id: bookings.id, status: bookings.status }).from(bookings);
++    expect(statuses.filter((b) => b.status === 'confirmed').map((b) => b.id)).toEqual(
++      expect.arrayContaining([first.id, second.id, outside.id]),
++    );
++    expect(mailer.sent).toHaveLength(sentBefore);
++
++    const [listed] = await listUpcomingBlocks(database.db, clock.now(), LONDON);
++    expect(listed!.affected.map(({ id, patientName, startsAt }) => ({ id, patientName, startsAt }))).toEqual(expected);
++  });
++});
++
++describe('staff remove a block (TR-4 E4)', () => {
++  it('makes the time bookable again', async () => {
++    const slot = await slotAt('14:15');
++    const { id } = await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++    expect(await freeTimesOn()).not.toContain('14:15');
++
++    await removeTimeBlock(staff, clinic.admin.id, id);
++
++    expect(await freeTimesOn()).toEqual(expect.arrayContaining(['12:45', '13:30', '14:15', '15:00', '15:45']));
++    expect((await bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id })).status).toBe('confirmed');
++    expect(await listUpcomingBlocks(database.db, clock.now(), LONDON)).toEqual([]);
++    expect(logs.events()).toContain('admin.block_removed');
++    expect(await refusalOf(removeTimeBlock(staff, clinic.admin.id, id))).toBe('not_found');
++    expect(await refusalOf(removeTimeBlock(staff, clinic.admin.id, 'not-an-id'))).toBe('not_found');
++  });
++});
++
++describe('only staff can block time (TR-4 keep)', () => {
++  it('refuses a client creating a block', async () => {
++    expect(await refusalOf(createTimeBlock(staff, clinic.patient1.id, blockInput('13:00', '17:00')))).toBe('not_staff');
++    expect(await blockCount()).toBe(0);
++  });
++
++  it('refuses a client removing a block', async () => {
++    const { id } = await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++    expect(await refusalOf(removeTimeBlock(staff, clinic.patient1.id, id))).toBe('not_staff');
++    expect(await blockCount()).toBe(1);
++  });
++
++  it('refuses an unknown actor and a block that has already ended', async () => {
++    expect(
++      await refusalOf(createTimeBlock(staff, '019a0000-0000-7000-8000-00000000dead', blockInput('13:00', '17:00'))),
++    ).toBe('not_staff');
++    clock.set('2026-10-27T17:00:00Z');
++    expect(await refusalOf(createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00')))).toBe('ended');
++    expect(await blockCount()).toBe(0);
++  });
++
++  it('refuses a physiotherapist that does not exist', async () => {
++    const input = { ...blockInput('13:00', '17:00'), practitionerId: '019a0000-0000-7000-8000-000000000404' };
++    expect(await refusalOf(createTimeBlock(staff, clinic.admin.id, input))).toBe('invalid');
++    expect(await blockCount()).toBe(0);
++  });
++});
++
++describe('clients only see their own bookings (TR-4 keep)', () => {
++  it('a block over one client’s session shows nothing of it to another client', async () => {
++    const theirs = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: (await slotAt('13:30')).id });
++    await bookSlot(deps, { patientId: clinic.patient2.id, slotId: (await slotAt('09:00')).id });
++    const before = await listBookingsForPatient(database.db, clinic.patient2.id);
++
++    await createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00'));
++
++    const after = await listBookingsForPatient(database.db, clinic.patient2.id);
++    expect(after).toEqual(before);
++    expect(after.map((b) => b.id)).not.toContain(theirs.id);
++  });
++});
++
++describe('a block and a booking at the same time (TR-4 E2)', () => {
++  it('a booking waits for a block being saved, then is refused', async () => {
++    const slot = await slotAt('14:15');
++    const blocker = new Client(database.url);
++    await blocker.connect();
++    try {
++      await blocker.query('begin');
++      await blocker.query('select id from "practitioner" where id = $1 for no key update', [
++        clinic.practitioners.weekdays,
++      ]);
++      await blocker.query(
++        `insert into "practitioner_block" (id, practitioner_id, starts_at, ends_at, created_at)
++         values ($1, $2, $3, $4, $5)`,
++        [
++          '019a0000-0000-7000-8000-0000000b10c1',
++          clinic.practitioners.weekdays,
++          slot.startsAt,
++          slot.endsAt,
++          clock.now(),
++        ],
++      );
++      const booking = bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id }).then(
++        () => 'booked',
++        (error: unknown) => (error instanceof BookingError ? error.code : String(error)),
++      );
++      const early = await Promise.race([
++        booking,
++        new Promise<string>((resolve) => setTimeout(() => resolve('waiting'), 300)),
++      ]);
++      expect(early).toBe('waiting');
++      await blocker.query('commit');
++      expect(await booking).toBe('slot_blocked');
++      expect(await confirmedFor(slot.id)).toBe(0);
++    } finally {
++      await blocker.end();
++    }
++  });
++
++  it('a block and a booking made together: the booking is refused or listed as affected', async () => {
++    const slot = await slotAt('14:15');
++    const [blocked, booked] = await Promise.allSettled([
++      createTimeBlock(staff, clinic.admin.id, blockInput('13:00', '17:00')),
++      bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id }),
++    ]);
++    expect(blocked.status).toBe('fulfilled');
++    const affected = blocked.status === 'fulfilled' ? blocked.value.affected.map((b) => b.id) : [];
++    if (booked.status === 'fulfilled') {
++      expect(affected).toEqual([booked.value.id]);
++    } else {
++      expect(booked.reason).toBeInstanceOf(BookingError);
++      expect((booked.reason as BookingError).code).toBe('slot_blocked');
++      expect(affected).toEqual([]);
++      expect(await confirmedFor(slot.id)).toBe(0);
++    }
++  });
++});
+diff --git a/tests/unit/time-blocks.test.ts b/tests/unit/time-blocks.test.ts
+new file mode 100644
+index 0000000..232ed78
+--- /dev/null
++++ b/tests/unit/time-blocks.test.ts
+@@ -0,0 +1,56 @@
++import { describe, expect, it } from 'vitest';
++import { parseTimeBlockInput } from '@/server/admin/blocks';
++
++const LONDON = 'Europe/London';
++const PRACTITIONER = '019a0000-0000-7000-8000-000000000001';
++
++const form = (overrides: Record<string, unknown> = {}) => ({
++  practitionerId: PRACTITIONER,
++  date: '2026-10-20',
++  startTime: '13:00',
++  endTime: '17:00',
++  ...overrides,
++});
++
++describe('time block form (TR-4 E1)', () => {
++  it('turns a summer date and times into UTC instants in the clinic zone', () => {
++    expect(parseTimeBlockInput(form(), LONDON)).toEqual({
++      practitionerId: PRACTITIONER,
++      startsAt: new Date('2026-10-20T12:00:00Z'),
++      endsAt: new Date('2026-10-20T16:00:00Z'),
++    });
++  });
++
++  it('turns a winter date and times into UTC instants in the clinic zone', () => {
++    expect(parseTimeBlockInput(form({ date: '2026-12-01', startTime: '09:00', endTime: '10:30' }), LONDON)).toEqual({
++      practitionerId: PRACTITIONER,
++      startsAt: new Date('2026-12-01T09:00:00Z'),
++      endsAt: new Date('2026-12-01T10:30:00Z'),
++    });
++  });
++
++  it.each([
++    ['an end equal to the start', { endTime: '13:00' }],
++    ['an end before the start', { startTime: '17:00', endTime: '13:00' }],
++    ['a date that does not exist', { date: '2026-02-30' }],
++    ['a badly formed date', { date: '20/10/2026' }],
++    ['a time that does not exist', { startTime: '25:00' }],
++    ['a missing time', { endTime: '' }],
++    ['a practitioner that is not an id', { practitionerId: 'priya' }],
++    ['an extra field', { tenant: 'other' }],
++    ['a start skipped by the clocks going forward', { date: '2027-03-28', startTime: '01:30', endTime: '03:00' }],
++  ])('refuses %s', (_label, overrides) => {
++    expect(parseTimeBlockInput(form(overrides), LONDON)).toBeNull();
++  });
++
++  it('refuses something that is not a form', () => {
++    expect(parseTimeBlockInput(null, LONDON)).toBeNull();
++  });
++
++  it('accepts a block on the day the clocks go back, ending after it starts', () => {
++    const block = parseTimeBlockInput(form({ date: '2026-10-25', startTime: '00:30', endTime: '01:30' }), LONDON);
++    expect(block).not.toBeNull();
++    expect(block!.startsAt).toEqual(new Date('2026-10-24T23:30:00Z'));
++    expect(block!.endsAt.getTime()).toBeGreaterThan(block!.startsAt.getTime());
++  });
++});

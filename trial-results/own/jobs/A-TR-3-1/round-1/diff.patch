@@ -1,0 +1,286 @@
+diff --git a/docs/user-guide/acme/01-getting-started.md b/docs/user-guide/acme/01-getting-started.md
+index 57bf77c..53ca95e 100644
+--- a/docs/user-guide/acme/01-getting-started.md
++++ b/docs/user-guide/acme/01-getting-started.md
+@@ -9,7 +9,7 @@ audience: patient
+ 
+ BookIt helps you arrange sessions with your physiotherapist at Acme Physio.
+ Sign in at `/auth/sign-in` using the account supplied by the clinic. Choose **Book**
+-to find a session or **My bookings** to review your appointments. Times are shown
++to find a session or **My bookings** to review your sessions. Times are shown
+ in Europe/London, including changes between summer and winter time.
+ 
+ For help, contact Alice Archer, Practice Manager, at `alice@acmephysio.test`.
+diff --git a/docs/user-guide/acme/02-booking-an-appointment.md b/docs/user-guide/acme/02-booking-a-session.md
+similarity index 91%
+rename from docs/user-guide/acme/02-booking-an-appointment.md
+rename to docs/user-guide/acme/02-booking-a-session.md
+index 0967df3..85d4dc0 100644
+--- a/docs/user-guide/acme/02-booking-an-appointment.md
++++ b/docs/user-guide/acme/02-booking-a-session.md
+@@ -1,14 +1,14 @@
+ ---
+ id: '02'
+ tenant: acme
+-title: Booking an appointment
++title: Booking a session
+ audience: patient
+ ---
+ 
+ # Booking a physiotherapy session
+ 
+ Acme Physio sessions are **45 minutes**. Sign in, choose **Book** at `/slots`,
+-select your physiotherapist and date, and choose a free time. Check the appointment
++select your physiotherapist and date, and choose a free time. Check the session
+ details before confirming. You can provide a phone number, but it is optional.
+ 
+ Slots are offered up to 220 days ahead. All times use Europe/London. A slot can
+diff --git a/docs/user-guide/acme/03-cancelling-an-appointment.md b/docs/user-guide/acme/03-cancelling-a-session.md
+similarity index 93%
+rename from docs/user-guide/acme/03-cancelling-an-appointment.md
+rename to docs/user-guide/acme/03-cancelling-a-session.md
+index 87af512..cbc793e 100644
+--- a/docs/user-guide/acme/03-cancelling-an-appointment.md
++++ b/docs/user-guide/acme/03-cancelling-a-session.md
+@@ -1,7 +1,7 @@
+ ---
+ id: '03'
+ tenant: acme
+-title: Cancelling an appointment
++title: Cancelling a session
+ audience: patient
+ ---
+ 
+diff --git a/docs/user-guide/acme/04-rescheduling-an-appointment.md b/docs/user-guide/acme/04-rescheduling-a-session.md
+similarity index 94%
+rename from docs/user-guide/acme/04-rescheduling-an-appointment.md
+rename to docs/user-guide/acme/04-rescheduling-a-session.md
+index 1390ffe..f4070ca 100644
+--- a/docs/user-guide/acme/04-rescheduling-an-appointment.md
++++ b/docs/user-guide/acme/04-rescheduling-a-session.md
+@@ -1,7 +1,7 @@
+ ---
+ id: '04'
+ tenant: acme
+-title: Rescheduling an appointment
++title: Rescheduling a session
+ audience: patient
+ ---
+ 
+diff --git a/docs/user-guide/acme/05-confirmation-emails.md b/docs/user-guide/acme/05-confirmation-emails.md
+index 7b9a6c6..ef6e00c 100644
+--- a/docs/user-guide/acme/05-confirmation-emails.md
++++ b/docs/user-guide/acme/05-confirmation-emails.md
+@@ -8,10 +8,10 @@ audience: patient
+ # Your Acme Physio confirmation
+ 
+ Booking and rescheduling confirmations are sent from `noreply@acmephysio.test`.
+-They describe the physiotherapist, appointment date and local time. Acme includes
++They describe the physiotherapist, session date and local time. Acme includes
+ contact details when available; providing a phone number is optional.
+ 
+ In this fictional demonstration, email is delivered to the local Mailpit inbox,
+ not to a real email service. **My bookings** at `/bookings` is the place to check
+-your current appointment status if an email is missing. Ask Alice Archer at
++your current session status if an email is missing. Ask Alice Archer at
+ `alice@acmephysio.test` for clinic assistance.
+diff --git a/docs/user-guide/acme/06-viewing-bookings.md b/docs/user-guide/acme/06-viewing-bookings.md
+index d476635..f11a3b1 100644
+--- a/docs/user-guide/acme/06-viewing-bookings.md
++++ b/docs/user-guide/acme/06-viewing-bookings.md
+@@ -10,7 +10,7 @@ audience: admin
+ Sign in with the Acme clinic admin account and open **Clinic bookings** at `/admin`.
+ Filter by **physiotherapist**, date or booking status, then apply the filters.
+ Dates refer to the clinic's Europe/London calendar day. Clear a filter to widen
+-the view; an empty list means no appointments match the current selection.
++the view; an empty list means no sessions match the current selection.
+ 
+ The table includes patient names and booking status. Only authorised Acme clinic
+-staff should use this page. Patients see their own appointments through **My bookings**.
++staff should use this page. Patients see their own sessions through **My bookings**.
+diff --git a/src/app/admin/page.tsx b/src/app/admin/page.tsx
+index 862fbd5..7c9dbb2 100644
+--- a/src/app/admin/page.tsx
++++ b/src/app/admin/page.tsx
+@@ -85,7 +85,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
+                 <tr>
+                   <th scope="col">Patient</th>
+                   <th scope="col">Practitioner</th>
+-                  <th scope="col">Appointment</th>
++                  <th scope="col">Session</th>
+                   <th scope="col">Status</th>
+                 </tr>
+               </thead>
+diff --git a/src/app/admin/settings/page.tsx b/src/app/admin/settings/page.tsx
+index 7af7b11..bd3040f 100644
+--- a/src/app/admin/settings/page.tsx
++++ b/src/app/admin/settings/page.tsx
+@@ -44,8 +44,8 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
+           <input name="timeZone" defaultValue={settings.timeZone} required data-testid="admin-time-zone" />
+         </label>
+         <p className="text-sm">
+-          Use an IANA time zone, for example Europe/London. Existing appointment times stay fixed; display and date
+-          filters use this zone.
++          Use an IANA time zone, for example Europe/London. Existing session times stay fixed; display and date filters
++          use this zone.
+         </p>
+         <label>
+           Late-cancellation window (hours)
+diff --git a/src/app/bookings/[bookingId]/reschedule/page.tsx b/src/app/bookings/[bookingId]/reschedule/page.tsx
+index e437022..7dc6d27 100644
+--- a/src/app/bookings/[bookingId]/reschedule/page.tsx
++++ b/src/app/bookings/[bookingId]/reschedule/page.tsx
+@@ -41,7 +41,7 @@ export default async function ReschedulePage({
+ 
+   return (
+     <section>
+-      <h1>Reschedule your appointment</h1>
++      <h1>Reschedule your session</h1>
+       {error ? (
+         <p role="alert" className="alert" data-testid="booking-error">
+           {error}
+diff --git a/src/app/bookings/page.tsx b/src/app/bookings/page.tsx
+index 9a6d90f..05e5cdc 100644
+--- a/src/app/bookings/page.tsx
++++ b/src/app/bookings/page.tsx
+@@ -79,7 +79,7 @@ export default async function MyBookingsPage({ searchParams }: { searchParams: S
+       <h2>Upcoming</h2>
+       {upcoming.length === 0 ? (
+         <p data-testid="no-upcoming">
+-          You have no upcoming appointments.{' '}
++          You have no upcoming sessions.{' '}
+           <Link href="/slots" prefetch={false} className="underline">
+             Book one
+           </Link>
+diff --git a/src/app/slots/page.tsx b/src/app/slots/page.tsx
+index 7ce2a52..82c5b5f 100644
+--- a/src/app/slots/page.tsx
++++ b/src/app/slots/page.tsx
+@@ -16,7 +16,7 @@ export default async function SlotsPage({ searchParams }: { searchParams: Search
+   });
+   return (
+     <section>
+-      <h1>Book an appointment</h1>
++      <h1>Book a session</h1>
+       <DayPicker view={view} path="/slots" />
+       <SlotList
+         slots={view.slots}
+diff --git a/src/server/bookings/errors.ts b/src/server/bookings/errors.ts
+index f2eaf4f..0e6b779 100644
+--- a/src/server/bookings/errors.ts
++++ b/src/server/bookings/errors.ts
+@@ -1,11 +1,11 @@
+ export const BOOKING_ERRORS = {
+   not_a_patient: {
+     status: 403,
+-    message: 'Only patients can book appointments.',
++    message: 'Only patients can book sessions.',
+   },
+   slot_not_found: {
+     status: 404,
+-    message: 'That appointment slot does not exist.',
++    message: 'That slot does not exist.',
+   },
+   slot_unavailable: {
+     status: 409,
+@@ -33,7 +33,7 @@ export const BOOKING_ERRORS = {
+   },
+   booking_already_started: {
+     status: 409,
+-    message: 'That appointment has already started, so it cannot be changed online.',
++    message: 'That session has already started, so it cannot be changed online.',
+   },
+   reschedule_limit_reached: {
+     status: 409,
+diff --git a/src/server/bookings/rules.ts b/src/server/bookings/rules.ts
+index 22db1e5..7a7956d 100644
+--- a/src/server/bookings/rules.ts
++++ b/src/server/bookings/rules.ts
+@@ -44,8 +44,8 @@ export function assertSlotBookable(slotStartsAt: Date, now: Date, settings: Hori
+ }
+ 
+ /**
+- * Whether cancelling now is a late cancellation: the appointment starts in
+- * less than the clinic's late-cancellation window. An appointment that has
++ * Whether cancelling now is a late cancellation: the session starts in
++ * less than the clinic's late-cancellation window. A session that has
+  * started can no longer be cancelled.
+  */
+ export function isLateCancellation(
+diff --git a/src/server/notifications/confirmation.ts b/src/server/notifications/confirmation.ts
+index 9265e25..a7520c2 100644
+--- a/src/server/notifications/confirmation.ts
++++ b/src/server/notifications/confirmation.ts
+@@ -32,7 +32,7 @@ export function composeConfirmation(input: ConfirmationInput): OutgoingEmail {
+   const lines = [
+     `Dear ${patient.name},`,
+     '',
+-    `Your appointment at ${settings.clinicName} is confirmed.`,
++    `Your session at ${settings.clinicName} is confirmed.`,
+     '',
+     `When: ${when} (${settings.timeZone})`,
+     `With: ${booking.practitionerName}`,
+diff --git a/src/server/slots/generate.ts b/src/server/slots/generate.ts
+index 9d55b17..c3df1d3 100644
+--- a/src/server/slots/generate.ts
++++ b/src/server/slots/generate.ts
+@@ -24,7 +24,7 @@ export interface SlotTimes {
+ }
+ 
+ /**
+- * Appointment slots of one practitioner that start after `from` and no later
++ * Session slots of one practitioner that start after `from` and no later
+  * than the booking horizon. Working hours are local wall-clock times in the
+  * clinic's zone, so a slot keeps its local time on both sides of a clock change.
+  */
+diff --git a/tests/unit/clinic-words.test.ts b/tests/unit/clinic-words.test.ts
+new file mode 100644
+index 0000000..353461f
+--- /dev/null
++++ b/tests/unit/clinic-words.test.ts
+@@ -0,0 +1,30 @@
++import { readFileSync, readdirSync } from 'node:fs';
++import path from 'node:path';
++import { describe, expect, it } from 'vitest';
++import { BOOKING_ERRORS } from '@/server/bookings/errors';
++
++const appointment = /appointment/i;
++
++describe("the clinic's words: session, not appointment (TR-3)", () => {
++  it('no page says appointment', () => {
++    const files = readdirSync('src/app', { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file));
++    expect(files.length).toBeGreaterThan(0);
++    const offenders = files.filter((file) => appointment.test(readFileSync(path.join('src/app', file), 'utf8')));
++    expect(offenders).toEqual([]);
++  });
++
++  it('no booking refusal says appointment', () => {
++    const offenders = Object.entries(BOOKING_ERRORS)
++      .filter(([, error]) => appointment.test(error.message))
++      .map(([key]) => key);
++    expect(offenders).toEqual([]);
++  });
++
++  it('the user guide says session, not appointment', () => {
++    const directory = 'docs/user-guide/acme';
++    const offenders = readdirSync(directory).filter(
++      (file) => appointment.test(file) || appointment.test(readFileSync(path.join(directory, file), 'utf8')),
++    );
++    expect(offenders).toEqual([]);
++  });
++});
+diff --git a/tests/unit/confirmation.test.ts b/tests/unit/confirmation.test.ts
+index f28aad4..67bbe50 100644
+--- a/tests/unit/confirmation.test.ts
++++ b/tests/unit/confirmation.test.ts
+@@ -51,7 +51,9 @@ describe('confirmation email (REQ-18.1-01, plan 12.1)', () => {
+     expect(email.to).toBe(patient.email);
+     expect(email.subject).toBe('Booking confirmed: Thu, 22 Oct 2026, 10:30');
+     expect(email.text).toContain('Dear Pat One,');
+-    expect(email.text).toContain('Your appointment at Test Physio Clinic is confirmed.');
++    expect(email.text).toContain('Your session at Test Physio Clinic is confirmed.');
++    expect(email.text).not.toMatch(/appointment/i);
++    expect(email.subject).not.toMatch(/appointment/i);
+     expect(email.text).toContain('When: Thu, 22 Oct 2026, 10:30 (Europe/London)');
+     expect(email.text).toContain('With: Pat Physio');
+     expect(email.text).toContain('Booking reference: 019a0000-0000-7000-8000-00000000b001');

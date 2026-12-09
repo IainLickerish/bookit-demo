@@ -1,0 +1,35 @@
+{
+  "id": "001-trial-t1-bookings-download",
+  "issue": 136,
+  "title": "[trial T1] Bookings download fails when a client name has an accent",
+  "issue_url": "https://github.com/IainLickerish/bookit-demo/issues/136",
+  "pr": 142,
+  "pr_url": "https://github.com/IainLickerish/bookit-demo/pull/142",
+  "branch": "factory/001-trial-t1-bookings-download",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\zz\\.worktrees\\001-trial-t1-bookings-download",
+  "stage": "merged",
+  "round": 1,
+  "round_limit": 3,
+  "intake": {
+    "decision": "ACCEPT",
+    "rescoped": false,
+    "risk": "low",
+    "surfaces": [
+      "security"
+    ]
+  },
+  "agents": {
+    "reviewers": {
+      "code": "haiku",
+      "security": "opus"
+    }
+  },
+  "gate": "PASS",
+  "reviews": {
+    "code": "PASS",
+    "security": "PASS"
+  },
+  "cost_usd": 0.0,
+  "started": "2026-12-09T16:22:17Z",
+  "ended": "2026-12-09T16:48:22Z"
+}

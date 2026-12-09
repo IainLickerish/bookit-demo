@@ -1,0 +1,35 @@
+{
+  "assignment_id": "A-TR-2-1",
+  "case_id": "TR-2",
+  "step": "implement",
+  "stage": "done",
+  "round": 1,
+  "max_rounds": 3,
+  "branch": "factory/A-TR-2-1",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\own\\.starterpack-factory\\worktrees\\A-TR-2-1",
+  "base": "6e2bc6ee1771643d9b85b9a2320d8c388993d09e",
+  "risk": "medium",
+  "areas": [
+    "ui",
+    "data"
+  ],
+  "outcome": "candidate dc32a45 on https://github.com/IainLickerish/bookit-demo/pull/141",
+  "error": null,
+  "started_at": "2026-12-09T16:23:03.563Z",
+  "ended_at": "2026-12-09T16:30:03.081Z",
+  "usage": {
+    "input_tokens": 3019831,
+    "output_tokens": 30360,
+    "cost_usd": 2.6431844
+  },
+  "ai_steps": 8,
+  "pages": [
+    "/admin",
+    "/bookings"
+  ],
+  "round_reason": "the first build of the spec",
+  "pr": {
+    "number": 141,
+    "url": "https://github.com/IainLickerish/bookit-demo/pull/141"
+  }
+}

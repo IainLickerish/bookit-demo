@@ -1,0 +1,37 @@
+{
+  "id": "003-trial-t3-clients-see",
+  "issue": 138,
+  "title": "[trial T3] Clients see \"appointment\" but the clinic says \"session\"",
+  "issue_url": "https://github.com/IainLickerish/bookit-demo/issues/138",
+  "pr": 144,
+  "pr_url": "https://github.com/IainLickerish/bookit-demo/pull/144",
+  "branch": "factory/003-trial-t3-clients-see",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\zz\\.worktrees\\003-trial-t3-clients-see",
+  "stage": "merged",
+  "round": 1,
+  "round_limit": 3,
+  "intake": {
+    "decision": "ACCEPT",
+    "rescoped": false,
+    "risk": "low",
+    "surfaces": [
+      "ui"
+    ]
+  },
+  "agents": {
+    "reviewers": {
+      "code": "haiku",
+      "ux": "sonnet",
+      "ui": "haiku"
+    }
+  },
+  "gate": "PASS",
+  "reviews": {
+    "code": "PASS",
+    "ux": "PASS",
+    "ui": "PASS"
+  },
+  "cost_usd": 0.0,
+  "started": "2026-12-09T16:22:20Z",
+  "ended": "2026-12-09T16:54:33Z"
+}

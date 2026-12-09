@@ -1,0 +1,37 @@
+{
+  "id": "002-trial-t2-late-cancellations",
+  "issue": 137,
+  "title": "[trial T2] Late cancellations disappear and the time stays blocked",
+  "issue_url": "https://github.com/IainLickerish/bookit-demo/issues/137",
+  "pr": 143,
+  "pr_url": "https://github.com/IainLickerish/bookit-demo/pull/143",
+  "branch": "factory/002-trial-t2-late-cancellations",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\zz\\.worktrees\\002-trial-t2-late-cancellations",
+  "stage": "needs-human",
+  "round": 1,
+  "round_limit": 3,
+  "intake": {
+    "decision": "ACCEPT",
+    "rescoped": false,
+    "risk": "medium",
+    "surfaces": [
+      "ui"
+    ]
+  },
+  "agents": {
+    "reviewers": {
+      "code": "sonnet",
+      "ux": "sonnet",
+      "ui": "haiku"
+    }
+  },
+  "gate": "PASS",
+  "reviews": {
+    "code": "PASS",
+    "ux": "PASS",
+    "ui": "PASS"
+  },
+  "cost_usd": 0.0,
+  "started": "2026-12-09T16:22:18Z",
+  "ended": "2026-12-09T16:49:06Z"
+}

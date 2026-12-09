@@ -1,0 +1,37 @@
+{
+  "assignment_id": "A-TR-3-1",
+  "case_id": "TR-3",
+  "step": "implement",
+  "stage": "done",
+  "round": 1,
+  "max_rounds": 3,
+  "branch": "factory/A-TR-3-1",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\own\\.starterpack-factory\\worktrees\\A-TR-3-1",
+  "base": "6e2bc6ee1771643d9b85b9a2320d8c388993d09e",
+  "risk": "low",
+  "areas": [
+    "ui"
+  ],
+  "outcome": "candidate 23a868f on https://github.com/IainLickerish/bookit-demo/pull/145; for the person checking: touches logins, permissions or payments",
+  "error": null,
+  "started_at": "2026-12-09T16:29:14.861Z",
+  "ended_at": "2026-12-09T16:45:25.802Z",
+  "usage": {
+    "input_tokens": 2633625,
+    "output_tokens": 23382,
+    "cost_usd": 2.1406684
+  },
+  "ai_steps": 7,
+  "pages": [
+    "/slots",
+    "/bookings",
+    "/bookings/[bookingId]/reschedule",
+    "/admin",
+    "/admin/settings"
+  ],
+  "round_reason": "the first build of the spec",
+  "pr": {
+    "number": 145,
+    "url": "https://github.com/IainLickerish/bookit-demo/pull/145"
+  }
+}

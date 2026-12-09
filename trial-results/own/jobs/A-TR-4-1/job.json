@@ -1,0 +1,37 @@
+{
+  "assignment_id": "A-TR-4-1",
+  "case_id": "TR-4",
+  "step": "implement",
+  "stage": "done",
+  "round": 1,
+  "max_rounds": 3,
+  "branch": "factory/A-TR-4-1",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\own\\.starterpack-factory\\worktrees\\A-TR-4-1",
+  "base": "6e2bc6ee1771643d9b85b9a2320d8c388993d09e",
+  "risk": "high",
+  "areas": [
+    "ui",
+    "security",
+    "data"
+  ],
+  "outcome": "candidate c13655c on https://github.com/IainLickerish/bookit-demo/pull/146; for the person checking: changes the database or stored data",
+  "error": null,
+  "started_at": "2026-12-09T16:30:03.310Z",
+  "ended_at": "2026-12-09T16:50:52.988Z",
+  "usage": {
+    "input_tokens": 7489384,
+    "output_tokens": 65131,
+    "cost_usd": 5.632633200000001
+  },
+  "ai_steps": 8,
+  "pages": [
+    "/admin",
+    "/book",
+    "/slots"
+  ],
+  "round_reason": "the first build of the spec",
+  "pr": {
+    "number": 146,
+    "url": "https://github.com/IainLickerish/bookit-demo/pull/146"
+  }
+}

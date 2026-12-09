@@ -1,0 +1,40 @@
+{
+  "id": "004-trial-t4-let-staff",
+  "issue": 139,
+  "title": "[trial T4] Let staff block a physiotherapist's time",
+  "issue_url": "https://github.com/IainLickerish/bookit-demo/issues/139",
+  "pr": 147,
+  "pr_url": "https://github.com/IainLickerish/bookit-demo/pull/147",
+  "branch": "factory/004-trial-t4-let-staff",
+  "worktree": "C:\\Users\\Iainl\\bookit-trial\\zz\\.worktrees\\004-trial-t4-let-staff",
+  "stage": "needs-human",
+  "round": 1,
+  "round_limit": 3,
+  "intake": {
+    "decision": "ACCEPT",
+    "rescoped": false,
+    "risk": "high",
+    "surfaces": [
+      "ui",
+      "security"
+    ]
+  },
+  "agents": {
+    "reviewers": {
+      "code": "sonnet",
+      "ux": "sonnet",
+      "ui": "haiku",
+      "security": "opus"
+    }
+  },
+  "gate": "PASS",
+  "reviews": {
+    "code": "PASS",
+    "ux": "PASS",
+    "ui": "PASS",
+    "security": "PASS"
+  },
+  "cost_usd": 0.0,
+  "started": "2026-12-09T16:48:40Z",
+  "ended": "2026-12-09T17:07:57Z"
+}

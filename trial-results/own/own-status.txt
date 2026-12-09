@@ -1,0 +1,8 @@
+A-TR-1-1 (TR-1, implement): done, round 1/3, low risk, 6 min, 1952k tokens, about $1.66, https://github.com/IainLickerish/bookit-demo/pull/140
+  candidate 7490f88 on https://github.com/IainLickerish/bookit-demo/pull/140
+A-TR-2-1 (TR-2, implement): done, round 1/3, medium risk, 7 min, 3050k tokens, about $2.64, https://github.com/IainLickerish/bookit-demo/pull/141
+  candidate dc32a45 on https://github.com/IainLickerish/bookit-demo/pull/141
+A-TR-3-1 (TR-3, implement): done, round 1/3, low risk, 16 min, 2657k tokens, about $2.14, https://github.com/IainLickerish/bookit-demo/pull/145
+  candidate 23a868f on https://github.com/IainLickerish/bookit-demo/pull/145; for the person checking: touches logins, permissions or payments
+A-TR-4-1 (TR-4, implement): done, round 1/3, high risk, 21 min, 7555k tokens, about $5.63, https://github.com/IainLickerish/bookit-demo/pull/146
+  candidate c13655c on https://github.com/IainLickerish/bookit-demo/pull/146; for the person checking: changes the database or stored data

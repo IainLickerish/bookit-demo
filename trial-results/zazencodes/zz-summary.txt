@@ -1,0 +1,6 @@
+job                              issue  stage        round  pr    cost   time
+001-trial-t1-bookings-download   #136   merged       1      #142  $0.00  26m
+002-trial-t2-late-cancellations  #137   needs-human  1      #143  $0.00  26m
+003-trial-t3-clients-see         #138   merged       1      #144  $0.00  32m
+004-trial-t4-let-staff           #139   needs-human  1      #147  $0.00  19m
+total $0.00 (API-equivalent, factory agents only)

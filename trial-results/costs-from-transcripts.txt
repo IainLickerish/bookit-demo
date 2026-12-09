@@ -1,0 +1,12 @@
+own A-TR-1-1                                  $   1.71      1952k tokens
+own A-TR-2-1                                  $   2.73      3050k tokens
+own A-TR-3-1                                  $   2.22      2657k tokens
+own A-TR-4-1                                  $   5.71      7555k tokens
+zz 001-trial-t1-bookings-download             $   1.16      1115k tokens
+zz 002-trial-t2-late-cancellations            $   1.15      1041k tokens
+zz 003-trial-t3-clients-see                   $   1.13      1929k tokens
+zz 004-trial-t4-let-staff                     $   3.38      4344k tokens
+zz orchestrator                               $   2.18      4971k tokens
+zz total $9.00
+own total $12.36
+unpriced models: {'<synthetic>'}
