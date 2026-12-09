@@ -1,7 +1,7 @@
 ---
 id: '03'
 tenant: acme
-title: Cancelling an appointment
+title: Cancelling a session
 audience: patient
 ---
 

@@ -24,7 +24,7 @@ export interface SlotTimes {
 }
 
 /**
- * Appointment slots of one practitioner that start after `from` and no later
+ * Session slots of one practitioner that start after `from` and no later
  * than the booking horizon. Working hours are local wall-clock times in the
  * clinic's zone, so a slot keeps its local time on both sides of a clock change.
  */

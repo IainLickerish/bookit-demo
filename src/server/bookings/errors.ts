@@ -1,11 +1,11 @@
 export const BOOKING_ERRORS = {
   not_a_patient: {
     status: 403,
-    message: 'Only patients can book appointments.',
+    message: 'Only patients can book sessions.',
   },
   slot_not_found: {
     status: 404,
-    message: 'That appointment slot does not exist.',
+    message: 'That slot does not exist.',
   },
   slot_unavailable: {
     status: 409,
@@ -33,7 +33,7 @@ export const BOOKING_ERRORS = {
   },
   booking_already_started: {
     status: 409,
-    message: 'That appointment has already started, so it cannot be changed online.',
+    message: 'That session has already started, so it cannot be changed online.',
   },
   reschedule_limit_reached: {
     status: 409,

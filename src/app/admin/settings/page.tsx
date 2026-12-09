@@ -44,8 +44,8 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
           <input name="timeZone" defaultValue={settings.timeZone} required data-testid="admin-time-zone" />
         </label>
         <p className="text-sm">
-          Use an IANA time zone, for example Europe/London. Existing appointment times stay fixed; display and date
-          filters use this zone.
+          Use an IANA time zone, for example Europe/London. Existing session times stay fixed; display and date filters
+          use this zone.
         </p>
         <label>
           Late-cancellation window (hours)
