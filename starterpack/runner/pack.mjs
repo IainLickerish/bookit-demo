@@ -34575,7 +34575,17 @@ ${pr.body ?? ""}`);
   if (eventName === "schedule" || eventName === "workflow_dispatch" && payload.inputs?.command === "weekly-page") {
     const page = await pack.weeklyPage();
     const posted = await postWeeklyIssue(pack, api, { repository: opts.repository, serverUrl: process.env.GITHUB_SERVER_URL, dataBranch: process.env.DATA_BRANCH });
-    return { action: "weekly_page", result: "accepted", message: `${page.path}; ${posted.message}` };
+    let swept = 0;
+    if (pack.config.tool.close_issue_on_close !== false) {
+      for (const c of await pack.readAll()) {
+        const n = Number(c.external_refs.github_issue);
+        if (c.state === "closed" && n) {
+          await syncIssueOpen(api, true, "closed", n);
+          swept++;
+        }
+      }
+    }
+    return { action: "weekly_page", result: "accepted", message: `${page.path}; ${posted.message}${swept ? `; checked ${swept} closed case issue(s)` : ""}` };
   }
   if (eventName === "workflow_dispatch") {
     const inputs = payload.inputs ?? {};
