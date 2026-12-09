@@ -85,7 +85,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
                 <tr>
                   <th scope="col">Patient</th>
                   <th scope="col">Practitioner</th>
-                  <th scope="col">Appointment</th>
+                  <th scope="col">Session</th>
                   <th scope="col">Status</th>
                 </tr>
               </thead>
