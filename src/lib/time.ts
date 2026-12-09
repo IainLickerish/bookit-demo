@@ -100,6 +100,10 @@ function parseLocalTime(localTime: string): [number, number] {
   return [Number(match[1]), Number(match[2])];
 }
 
+export function isLocalTime(value: string): boolean {
+  return LOCAL_TIME_PATTERN.test(value);
+}
+
 export function minutesOfLocalTime(localTime: string): number {
   const [hour, minute] = parseLocalTime(localTime);
   return hour * 60 + minute;
