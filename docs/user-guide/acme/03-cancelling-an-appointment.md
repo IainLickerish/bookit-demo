@@ -12,5 +12,7 @@ Check that it moves to the past and cancelled list. A cancelled time becomes
 available for another patient.
 
 Acme Physio treats cancellations made less than **24 hours** before the start as
-late cancellations. At exactly 24 hours the cancellation is not late. A session
+late cancellations. At exactly 24 hours the cancellation is not late. A late
+cancellation shows as **Cancelled (late)** in **My bookings**, and the time still
+becomes free for others. A session
 that has already started cannot be cancelled in BookIt; contact the clinic.

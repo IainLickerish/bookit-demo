@@ -2,11 +2,13 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { bookings, practitioners } from '@/db/schema';
 import { formatLocalTime, localDateOf } from '@/lib/time';
+import { listAdminBookings } from '@/server/admin/bookings';
 import { bookSlot, type BookingDependencies } from '@/server/bookings/book';
 import { cancelBooking } from '@/server/bookings/cancel';
 import { BookingError } from '@/server/bookings/errors';
 import { findBookingForPatient, listBookingsForPatient } from '@/server/bookings/queries';
 import { rescheduleBooking } from '@/server/bookings/reschedule';
+import { bookingsCsv } from '@/server/export/csv';
 import { listAvailableSlots, type SlotView } from '@/server/slots/queries';
 import { seedClinic, type SeededClinic } from '../helpers/clinic';
 import { manualClock } from '../helpers/clock';
@@ -172,6 +174,55 @@ describe('cancelling a booking (REQ-18.1-01)', () => {
     const [stored] = await database.db.select().from(bookings).where(eq(bookings.id, booking.id));
     expect(stored).toMatchObject({ status: 'cancelled', lateCancellation: false });
     expect(logs.events()).toEqual(['booking.confirmed', 'email.confirmation.sent', 'booking.cancelled']);
+  });
+
+  it('saves a cancellation inside the late window as cancelled and late', async () => {
+    const booking = await bookSlot(deps, {
+      patientId: clinic.patient1.id,
+      slotId: (await slotAt('2026-10-21', '09:00')).id,
+    });
+    clock.set('2026-10-20T09:00:00Z');
+    const result = await cancelBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id });
+    expect(result).toMatchObject({ ok: true, late: true });
+    const [stored] = await database.db.select().from(bookings).where(eq(bookings.id, booking.id));
+    expect(stored).toMatchObject({ status: 'cancelled', lateCancellation: true });
+    expect(stored?.cancelledAt?.toISOString()).toBe('2026-10-20T09:00:00.000Z');
+    expect(logs.events()).toEqual(['booking.confirmed', 'email.confirmation.sent', 'booking.cancel.late']);
+  });
+
+  it('frees a late-cancelled time so another client can book it', async () => {
+    const slot = await slotAt('2026-10-21', '09:00');
+    const booking = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id });
+    clock.set('2026-10-20T09:00:00Z');
+    await cancelBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id });
+    expect((await slotsOn('2026-10-21')).map((s) => s.id)).toContain(slot.id);
+    const rebooked = await bookSlot(deps, { patientId: clinic.patient2.id, slotId: slot.id });
+    expect(rebooked).toMatchObject({ status: 'confirmed', lateCancellation: false });
+  });
+
+  it('shows a late cancellation to staff on the bookings list and in the CSV', async () => {
+    const booking = await bookSlot(deps, {
+      patientId: clinic.patient1.id,
+      slotId: (await slotAt('2026-10-21', '09:00')).id,
+    });
+    clock.set('2026-10-20T09:00:00Z');
+    await cancelBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id });
+    const rows = await listAdminBookings(database.db, { status: 'cancelled' }, 'Europe/London');
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: booking.id, status: 'cancelled', lateCancellation: true });
+    expect(bookingsCsv(rows)).toContain('"cancelled","yes"');
+  });
+
+  it('refuses another client a late cancellation and leaves the booking unchanged', async () => {
+    const slot = await slotAt('2026-10-21', '09:00');
+    const booking = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id });
+    clock.set('2026-10-20T09:00:00Z');
+    expect(await refusalOf(cancelBooking(deps, { patientId: clinic.patient2.id, bookingId: booking.id }))).toBe(
+      'booking_not_found 404',
+    );
+    const [stored] = await database.db.select().from(bookings).where(eq(bookings.id, booking.id));
+    expect(stored).toMatchObject({ status: 'confirmed', lateCancellation: false });
+    expect((await slotsOn('2026-10-21')).map((s) => s.id)).not.toContain(slot.id);
   });
 
   it('refuses to cancel after the start, twice, or for another patient', async () => {
