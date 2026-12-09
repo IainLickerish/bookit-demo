@@ -51,7 +51,7 @@ factory:
   policy_version: trial-1
   own:
     ai_tool: claude-code
-    check_command: bun install --frozen-lockfile && bun run typecheck && bun run lint && bun run test:unit && bun run test:integration
+    check_command: bun install --frozen-lockfile && bun run typecheck && bun run lint && bun run test:unit
     base_branch: trial/own
     protected_paths:
       - .github/**

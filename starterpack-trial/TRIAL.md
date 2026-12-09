@@ -1,7 +1,7 @@
 # Factory trial: zazencodes vs the Starter Pack factory on BookIt
 
 Both factories get the same four requests (`requests/T1.md` … `T4.md`), on the same BookIt code (main at the
-time of the trial), with the same checks (BookIt's CI: typecheck, lint, unit and database tests). Neither factory's
+time of the trial), with the same checks (typecheck, lint and unit tests; the database tests run afterwards on the results). Neither factory's
 roles are tailored to BookIt. Neither may touch `main`:
 
 - zazencodes works on branch `trial/zazencodes` (its files installed there, queue label `zz-trial`) and merges its
@@ -19,7 +19,7 @@ roles are tailored to BookIt. Neither may touch `main`:
 ## Runbook (on the machine running the trial)
 
 Needs: Claude Code 2.1.257+ signed in, `gh` signed in with push to IainLickerish/bookit-demo, git, python3,
-Bun 1.4.4, Node 22+ (24 for BookIt), Docker running. Everything goes in `~/bookit-trial/`.
+Bun 1.4.4, Node 22+ (24 for BookIt), no Docker needed (the database tests are left out of both factories' checks and run afterwards on the results). Everything goes in `~/bookit-trial/`.
 
 ```sh
 mkdir -p ~/bookit-trial && cd ~/bookit-trial
