@@ -17451,6 +17451,10 @@ var init_config_0_1 = __esm({
                   ]
                 }
               }
+            },
+            close_issue_on_close: {
+              type: "boolean",
+              description: "Close the GitHub issue when its case closes (default true); reopen it when the case reopens."
             }
           }
         },
@@ -17656,6 +17660,13 @@ var init_config_0_1 = __esm({
                 "named_owner"
               ],
               description: "any_decision_owner (default): anyone holding the role may decide any case. named_owner: only the case's own decision owner (or a sponsor)."
+            },
+            defer_needs: {
+              enum: [
+                "reason_and_review",
+                "full"
+              ],
+              description: "reason_and_review (default): deferring an improvement or bet needs a reason and a reopen condition or review date. full: also an alternative and a success measure."
             }
           }
         },
@@ -17872,6 +17883,37 @@ var init_config_0_1 = __esm({
                 "author"
               ],
               description: "contributors (default): nobody whose work went into the change may check it. author: only the submitter is excluded (D-104)."
+            }
+          }
+        },
+        weekly_page: {
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            github_issue: {
+              type: "boolean",
+              description: "Post the weekly page as an issue each week and mention the decision owners (default true)."
+            },
+            evidence_detail: {
+              enum: [
+                "counts",
+                "items"
+              ],
+              description: "counts (default): one evidence line per decision. items: every evidence item listed."
+            }
+          }
+        },
+        releases: {
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            term: {
+              enum: [
+                "released",
+                "merged",
+                "delivered"
+              ],
+              description: "The word for putting a change in front of customers (default released)."
             }
           }
         }
@@ -21626,6 +21668,8 @@ function defaultConfig(opts = {}) {
     ...opts.mandate ? { mandate: opts.mandate } : {},
     ...opts.decisions ? { decisions: opts.decisions } : {},
     ...opts.verification ? { verification: opts.verification } : {},
+    ...opts.weekly_page ? { weekly_page: opts.weekly_page } : {},
+    ...opts.releases ? { releases: opts.releases } : {},
     ...opts.stages ? { stages: opts.stages } : {},
     ...opts.jira ? { jira: opts.jira } : {},
     ...opts.ai_routes ? { ai_routes: opts.ai_routes } : {},
@@ -21725,8 +21769,8 @@ function evidenceSummary(c) {
 var plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 function summaryLine(s) {
   const parts2 = [];
-  const detail = [plural(s.distinct_accounts, "distinct account")];
-  if (s.unknown_account_reports) detail.push(`${s.unknown_account_reports} with the account unknown`);
+  const detail = s.distinct_accounts || !s.unknown_account_reports ? [plural(s.distinct_accounts, "distinct account")] : [];
+  if (s.unknown_account_reports) detail.push(`${s.unknown_account_reports} with no account given`);
   if (s.repeat_contacts) detail.push(plural(s.repeat_contacts, "repeat contact"));
   parts2.push(`${plural(s.for, "report")} for (${detail.join(", ")})`);
   parts2.push(`${s.against} against`);
@@ -21755,12 +21799,13 @@ var DO = {
   label: "the decision owner"
 };
 var isImprovementOrBet = (_p, c) => c?.work_class === "improvement" || c?.work_class === "bet";
+var goingAheadOrFull = (p, c, cfg) => isImprovementOrBet(p, c) && (!["defer", "stop"].includes(p.option) || cfg?.decisions?.defer_needs === "full");
 var needsLearning = (p, c) => p.option === "test" || c?.work_class === "bet" && p.option === "build";
 var DECIDE_REQUIRES = [
   { path: "option", label: "the option chosen" },
   { path: "reason", label: "a reason" },
-  { path: "alternative", label: "the alternative considered", when: isImprovementOrBet },
-  { path: "success_measure", label: "a success measure", when: isImprovementOrBet },
+  { path: "alternative", label: "the alternative considered", when: goingAheadOrFull },
+  { path: "success_measure", label: "a success measure", when: goingAheadOrFull },
   { path: "displaced_work", label: "the work this displaces", when: (p) => p.option === "build" },
   { path: "reopening_condition", label: "a reopening condition", when: (p) => p.option === "defer" },
   { path: "review_date", label: "a review date", when: (p) => p.option === "defer" },
@@ -22458,8 +22503,9 @@ function contributors(c, cand) {
   return [.../* @__PURE__ */ new Set([cand.author, ...carried])];
 }
 function authorRefusal(c, cand, id, cfg) {
-  if (id === cand.author) return `The verifier can't be the candidate's author (${cand.author}).`;
-  if (cfg.verification?.independent_of !== "author" && contributors(c, cand).includes(id)) return `The verifier can't be ${id}: they worked on this change (D-104).`;
+  const who = (x) => displayName(cfg, x);
+  if (id === cand.author) return `The verifier can't be the candidate's author (${who(cand.author)}).`;
+  if (cfg.verification?.independent_of !== "author" && contributors(c, cand).includes(id)) return `The verifier can't be ${who(id)}: they worked on this change.`;
   return null;
 }
 function listJoin(items, word = "and") {
@@ -22518,6 +22564,10 @@ function validateTransition(c, raw, cfg) {
   const state = c ? c.state : null;
   const rows = rowsFor(e.type);
   if (!rows.length) return reject("unknown_event", `"${e.type}" is not an event the pack understands.`);
+  if (!/^(system|agent|factory):/.test(e.actor.id)) {
+    const early = lookupIdentity(cfg, e.actor.id);
+    if (!early.ok && early.reason === "revoked") return reject("revoked_identity", `Can't ${verb}: ${early.message}`);
+  }
   if (c && e.type === "intake") return reject("case_exists", `Case ${e.case_id} already exists. Use a new case ID.`);
   if (!c && e.type !== "intake") return reject("no_case", `There is no case ${e.case_id}. Open it with intake first.`);
   const row = rows.find((r) => r.from === null ? state === null : state !== null && r.from.includes(state));
@@ -22577,7 +22627,7 @@ function validateTransition(c, raw, cfg) {
   const external = isExternalDecision(cfg, e);
   const missing = row.requires.filter((spec) => {
     if (external && !["option", "reason"].includes(spec.path)) return false;
-    if (spec.when && !spec.when(e.payload, c)) return false;
+    if (spec.when && !spec.when(e.payload, c, cfg)) return false;
     if (isPresent(getPath(e.payload, spec.path))) return false;
     if (spec.alt && isPresent(getPath(e.payload, spec.alt))) return false;
     if (spec.orCase && isPresent(spec.orCase(c))) return false;
@@ -23333,6 +23383,9 @@ function reduce(prev, e) {
       a.status = p.status;
       if (p.status === "blocked" && p.reason_code) {
         a.paused = { reason_code: p.reason_code, note: p.note ?? null, partial_ref: p.partial_ref ?? null, at };
+        recordAiTrailers(c, p.message, void 0, e.actor.id, at);
+        if (p.session_id) addSession(c, { session_id: p.session_id, host: p.host ?? a.executor.host ?? null, by: e.actor.id, at });
+        else if (!p.message && a.executor.host && a.executor.host !== "none" && !c.ai_use.sessions.some((x) => x.by === a.executor.id)) addSession(c, { session_id: `${a.assignment_id} (partial work)`, host: a.executor.host, by: e.actor.id, at });
         const lead = "role:engineering_lead";
         c.flags.blocked = { waits_on: lead, reason: `${a.assignment_id} paused: ${p.reason_code.replace(/_/g, " ")}${p.note ? ` (${p.note})` : ""}` };
         explicitNext = { text: `Resume ${a.assignment_id} when the allowance resets, or reassign it (partial work ${p.partial_ref ?? "not saved"} carries over)`, owner: lead, due: null };
@@ -23574,7 +23627,10 @@ function reduce(prev, e) {
         ...p.direction === "gap" ? { gap_kind: p.gap_kind ?? "unsearched" } : {}
       };
       c.evidence.push(item);
-      if (!byAgent && !["new", "understanding"].includes(c.state)) c.flags.reassessment_suggested = true;
+      const current = c.decisions.find((d) => d.status === "current") ?? c.decisions.at(-1);
+      const goingAhead = !current || ["fix", "build", "test"].includes(current.option);
+      const challenges = p.direction === "gap" || (goingAhead ? p.direction === "against" : p.direction === "for");
+      if (!byAgent && challenges && !["new", "understanding"].includes(c.state)) c.flags.reassessment_suggested = true;
       restricted = item.access_class === "restricted";
       refs = [item.id];
       summary = `Evidence ${item.id} (${p.direction})${byAgent ? " proposed by an agent" : ""}: ${p.summary}${item.duplicate_of ? ` (repeat of ${item.duplicate_of}: ${item.duplicate_reason})` : ""}`;
@@ -23928,7 +23984,12 @@ var closedLabel = (r) => ({
   experiment_concluded: "experiment concluded",
   handed_to_incident: "handed to incident"
 })[r ?? ""] ?? "";
-function stateText(c) {
+function releaseWord(cfg) {
+  const term = cfg?.releases?.term ?? "released";
+  return term === "merged" ? { past: "Merged", live: "Merged" } : term === "delivered" ? { past: "Delivered", live: "Delivered" } : { past: "Released", live: "Live" };
+}
+function stateText(c, cfg) {
+  if (c.state === "live" && cfg) return STATE_LABELS.live.replace(/^Live/, releaseWord(cfg).live);
   return c.state === "closed" ? `Closed (${closedLabel(c.closed_reason)})` : STATE_LABELS[c.state];
 }
 function flagList(c, cfg, now) {
@@ -23959,7 +24020,7 @@ function renderCaseMd(c, opts = {}) {
   L.push("");
   L.push(`*Generated from events.jsonl (version ${c.version}). Do not edit by hand: the journal is the source of truth. Audience: ${audience}.*`);
   L.push("");
-  L.push(`**State:** ${stateText(c)}${c.work_class ? ` \xB7 **Work class:** ${c.work_class}${c.fast_path ? " (fix fast path)" : ""}` : ""}`);
+  L.push(`**State:** ${stateText(c, cfg)}${c.work_class ? ` \xB7 **Work class:** ${c.work_class}${c.fast_path ? " (fix fast path)" : ""}` : ""}`);
   const flags = flagList(c, cfg, opts.now);
   if (flags.length) L.push(`**Flags:** ${flags.join("; ")}`);
   L.push(`**Decision owner:** ${name(c.decision_owner)}`);
@@ -24121,7 +24182,7 @@ function renderCaseMd(c, opts = {}) {
   L.push("| # | When | Who | What |");
   L.push("|---|---|---|---|");
   for (const h of c.history) {
-    const text2 = h.restricted && audience !== "restricted" ? `${h.type.replace(/_/g, " ")}: ${RESTRICTED}` : h.summary;
+    const text2 = h.restricted && audience !== "restricted" ? `${h.type.replace(/_/g, " ")}: ${RESTRICTED}` : h.summary.replace(/^Released /, `${releaseWord(cfg).past} `);
     L.push(`| ${h.version} | ${h.at.slice(0, 16).replace("T", " ")} | ${esc(name(h.actor))} | ${esc(text2)} |`);
   }
   L.push("");
@@ -24164,6 +24225,14 @@ async function postCommentViaOutbox(pack, tool, caseId, target, body, opts = {})
 
 ${intentMarker(intent_id)}`);
   if (opts.crashAfterCreate) throw new SimulatedCrash(`simulated crash after creating ${ref2.external_id}`);
+  await confirm(pack, tool, caseId, intent_id, ref2.external_id);
+  return { intent_id, external_id: ref2.external_id };
+}
+async function deliverQueued(pack, tool, caseId, intent_id, target, body) {
+  const existing = await tool.findByMarker(target, intentMarker(intent_id));
+  const ref2 = existing ?? await tool.postComment(target, `${body}
+
+${intentMarker(intent_id)}`);
   await confirm(pack, tool, caseId, intent_id, ref2.external_id);
   return { intent_id, external_id: ref2.external_id };
 }
@@ -29303,11 +29372,11 @@ function weeklyData(input) {
     if (c.state !== "closed") {
       const na = c.next_action;
       if (c.escalation?.status === "requested") {
-        data.decisionNeeded.push({ case_id: c.case_id, title, why: `Escalated by ${name(c.escalation.by)} (beyond the PM's mandate): ${c.escalation.reason}`, owner: name(c.escalation.to), due: na?.due ?? null });
+        data.decisionNeeded.push({ case_id: c.case_id, title, why: `Escalated by ${name(c.escalation.by)} (beyond the PM's mandate): ${c.escalation.reason}`, owner: name(c.escalation.to), owner_id: c.escalation.to, due: na?.due ?? null });
       } else if (c.flags.reassessment_suggested) {
-        data.decisionNeeded.push({ case_id: c.case_id, title, why: "New evidence arrived after the decision: reassessment suggested", owner: name(c.decision_owner), due: null });
+        data.decisionNeeded.push({ case_id: c.case_id, title, why: "New evidence arrived after the decision: reassessment suggested", owner: name(c.decision_owner), owner_id: c.decision_owner, due: null });
       } else if (na && holdsDoRole(na.owner)) {
-        data.decisionNeeded.push({ case_id: c.case_id, title, why: na.text, owner: name(na.owner), due: na.due ?? null });
+        data.decisionNeeded.push({ case_id: c.case_id, title, why: na.text, owner: name(na.owner), owner_id: na.owner, due: na.due ?? null });
       }
       if (c.flags.blocked) data.stuck.push({ case_id: c.case_id, title, flag: "blocked", waits_on: name(c.flags.blocked.waits_on), text: c.flags.blocked.reason });
       if (na && isOverdue(na.due, cfg.timezone, now)) data.stuck.push({ case_id: c.case_id, title, flag: "overdue", waits_on: name(na.owner), text: `"${na.text}" was due ${na.due}` });
@@ -29328,6 +29397,7 @@ function weeklyData(input) {
         title,
         why: c.state === "closed" ? `Review date reached (${latest.review_date}): reopen it, or reopen and ${latest.option} again with a new review date` : `Review date reached (${latest.review_date}) for the ${latest.option} decision`,
         owner: name(latest.learning_owner ?? c.decision_owner),
+        owner_id: latest.learning_owner ?? c.decision_owner,
         due: latest.review_date
       });
     }
@@ -29368,7 +29438,7 @@ function weeklyData(input) {
         alternative: d.alternative ?? null,
         reopen: d.reopening_condition ?? null,
         review: d.review_date ?? null,
-        evidence: items.map((e) => `${e.id} [${e.direction}] ${evidenceLine(e, audience, cfg)}`),
+        evidence: (cfg.weekly_page?.evidence_detail ?? "counts") === "items" ? items.map((e) => `${e.id} [${e.direction}] ${evidenceLine(e, audience, cfg)}`) : [],
         by: name(d.decided_by),
         notes
       });
@@ -29381,21 +29451,27 @@ function weeklyData(input) {
         title,
         kind: "release",
         release_id: r.id,
-        text: `Released ${short(r.released_sha ?? r.artifact_digest)} to ${r.audience}${r.status === "reverted" ? ` (since reverted: ${r.reverted_reason})` : ""}. ${obs ? "" : "Waiting for customer confirmation."}`.trim()
+        text: `${releaseWord(cfg).past} ${short(r.released_sha ?? r.artifact_digest)} to ${r.audience}${r.status === "reverted" ? ` (since reverted: ${r.reverted_reason})` : ""}. ${obs ? "" : "Waiting for customer confirmation."}`.trim()
       });
     }
     for (const o of c.observations) {
       if (!dateInWeek(week, o.observed_on)) continue;
+      const sameWeek = data.shipped.find((x) => x.case_id === c.case_id && x.kind === "release" && x.release_id === o.release_id);
       const r = c.releases.find((x) => x.id === o.release_id);
       const earlier = !inWeek(week, r.released_at);
       const see = canSee(audience, o.access_class ?? "team");
       const label = { helped: "Helped", did_not_help: "Did not help", inconclusive: "Inconclusive" }[o.result];
+      const outcome = `${label} (${o.observed_on}${sameWeek ? "" : `, ${r.audience}`}): ${see ? o.what_happened : RESTRICTED}${o.result === "inconclusive" ? ` Missing: ${see ? o.missing : RESTRICTED}; ${name(o.next_owner)} acts next.` : ""}`;
+      if (sameWeek) {
+        sameWeek.text = `${sameWeek.text.replace(/ Waiting for customer confirmation\.$/, "")} ${outcome}`;
+        continue;
+      }
       data.shipped.push({
         case_id: c.case_id,
         title,
         kind: "observation",
         release_id: r.id,
-        text: `${label} (${o.observed_on}, ${r.audience}): ${see ? o.what_happened : RESTRICTED}${o.result === "inconclusive" ? ` Missing: ${see ? o.missing : RESTRICTED}; ${name(o.next_owner)} acts next.` : ""}${earlier ? ` Outcome of release ${r.id} from ${r.released_at.slice(0, 10)}.` : ""}`
+        text: `${outcome}${earlier ? ` Outcome of release ${r.id} from ${r.released_at.slice(0, 10)}.` : ""}`
       });
     }
     for (const s of c.ai_use.sessions) {
@@ -29733,10 +29809,32 @@ var Pack = class _Pack {
         return { status: "rejected", rejection: out.rejection };
       }
       if (out.kind === "duplicate") return { status: "duplicate", case: out.case, event: out.original };
-      await this.store.writeEvents(e.case_id, [...events, out.event]);
+      const written = [...events, out.event];
+      let snapshot = out.case;
+      let intent_id;
+      const n = input.notify?.(out.case, out.event);
+      if (n) {
+        intent_id = `I-${ulid(Date.parse(at))}`;
+        const ie = {
+          ...e,
+          event_id: ulid(Date.parse(at)),
+          type: "intent_created",
+          expected_version: out.case.version,
+          actor: { id: `system:${n.tool}`, via: n.tool },
+          origin: { adapter: n.tool },
+          idempotency_key: `intent:${intent_id}:created`,
+          payload: { intent_id, action: "comment", target: n.target, body: n.body }
+        };
+        const o2 = appendToJournal(written, ie, this.config);
+        if (o2.kind === "appended") {
+          written.push(o2.event);
+          snapshot = o2.case;
+        } else intent_id = void 0;
+      }
+      await this.store.writeEvents(e.case_id, written);
       this.opts.faults?.afterJournalWrite?.(e.case_id);
-      await this.writeDerived(out.case);
-      return { status: "accepted", case: out.case, event: out.event };
+      await this.writeDerived(snapshot);
+      return { status: "accepted", case: snapshot, event: out.event, ...intent_id ? { intent_id } : {} };
     });
   }
   async writeDerived(c) {
@@ -29807,7 +29905,7 @@ var Pack = class _Pack {
   async weeklyPage(opts = {}) {
     const now = Date.parse(this.now());
     const week = opts.week ?? weekContaining(this.config.timezone, opts.at ?? now);
-    const input = { cases: await this.readAll(), config: this.config, now, week, audience: opts.audience ?? "team", spend: await this.readSpend(), linkBase: "../cases/" };
+    const input = { cases: await this.readAll(), config: this.config, now, week, audience: opts.audience ?? "team", spend: await this.readSpend(), linkBase: opts.linkBase ?? "../cases/" };
     const md = renderWeeklyMd(input);
     const html = renderWeeklyHtml(input);
     const base = `pages/weekly-${week.monday}${input.audience === "restricted" ? ".restricted" : ""}`;
@@ -33907,6 +34005,17 @@ var OctokitApi = class {
   async createStatus(sha, state, context, description) {
     await this.o.repos.createCommitStatus({ owner: this.owner, repo: this.repo, sha, state, context, description: description.slice(0, 140) });
   }
+  async createIssue(title, body, labels) {
+    const r = await this.o.issues.create({ owner: this.owner, repo: this.repo, title, body, labels });
+    return { number: r.data.number };
+  }
+  async listIssues(label, state) {
+    const r = await this.o.issues.listForRepo({ owner: this.owner, repo: this.repo, labels: label, state, per_page: 100 });
+    return r.data.filter((i) => !i.pull_request).map((i) => ({ number: i.number, title: i.title, state: i.state }));
+  }
+  async updateIssue(issue, change) {
+    await this.o.issues.update({ owner: this.owner, repo: this.repo, issue_number: issue, ...change });
+  }
 };
 var FakeGitHub = class {
   constructor(file) {
@@ -33942,6 +34051,23 @@ var FakeGitHub = class {
     s.statuses.push({ sha, state, context, description });
     this.save(s);
   }
+  async createIssue(title, body, labels) {
+    const s = this.load();
+    const number = 1e3 + (s.issues ??= []).length;
+    s.issues.push({ number, title, body, labels, state: "open" });
+    this.save(s);
+    return { number };
+  }
+  async listIssues(label, state) {
+    return (this.load().issues ?? []).filter((i) => i.labels.includes(label) && (state === "all" || i.state === "open")).map(({ number, title, state: state2 }) => ({ number, title, state: state2 }));
+  }
+  async updateIssue(issue, change) {
+    const s = this.load();
+    const i = (s.issues ??= []).find((x) => x.number === issue);
+    if (i) Object.assign(i, change);
+    else s.issues.push({ number: issue, title: `#${issue}`, body: change.body ?? "", labels: [], state: change.state ?? "open" });
+    this.save(s);
+  }
 };
 var GitHubWorkTool = class {
   constructor(api) {
@@ -33972,6 +34098,54 @@ var GitHubWorkTool = class {
     }
   }
 };
+async function syncIssueOpen(api, closeOnClose, state, issue) {
+  if (closeOnClose === false || !issue) return;
+  try {
+    await api.updateIssue(issue, { state: state === "closed" ? "closed" : "open" });
+  } catch (e) {
+    process.stderr.write(`Could not ${state === "closed" ? "close" : "reopen"} issue #${issue}: ${e.message}
+`);
+  }
+}
+
+// src/github/weekly.ts
+var WEEKLY_LABEL = "starterpack-weekly";
+var MAX_BODY = 6e4;
+async function postWeeklyIssue(pack, api, opts) {
+  if (pack.config.weekly_page?.github_issue === false) return { result: "skipped", message: "weekly_page.github_issue is off" };
+  const blob = `${opts.serverUrl ?? "https://github.com"}/${opts.repository}/blob/${opts.dataBranch ?? "starterpack-data"}`;
+  const page = await pack.weeklyPage({ write: false, linkBase: `${blob}/cases/` });
+  const data = weeklyData({ cases: await pack.readAll(), config: pack.config, now: Date.parse(pack.now()), week: page.week });
+  const logins = /* @__PURE__ */ new Set();
+  for (const x of data.decisionNeeded) {
+    const ids = x.owner_id.startsWith("role:") ? pack.config.people.filter((p) => !p.revoked && p.roles.includes(x.owner_id.slice(5))).flatMap((p) => p.identities) : [x.owner_id];
+    for (const id of ids) if (id.startsWith("github:")) logins.add(id.slice(7));
+  }
+  const n = data.decisionNeeded.length;
+  const lead = n ? `${[...logins].map((l) => `@${l}`).join(" ")} ${n === 1 ? "one decision needs" : `${n} decisions need`} you this week.` : "Nothing needs a decision this week.";
+  let body = `${lead}
+
+${page.md}`;
+  const full = `${blob}/${page.path}.md`;
+  if (body.length > MAX_BODY) body = `${body.slice(0, MAX_BODY)}
+
+\u2026 [The full page](${full}) is longer than an issue can hold.`;
+  body += `
+
+<sub>Starter Pack weekly page \xB7 [saved copy](${full}) \xB7 last week's page is closed when this one opens.</sub>`;
+  const title = `Weekly page: week of ${page.week.monday}`;
+  const open2 = await api.listIssues(WEEKLY_LABEL, "open");
+  const existing = open2.find((i) => i.title === title);
+  let number;
+  if (existing) {
+    number = existing.number;
+    await api.updateIssue(number, { body });
+  } else {
+    number = (await api.createIssue(title, body, [WEEKLY_LABEL])).number;
+  }
+  for (const i of open2) if (i.number !== number) await api.updateIssue(i.number, { state: "closed" });
+  return { result: "accepted", message: `${existing ? "updated" : "posted"} weekly page issue #${number}`, number };
+}
 
 // src/github/commands.ts
 var import_yaml2 = __toESM(require_dist(), 1);
@@ -34258,12 +34432,12 @@ To change the scope, add a YAML block with the new examples under the answer.`;
       const o = c.observations.at(-1);
       const what = o.access_class === "restricted" ? "restricted (see the case record)" : o.what_happened;
       body = `Outcome (case ${c.case_id}), observed ${o.observed_on} by ${name(o.observer)}: ${o.result.replace(/_/g, " ")}. ${what}
-The case is now ${stateText(c)}.`;
+The case is now ${stateText(c, pack.config)}.`;
     }
   } else return { sent: false, reason: "nothing to send" };
   if (!tool) return { sent: false, reason: `no ${target?.split(":")[0]} connection configured; export the CSV to return it by file` };
   const r = await postCommentViaOutbox(pack, tool, c.case_id, target, body);
-  await tool.showState?.(target, stateText(await pack.read(c.case_id)));
+  await tool.showState?.(target, stateText(await pack.read(c.case_id), pack.config));
   return { sent: true, target, intent_id: r.intent_id };
 }
 
@@ -34287,6 +34461,9 @@ async function handleGitHubEvent(pack, api, eventName, payload, opts) {
   const tool = new GitHubWorkTool(api);
   const login = (l) => `github:${l}`;
   const target = (n) => `${opts.repository}#${n}`;
+  const openOrClose = async (c, n, type) => {
+    if (c.state === "closed" || type === "reopen") await syncIssueOpen(api, pack.config.tool.close_issue_on_close, c.state, n);
+  };
   const reply2 = async (c, issue, text2) => postCommentViaOutbox(pack, tool, c.case_id, target(issue), text2, { crashAfterCreate: opts.crashAfterCreate });
   const upstream = async (c, e) => {
     if (!opts.upstream || !Object.keys(opts.upstream).length) return;
@@ -34297,7 +34474,7 @@ async function handleGitHubEvent(pack, api, eventName, payload, opts) {
 `);
     }
   };
-  const summarise2 = (c) => `**${c.case_id}** is now **${stateText(c)}**.${c.next_action ? ` Next: ${c.next_action.text} (${displayName(pack.config, c.next_action.owner)}${c.next_action.due ? `, due ${c.next_action.due}` : ""}).` : ""}`;
+  const summarise2 = (c) => `**${c.case_id}** is now **${stateText(c, pack.config)}**.${c.next_action ? ` Next: ${c.next_action.text} (${displayName(pack.config, c.next_action.owner)}${c.next_action.due ? `, due ${c.next_action.due}` : ""}).` : ""}`;
   if (eventName === "issues" && ["opened", "labeled"].includes(payload.action)) {
     const issue = payload.issue;
     const label = pack.config.tool.intake_label ?? "starterpack";
@@ -34338,7 +34515,8 @@ async function handleGitHubEvent(pack, api, eventName, payload, opts) {
       return { action: "intake", case_id: caseId, result: "rejected", message: r.rejection.message };
     }
     if (r.status === "accepted") {
-      await tool.showState(target(issue.number), stateText(r.case));
+      await tool.showState(target(issue.number), stateText(r.case, pack.config));
+      await openOrClose(r.case, issue.number, r.event.type);
       const { DATA_BRANCH: branch, GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repoName } = process.env;
       const record = branch && server && repoName ? `[cases/${caseId}/case.md](${server}/${repoName}/blob/${branch}/cases/${caseId}/case.md)` : `\`cases/${caseId}/case.md\``;
       await reply2(r.case, issue.number, `Opened case ${summarise2(r.case)}
@@ -34371,7 +34549,8 @@ Record: ${record}`);
       payload: cmd.payload
     });
     if (r.status === "accepted") {
-      await tool.showState(target(issue.number), stateText(r.case));
+      await tool.showState(target(issue.number), stateText(r.case, pack.config));
+      await openOrClose(r.case, issue.number, r.event.type);
       await reply2(r.case, issue.number, `Recorded. ${summarise2(r.case)}`);
       await upstream(r.case, r.event);
     } else if (r.status === "rejected") {
@@ -34392,6 +34571,11 @@ ${pr.body ?? ""}`);
     const desc = problems.length ? problems[0].problem : `${caseId}: head ${pr.head.sha.slice(0, 7)} is the verified candidate`;
     await api.createStatus(pr.head.sha, state, "starterpack/check (advisory)", desc);
     return { action: "check", case_id: caseId, result: "status_posted", message: `${state}: ${desc}` };
+  }
+  if (eventName === "schedule" || eventName === "workflow_dispatch" && payload.inputs?.command === "weekly-page") {
+    const page = await pack.weeklyPage();
+    const posted = await postWeeklyIssue(pack, api, { repository: opts.repository, serverUrl: process.env.GITHUB_SERVER_URL, dataBranch: process.env.DATA_BRANCH });
+    return { action: "weekly_page", result: "accepted", message: `${page.path}; ${posted.message}` };
   }
   if (eventName === "workflow_dispatch") {
     const inputs = payload.inputs ?? {};
@@ -34418,7 +34602,8 @@ ${pr.body ?? ""}`);
     });
     const issueNo = r.status !== "rejected" ? Number(r.case?.external_refs.github_issue) : NaN;
     if (r.status === "accepted" && issueNo) {
-      await tool.showState(target(issueNo), stateText(r.case));
+      await tool.showState(target(issueNo), stateText(r.case, pack.config));
+      await openOrClose(r.case, issueNo, r.event.type);
       await reply2(r.case, issueNo, `Recorded ${command} by ${displayName(pack.config, login(payload.sender.login))}. ${summarise2(r.case)}`);
     }
     if (r.status === "accepted") await upstream(r.case, r.event);
@@ -34428,10 +34613,6 @@ ${pr.body ?? ""}`);
       if (c && n) await reply2(c, n, `Not recorded: ${command} by ${displayName(pack.config, login(payload.sender.login))} was refused. ${r.rejection.message}`);
     }
     return { action: "workflow", case_id: caseId, result: r.status, message: r.status === "rejected" ? r.rejection.message : void 0 };
-  }
-  if (eventName === "schedule") {
-    const page = await pack.weeklyPage();
-    return { action: "weekly_page", result: "accepted", message: page.path };
   }
   return { action: eventName, result: "ignored" };
 }
@@ -34610,6 +34791,51 @@ var SETTINGS = [
     default: "any_decision_owner",
     ref: "Q2, D-13",
     parse: oneOf(["any_decision_owner", "named_owner"])
+  },
+  {
+    key: "decisions.defer_needs",
+    question: 'When we say "not now" to an improvement or a bet, how much must we write down?',
+    meaning: "reason_and_review: deferring needs a reason, a reopen condition and a review date; stopping needs a reason. full: both also need the alternative considered and a success measure, as for building.",
+    values: "reason_and_review | full",
+    default: "reason_and_review",
+    ref: "D-111",
+    parse: oneOf(["reason_and_review", "full"])
+  },
+  {
+    key: "weekly_page.github_issue",
+    question: "Should the weekly page arrive as a GitHub issue that mentions whoever has decisions waiting?",
+    meaning: "true: each Monday the page is posted as an issue (last week's is closed) and decision owners are mentioned, so GitHub notifies them. false: the page is only saved with the case records.",
+    values: "true | false",
+    default: true,
+    ref: "Q3, D-107",
+    parse: bool
+  },
+  {
+    key: "weekly_page.evidence_detail",
+    question: "Should the weekly page list every evidence item, or just the counts?",
+    meaning: "counts: one line per decision (for, against, gaps), with each item a click away in the case. items: every item listed under its decision.",
+    values: "counts | items",
+    default: "counts",
+    ref: "D-108",
+    parse: oneOf(["counts", "items"])
+  },
+  {
+    key: "tool.close_issue_on_close",
+    question: "When a case is closed, should its GitHub issue close too?",
+    meaning: "true: the issue closes when the case closes and reopens if the case reopens. false: issues are left for people to close.",
+    values: "true | false",
+    default: true,
+    ref: "D-109",
+    parse: bool
+  },
+  {
+    key: "releases.term",
+    question: "What do we call putting a change in front of customers?",
+    meaning: "released: deployed to customers. merged: merged and ready for the owner to deploy (teams that do not deploy). delivered: handed to the customer another way.",
+    values: "released | merged | delivered",
+    default: "released",
+    ref: "D-110",
+    parse: oneOf(["released", "merged", "delivered"])
   },
   {
     key: "verification.independent_of",
@@ -35115,7 +35341,7 @@ async function applyComment(pack, tool, caseId, issueId, cm) {
     payload: cmd.payload
   });
   if (r.status === "accepted") {
-    await tool.showState(target, stateText(r.case));
+    await tool.showState(target, stateText(r.case, pack.config));
     await reply(pack, tool, r.case, target, `Recorded. ${summarise(pack, r.case)}`);
   } else if (r.status === "rejected") {
     await reply(pack, tool, c0, target, `Not recorded: ${r.rejection.message}`);
@@ -35123,7 +35349,7 @@ async function applyComment(pack, tool, caseId, issueId, cm) {
   return { case_id: caseId, comment_id: cm.id, result: r.status, message: r.status === "rejected" ? r.rejection.message : void 0 };
 }
 function summarise(pack, c) {
-  return `${c.case_id} is now ${stateText(c)}.${c.next_action ? ` Next: ${c.next_action.text} (${displayName(pack.config, c.next_action.owner)}).` : ""}`;
+  return `${c.case_id} is now ${stateText(c, pack.config)}.${c.next_action ? ` Next: ${c.next_action.text} (${displayName(pack.config, c.next_action.owner)}).` : ""}`;
 }
 async function reply(pack, tool, c, target, text2) {
   return postCommentViaOutbox(pack, tool, c.case_id, target, text2);
@@ -35424,7 +35650,7 @@ AI-Session: ${out.session_id}` : ""}` : void 0);
       } else if (out.outcome === "partial") {
         await send("partial", "return_partial", who, { assignment_id: out.assignment_id, reason: out.reason, partial_ref: out.partial_ref });
       } else if (out.outcome === "paused") {
-        await send("paused", "assignment_update", who, { assignment_id: out.assignment_id, status: "blocked", reason_code: out.reason_code, partial_ref: out.partial_ref ?? null, note: out.reason ?? (out.host ? `${out.host} allowance ran out` : void 0) });
+        await send("paused", "assignment_update", who, { assignment_id: out.assignment_id, status: "blocked", reason_code: out.reason_code, partial_ref: out.partial_ref ?? null, note: out.reason ?? (out.host ? `${out.host} allowance ran out` : void 0), message: trailers });
       } else if (out.outcome === "question") {
         await send("question", "ask_upstream", who, { question: out.question });
       } else {
@@ -35654,27 +35880,37 @@ function report(r, pack) {
     return;
   }
   const c = r.case;
-  process.stdout.write(`Recorded ${r.event.type} on ${c.case_id} (version ${c.version}). State: ${stateText(c)}.`);
+  process.stdout.write(`Recorded ${r.event.type} on ${c.case_id} (version ${c.version}). State: ${stateText(c, pack.config)}.`);
   if (c.next_action) process.stdout.write(` Next: ${c.next_action.text} (${displayName(pack.config, c.next_action.owner)}${c.next_action.due ? `, due ${c.next_action.due}` : ""}).`);
   process.stdout.write("\n");
 }
 async function submit(caseId, type, payload, via = "cli") {
   const pack = await open();
-  const r = await pack.submit({ case_id: caseId, type, actor: { id: actor(), via }, payload: clean(payload), idempotency_key: g().key, expected_version: g().expectedVersion });
+  const r = await pack.submit({ case_id: caseId, type, actor: { id: actor(), via }, payload: clean(payload), idempotency_key: g().key, expected_version: g().expectedVersion, notify: (c, e) => issueNotice(pack, c, e) });
   report(r, pack);
   if (r.status === "accepted") await afterAccepted(pack, r);
   return { pack, r };
 }
+function issueNotice(pack, c, e) {
+  const issue = c.external_refs.github_issue;
+  if (!issue || pack.config.tool.type !== "github" || !pack.config.tool.repository) return null;
+  const next = c.next_action ? ` Next: ${c.next_action.text} (${displayName(pack.config, c.next_action.owner)}).` : "";
+  return {
+    tool: "github",
+    target: `${pack.config.tool.repository}#${issue}`,
+    body: `Recorded from the command line: ${displayName(pack.config, e.actor.id)} did "${EVENT_VERBS[e.type] ?? e.type}". **${c.case_id}** is now **${stateText(c, pack.config)}**.${next}`
+  };
+}
 async function afterAccepted(pack, r) {
   const tools = workTools(pack);
+  const queued = r.intent_id ? r.case.intents.find((i) => i.intent_id === r.intent_id) : null;
+  const notice = queued ? issueNotice(pack, r.case, r.event) : null;
   const issue = r.case.external_refs.github_issue;
-  if (tools.github && issue && pack.config.tool.repository) {
-    const target = `${pack.config.tool.repository}#${issue}`;
-    const next = r.case.next_action ? ` Next: ${r.case.next_action.text} (${displayName(pack.config, r.case.next_action.owner)}).` : "";
-    const body = `Recorded from the command line: ${displayName(pack.config, r.event.actor.id)} did "${EVENT_VERBS[r.event.type] ?? r.event.type}". **${r.case.case_id}** is now **${stateText(r.case)}**.${next}`;
+  if (tools.github && queued && notice) {
+    const target = queued.target;
     try {
-      await postCommentViaOutbox(pack, tools.github, r.case.case_id, target, body);
-      await tools.github.showState?.(target, stateText(r.case));
+      await deliverQueued(pack, tools.github, r.case.case_id, queued.intent_id, target, notice.body);
+      await tools.github.showState?.(target, stateText(r.case, pack.config));
     } catch (e) {
       process.stdout.write(`Could not update GitHub issue #${issue} (${e.message}). Run "pack reconcile" later.
 `);
@@ -35718,7 +35954,7 @@ function clean(o) {
   return out;
 }
 var collect = (v, prev = []) => [...prev, v];
-program2.command("init").description("write a minimal pack.config.yaml").option("--name <name>", "team or product name", "My team").option("--timezone <tz>", "IANA timezone for the reporting week", "Europe/London").addOption(new Option("--profile <profile>").choices(["startup", "scale-up"]).default("startup")).option("--prefix <prefix>", "case ID prefix", "CASE").addOption(new Option("--tool <tool>").choices(["file", "github"]).default("file")).option("--repository <owner/repo>", "GitHub repository (for --tool github)").option("--person <spec>", 'person as "Name=identity[,identity]:role[,role]" (repeatable)', collect).option("--agent <spec>", 'agent as "agent:id=Name" or "agent:id=Name#skill" (repeatable); agents may only propose', collect).option("--jira-site <site>", "Jira site, e.g. acme.atlassian.net (credentials come from JIRA_EMAIL and JIRA_API_TOKEN)").option("--jira-project <key>", "Jira project key").option("--force", "overwrite an existing config").action(async (o) => {
+program2.command("init").description("write a minimal pack.config.yaml").option("--name <name>", "team or product name", "My team").option("--timezone <tz>", "IANA timezone for the reporting week", "Europe/London").addOption(new Option("--profile <profile>").choices(["startup", "scale-up"]).default("startup")).option("--prefix <prefix>", "case ID prefix", "CASE").addOption(new Option("--tool <tool>").choices(["file", "github"]).default("file")).option("--repository <owner/repo>", "GitHub repository (for --tool github)").option("--person <spec>", 'person as "Name=identity[,identity]:role[,role]" (repeatable)', collect).option("--agent <spec>", 'agent as "agent:id=Name" or "agent:id=Name#skill" (repeatable); agents may only propose', collect).option("--jira-site <site>", "Jira site, e.g. acme.atlassian.net (credentials come from JIRA_EMAIL and JIRA_API_TOKEN)").option("--jira-project <key>", "Jira project key").option("--no-agents", "leave the proposing skills switched off (no agents)").option("--force", "overwrite an existing config").action(async (o) => {
   const dir = path4.resolve(g().dir);
   const file = path4.join(dir, "pack.config.yaml");
   if (existsSync4(file) && !o.force) fail(`${file} already exists (use --force to overwrite).`);
@@ -35730,6 +35966,7 @@ program2.command("init").description("write a minimal pack.config.yaml").option(
     return { name: m[1], identities: m[2].split(","), roles };
   });
   const cfg = defaultConfig({ pack_name: o.name, timezone: o.timezone, profile: o.profile, case_prefix: o.prefix, people });
+  if (!o.agent?.length && o.agents !== false) cfg.agents = DEFAULT_AGENTS.map((x) => ({ ...x }));
   if (o.agent?.length) {
     cfg.agents = o.agent.map((spec) => {
       const m = /^(agent:[^=]+)=([^#]+)(?:#(.+))?$/.exec(spec);
@@ -36049,7 +36286,7 @@ program2.command("show <case>").description("print a case (team view) with any l
 program2.command("list").description("list cases with state and next action").action(async () => {
   const pack = await open();
   for (const c of await pack.readAll())
-    process.stdout.write(`${c.case_id.padEnd(10)} ${stateText(c).padEnd(32)} ${c.next_action ? `${c.next_action.text} (${displayName(pack.config, c.next_action.owner)})` : ""}
+    process.stdout.write(`${c.case_id.padEnd(10)} ${stateText(c, pack.config).padEnd(32)} ${c.next_action ? `${c.next_action.text} (${displayName(pack.config, c.next_action.owner)})` : ""}
 `);
 });
 program2.command("check").description("validate all cases and the stale-revision rule; non-zero exit on violation").option("--head <sha>", "PR head SHA to check against the recorded candidate").option("--case <id>").action(async (o) => {
@@ -36084,7 +36321,7 @@ program2.command("replay <case>").description("show the case as it was at each v
   let snap = null;
   for (let i = 0; i < upto; i++) {
     snap = replay(events.slice(0, i + 1));
-    process.stdout.write(`v${snap.version} ${events[i].type.padEnd(18)} \u2192 ${stateText(snap)}  (${displayName(pack.config, events[i].actor.id)}, ${events[i].recorded_at})
+    process.stdout.write(`v${snap.version} ${events[i].type.padEnd(18)} \u2192 ${stateText(snap, pack.config)}  (${displayName(pack.config, events[i].actor.id)}, ${events[i].recorded_at})
 `);
   }
   if (o.to && snap) process.stdout.write("\n" + renderCaseMd(snap, { config: pack.config }) + "\n");
@@ -36160,7 +36397,7 @@ program2.command("whoami").description("show the roles of the acting identity").
 });
 program2.command("ask <case> <question>").description("send a scope question to whoever owns the decision (in their tool, if it is external)").option("--to <identity>", "who should answer (default: the decision owner)").action((c, q, o) => submit(c, "ask_upstream", { question: q, to: o.to }));
 program2.command("answer <case> <question-id> <answer>").description("answer a scope question (decision owner); --draft-file if the answer changes the scope").option("--draft-file <scope.yaml>").action((c, q, a, o) => submit(c, "answer_upstream", { question_id: q, answer: a, draft: o.draftFile ? (0, import_yaml3.parse)(readFileSync4(o.draftFile, "utf8")) : void 0 }));
-program2.command("pause <case> <assignment>").description("pause an assignment and keep its partial work (for example when an AI allowance runs out)").option("--reason-code <code>", "why it paused", "quota_exhausted").option("--partial-ref <ref>", "branch or patch holding the work so far").option("--note <text>").action((c, a, o) => submit(c, "assignment_update", { assignment_id: a, status: "blocked", reason_code: o.reasonCode, partial_ref: o.partialRef, note: o.note }));
+program2.command("pause <case> <assignment>").description("pause an assignment and keep its partial work (for example when an AI allowance runs out)").option("--reason-code <code>", "why it paused", "quota_exhausted").option("--partial-ref <ref>", "branch or patch holding the work so far").option("--note <text>").option("--session <id>", "the AI session that did the partial work (counted on the weekly page)").option("--message <commit-message>", "the partial commit's message (AI-Session / AI-Host trailers are read)").action((c, a, o) => submit(c, "assignment_update", { assignment_id: a, status: "blocked", reason_code: o.reasonCode, partial_ref: o.partialRef, note: o.note, session_id: o.session, message: o.message }));
 program2.command("resume <case> <assignment>").description("resume a paused assignment on the same executor").action((c, a) => submit(c, "assignment_update", { assignment_id: a, status: "accepted", note: "resumed" }));
 var stageCmd = program2.command("stage").description("which tool owns each stage (R7)");
 stageCmd.command("show").action(async () => {
@@ -36352,6 +36589,12 @@ var DATA_BRANCH_NOTE = `Once the first case exists, copy the workflow to the cas
   mkdir -p .pack-data/.github/workflows && cp .github/workflows/starterpack.yml .pack-data/.github/workflows/
   (cd .pack-data && git add .github && git commit -m "Starter Pack: deliver command-line steps" && git push origin HEAD:starterpack-data)
 `;
+var DEFAULT_AGENTS = [
+  { id: "agent:evidence-skill", name: "Evidence skill", skill: "evidence" },
+  { id: "agent:shaping-skill", name: "Shaping skill", skill: "shaping" },
+  { id: "agent:outcome-skill", name: "Outcome-review skill", skill: "outcome-review" },
+  { id: "agent:decision-skill", name: "Decision helper" }
+];
 var setup = program2.command("setup").description("set up a customer's repository");
 setup.command("github").description("copy the issue form, the workflow, the runner bundle, the guardrails and the founder guide into a GitHub repository").requiredOption("--into <folder>", "the customer's repository (a local clone)").option("--pack-dir <dir>", "folder inside the repository for the pack", "starterpack").action((o) => {
   if (o.packDir !== "starterpack") fail('Only "starterpack" is supported for now (the workflow names it).');

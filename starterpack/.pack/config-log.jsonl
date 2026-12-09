@@ -4,3 +4,4 @@
 {"at":"2026-12-08T21:22:06.762Z","key":"route_policy.fix","before":"team","after":"mixed","by":"github:lee-bookit","reason":null,"proposal":null}
 {"at":"2026-12-08T21:22:06.946Z","key":"route_policy.improvement","before":"team","after":"mixed","by":"github:lee-bookit","reason":null,"proposal":null}
 {"at":"2026-12-08T21:22:07.141Z","key":"factory.policy_version","before":"routes-0.1","after":"bookit-routes-1","by":"github:lee-bookit","reason":null,"proposal":null}
+{"at":"2026-12-09T09:32:12.241Z","key":"releases.term","before":"released","after":"merged","by":"github:lee-bookit","reason":"BookIt is never deployed: the owner merges","proposal":null}
