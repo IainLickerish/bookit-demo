@@ -174,6 +174,23 @@ describe('cancelling a booking (REQ-18.1-01)', () => {
     expect(logs.events()).toEqual(['booking.confirmed', 'email.confirmation.sent', 'booking.cancelled']);
   });
 
+  it('records a late cancellation and frees the time for another client (BK-125)', async () => {
+    const slot = await slotAt('2026-10-21', '09:00');
+    const booking = await bookSlot(deps, { patientId: clinic.patient1.id, slotId: slot.id });
+    clock.set('2026-10-20T10:00:00Z');
+    const result = await cancelBooking(deps, { patientId: clinic.patient1.id, bookingId: booking.id });
+    expect(result).toMatchObject({ ok: true, late: true });
+    expect(result.booking).toMatchObject({ status: 'cancelled', lateCancellation: true });
+    const [stored] = await database.db.select().from(bookings).where(eq(bookings.id, booking.id));
+    expect(stored).toMatchObject({ status: 'cancelled', lateCancellation: true });
+    const listed = await listBookingsForPatient(database.db, clinic.patient1.id);
+    expect(listed.find((b) => b.id === booking.id)).toMatchObject({ status: 'cancelled', lateCancellation: true });
+    expect((await slotsOn('2026-10-21')).map((s) => s.id)).toContain(slot.id);
+    const rebooked = await bookSlot(deps, { patientId: clinic.patient2.id, slotId: slot.id });
+    expect(rebooked.status).toBe('confirmed');
+    expect(logs.events()).toContain('booking.cancelled');
+  });
+
   it('refuses to cancel after the start, twice, or for another patient', async () => {
     const booking = await bookSlot(deps, {
       patientId: clinic.patient1.id,
