@@ -10,20 +10,18 @@ li{margin:.3rem 0}a{color:#0b57d0}em{color:#555}code{background:#f3f3f3;padding:
 <p><em>2026-12-07 to 2026-12-13 (Europe/London). Generated from the case records. Audience: team.</em></p>
 <h2>Decision needed</h2>
 <ul>
-<li><a href="../cases/BK-123/case.md">BK-123</a> Bookings download fails when a client name has an accent: <strong>New evidence arrived after the decision: reassessment suggested</strong> (Iain (founder))</li>
+<li><a href="../cases/BK-123/case.md">BK-123</a> Bookings download fails when a client name has an accent: <strong>Outcome inconclusive. Get what is missing: a real week that includes Zoë Brontë</strong> (Iain (founder))</li>
 </ul>
 <h2>What we decided and why</h2>
 <ul>
 <li><a href="../cases/BK-123/case.md">BK-123</a> Bookings download fails when a client name has an accent: <strong>fix</strong>. the front desk can't send the weekly bookings to the accountant (Iain (founder))
 <ul>
-<li>Evidence now: 1 report for (0 distinct accounts, 1 with the account unknown), 0 against, no known gaps</li>
+<li>Evidence now: 1 report for (1 with no account given), 0 against, no known gaps</li>
 </ul>
 </li>
 <li><a href="../cases/BK-125/case.md">BK-125</a> Late cancellations disappear and the time stays blocked: <strong>fix</strong>. late-cancel fees are real money and the blocked slot loses a booking (Iain (founder))
 <ul>
-<li>Evidence now: 1 report for (0 distinct accounts, 1 with the account unknown, 1 repeat contact), 0 against, no known gaps</li>
-<li>Evidence E-1 [for] Second client: late cancel not shown, slot still blocked (front-desk:call-2026-12-08-3, account unknown)</li>
-<li>Evidence E-2 [for] Same call, logged again by the other receptionist (front-desk:call-2026-12-08-3, account unknown) <em>(repeat of E-1)</em> (same source ID)</li>
+<li>Evidence now: 1 report for (1 with no account given, 1 repeat contact), 0 against, no known gaps</li>
 </ul>
 </li>
 <li><a href="../cases/BK-128/case.md">BK-128</a> Clients see &quot;appointment&quot; but the clinic says &quot;session&quot;: <strong>fix</strong>. clients phone the front desk to ask what the difference is (Iain (founder))</li>
@@ -39,15 +37,7 @@ li{margin:.3rem 0}a{color:#0b57d0}em{color:#555}code{background:#f3f3f3;padding:
 <li>Alternative considered: keep the fake-booking workaround, written up in the staff guide</li>
 <li>Reopen when: the clinic adds a second physiotherapist or same-day absences stop being the main case · review by 2027-03-31</li>
 <li>Informed by experiment X-1</li>
-<li>Evidence now: 4 reports for (2 distinct accounts, 1 with the account unknown), 3 against, 1 gap (1 not searched yet)</li>
-<li>Evidence E-1 [for] Priya off sick 3 Dec: 6 clients phoned, 2 came in anyway (front-desk:log-2026-12-03, Acme Physio front desk, 2026-12-03)</li>
-<li>Evidence E-2 [for] Course day 19 Nov: manager blocked it with fake bookings under her own name (clinic-manager:email-2026-11-19, Acme Physio clinic manager, 2026-11-19)</li>
-<li>Evidence E-3 [against] Only 2 absences in 3 months; phoning takes about 20 minutes each time (front-desk:log-2026-q4, Acme Physio front desk)</li>
-<li>Evidence E-4 [gap] Other clinics: no data, BookIt has one clinic (none) <em>(not searched yet)</em></li>
-<li>Evidence E-5 [for] Physio course again in January (clinic-manager:email-2026-12-08b, Acme Physio clinic manager)</li>
-<li>Evidence E-6 [against] Clinic manager: we could just close the diary by phone (clinic-manager:call-2026-12-08, Acme Physio clinic manager)</li>
-<li>Evidence E-7 [for] Third absence this quarter (Priya, dentist) (front-desk:log-2026-12-08, account unknown)</li>
-<li>Evidence E-8 [against] Same-day absences still need phone calls even with blocking (front-desk:log-2027-01, Acme Physio front desk)</li>
+<li>Evidence now: 4 reports for (2 distinct accounts, 1 with no account given), 3 against, 1 gap (1 not searched yet)</li>
 </ul>
 </li>
 </ul>
@@ -57,19 +47,16 @@ li{margin:.3rem 0}a{color:#0b57d0}em{color:#555}code{background:#f3f3f3;padding:
 </ul>
 <h2>What shipped and who it helped</h2>
 <ul>
-<li><a href="../cases/BK-123/case.md">BK-123</a> Bookings download fails when a client name has an accent: Released bcc40fe to front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main). Waiting for customer confirmation. [R-1]</li>
-<li><a href="../cases/BK-123/case.md">BK-123</a> Bookings download fails when a client name has an accent: Inconclusive (2026-12-08, front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main)): Front desk has not had a week with an accented name since the demo copy went up Missing: a real week that includes Zoë Brontë; Iain (founder) acts next. [R-1]</li>
-<li><a href="../cases/BK-125/case.md">BK-125</a> Late cancellations disappear and the time stays blocked: Released 1d95c50 to rehearsal demo copy (branch BK-125-late-cancellations, not merged). [R-1]</li>
-<li><a href="../cases/BK-125/case.md">BK-125</a> Late cancellations disappear and the time stays blocked: Helped (2026-12-08, rehearsal demo copy (branch BK-125-late-cancellations, not merged)): Front desk cancelled a test session 3 hours ahead on the demo copy: it showed Cancelled (late) and Mo could book the same time for another client [R-1]</li>
-<li><a href="../cases/BK-128/case.md">BK-128</a> Clients see &quot;appointment&quot; but the clinic says &quot;session&quot;: Released c56675f to rehearsal demo copy (branch, not merged). Waiting for customer confirmation. [R-1]</li>
-<li><a href="../cases/BK-128/case.md">BK-128</a> Clients see &quot;appointment&quot; but the clinic says &quot;session&quot;: Inconclusive (2026-12-08, rehearsal demo copy (branch, not merged)): Only one client has booked on the demo copy since; no calls about it yet Missing: a week of front-desk calls; Iain (founder) acts next. [R-1]</li>
+<li><a href="../cases/BK-123/case.md">BK-123</a> Bookings download fails when a client name has an accent: Merged bcc40fe to front desk, on the demo copy app-pr120 (BookIt is not deployed; the fix is not merged so the planted fault stays in main). Inconclusive (2026-12-08): Front desk has not had a week with an accented name since the demo copy went up Missing: a real week that includes Zoë Brontë; Iain (founder) acts next. [R-1]</li>
+<li><a href="../cases/BK-125/case.md">BK-125</a> Late cancellations disappear and the time stays blocked: Merged 1d95c50 to rehearsal demo copy (branch BK-125-late-cancellations, not merged). Helped (2026-12-08): Front desk cancelled a test session 3 hours ahead on the demo copy: it showed Cancelled (late) and Mo could book the same time for another client [R-1]</li>
+<li><a href="../cases/BK-128/case.md">BK-128</a> Clients see &quot;appointment&quot; but the clinic says &quot;session&quot;: Merged c56675f to rehearsal demo copy (branch, not merged). Inconclusive (2026-12-08): Only one client has booked on the demo copy since; no calls about it yet Missing: a week of front-desk calls; Iain (founder) acts next. [R-1]</li>
 </ul>
 <h2>What is stuck</h2>
 <p>Nothing is blocked, overdue or stale.</p>
 <h2>AI use and spend</h2>
 <p><em>Three separate figures. They are never added together.</em></p>
 <ul>
-<li><strong>Declared AI sessions:</strong> 2 (rehearsal-dana-1 on BK-125, rehearsal-raj-1 on BK-128)</li>
+<li><strong>Declared AI sessions:</strong> 3 (rehearsal-dana-1 on BK-125, A-BK-128-1 (partial work) on BK-128, rehearsal-raj-1 on BK-128)</li>
 <li><strong>PRs with AI-Host trailer (PRs, not sessions):</strong> 2 (iainlickerish/bookit-demo#127 via claude-code, iainlickerish/bookit-demo#129 via codex)</li>
 <li><strong>Metered AI spend:</strong> unknown</li>
 </ul>
