@@ -32,6 +32,40 @@ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin CSV and validation', () => {
       expect(csvField(value)).toBe(`"'${value.replaceAll('"', '""')}"`);
     },
   );
+  it('exports accented client names exactly as written', () => {
+    const csv = bookingsCsv([
+      {
+        id: 'booking-1',
+        patientName: 'Zoë Brontë',
+        practitionerId: 'p1',
+        practitionerName: 'Pat',
+        startsAt: new Date('2026-10-25T09:00:00Z'),
+        endsAt: new Date('2026-10-25T09:45:00Z'),
+        status: 'confirmed',
+        lateCancellation: false,
+        phone: null,
+      },
+    ]);
+    expect(csv).toContain('"Zoë Brontë"');
+    expect(Buffer.from(csv, 'utf8').includes(Buffer.from('"Zoë Brontë"', 'utf8'))).toBe(true);
+  });
+  it('neutralises formula-leading accented names', () => {
+    expect(csvField('=Zoë')).toBe(`"'=Zoë"`);
+    const csv = bookingsCsv([
+      {
+        id: 'booking-1',
+        patientName: '=Zoë',
+        practitionerId: 'p1',
+        practitionerName: 'Pat',
+        startsAt: new Date('2026-10-25T09:00:00Z'),
+        endsAt: new Date('2026-10-25T09:45:00Z'),
+        status: 'confirmed',
+        lateCancellation: false,
+        phone: null,
+      },
+    ]);
+    expect(csv).toContain(`"'=Zoë"`);
+  });
   it('keeps normal commas, quotes and newlines inside one field', () => {
     expect(csvField('Ada, "Clinic"\nTest')).toBe('"Ada, ""Clinic""\nTest"');
   });
