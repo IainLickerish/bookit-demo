@@ -14,3 +14,5 @@ the view; an empty list means no appointments match the current selection.
 
 The table includes patient names and booking status. Only authorised Acme clinic
 staff should use this page. Patients see their own appointments through **My bookings**.
+A late cancellation shows as **Cancelled (late)** in the status column. A cancellation
+is late when the client makes it less than 24 hours before the session starts.

@@ -26,6 +26,23 @@ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin CSV and validation', () => {
     expect(csv.endsWith('\r\n')).toBe(true);
     expect(bookingsCsv([]).split('\r\n')).toHaveLength(2);
   });
+  it('marks a late cancellation as yes in the Late cancellation column', () => {
+    const row = {
+      patientName: 'Test Client',
+      practitionerId: 'p1',
+      practitionerName: 'Pat',
+      startsAt: new Date('2026-10-21T08:00:00Z'),
+      endsAt: new Date('2026-10-21T08:45:00Z'),
+      phone: null,
+    };
+    const [header, ...records] = bookingsCsv([
+      { ...row, id: 'booking-1', status: 'cancelled', lateCancellation: true },
+      { ...row, id: 'booking-2', status: 'confirmed', lateCancellation: false },
+    ]).split('\r\n');
+    expect(header).toContain('"Late cancellation"');
+    expect(records[0]).toContain('"cancelled","yes"');
+    expect(records[1]).toContain('"confirmed","no"');
+  });
   it.each(['=1+1', '+SUM(1,2)', '-1+2', '@SUM(1,2)', '  =HYPERLINK("x")', '\t=1+1', '\r=1+1'])(
     'exports formula-leading text as inert quoted text: %j',
     (value) => {
