@@ -130,3 +130,16 @@ and every case has an approved scope. These rules apply to any assistant: Claude
 
 - Open a pull request with the repository's template. Do not merge, approve or release: people do those.
 - A verification must be done by someone other than the author, with the `starterpack-independent-check` skill.
+
+## Software factory
+
+`/factory run` builds every open GitHub issue labeled `zz-trial` through
+intake → spec → build → gate → review → approve, one PR per issue, into the
+`trial/zazencodes` branch. State is in `factory/jobs/` (gitignored);
+`factory/bin/job` is its only writer. Checks: `factory/checks.sh`. Dashboard:
+`cd factory && python3 -m http.server`, then open
+http://localhost:8000/dashboard.html.
+
+Each job works in its own git worktree, a full checkout of the repo at
+`.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't
+read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
