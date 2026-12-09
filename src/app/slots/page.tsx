@@ -16,7 +16,7 @@ export default async function SlotsPage({ searchParams }: { searchParams: Search
   });
   return (
     <section>
-      <h1>Book an appointment</h1>
+      <h1>Book a session</h1>
       <DayPicker view={view} path="/slots" />
       <SlotList
         slots={view.slots}
