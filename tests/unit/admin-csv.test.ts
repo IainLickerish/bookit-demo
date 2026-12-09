@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { parseBookingFilters } from '@/server/admin/bookings';
+import { parseBookingFilters, type AdminBooking } from '@/server/admin/bookings';
 import { adminSettingsInput } from '@/server/admin/settings';
 import { bookingsCsv, csvField } from '@/server/export/csv';
+
+function rowWith(patientName: string): AdminBooking {
+  return {
+    id: 'booking-1',
+    patientName,
+    practitionerId: 'p1',
+    practitionerName: 'Pat',
+    startsAt: new Date('2026-10-25T09:00:00Z'),
+    endsAt: new Date('2026-10-25T09:45:00Z'),
+    status: 'confirmed',
+    lateCancellation: false,
+    phone: null,
+  };
+}
 
 describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin CSV and validation', () => {
   it('writes a BOM, RFC 4180 quotes and CRLF records with embedded newlines', () => {
@@ -32,6 +46,33 @@ describe('M0-24b REQ-18.1-01 REQ-18.1-03 admin CSV and validation', () => {
       expect(csvField(value)).toBe(`"'${value.replaceAll('"', '""')}"`);
     },
   );
+  it('exports accented patient names without failing', () => {
+    let csv = '';
+    expect(() => {
+      csv = bookingsCsv([rowWith('Zoë Brontë')]);
+    }).not.toThrow();
+    expect(csv).toContain('"Zoë Brontë"');
+  });
+  it('writes accented names as UTF-8 after a BOM so spreadsheets show them unchanged', () => {
+    const bytes = Buffer.from(bookingsCsv([rowWith('Zoë Brontë')]), 'utf8');
+    expect([...bytes.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    expect(bytes.includes(Buffer.from([0xc3, 0xab]))).toBe(true);
+    expect(bytes.includes(Buffer.from('Zoë Brontë', 'utf8'))).toBe(true);
+    const text = bytes.toString('utf8');
+    expect(text).toContain('Zoë Brontë');
+    expect(text).not.toContain('Zoe Bronte');
+  });
+  it('keeps the same columns in the same order', () => {
+    const [header] = bookingsCsv([rowWith('Zoë Brontë')])
+      .slice(1)
+      .split('\r\n');
+    expect(header).toBe(
+      '"Booking ID","Patient","Practitioner","Start (UTC)","End (UTC)","Status","Late cancellation","Phone"',
+    );
+  });
+  it.each(['=Zoë', '+Zoë', '-Zoë', '@Zoë'])('still neutralises formula-leading accented names: %j', (value) => {
+    expect(bookingsCsv([rowWith(value)])).toContain(`"'${value}"`);
+  });
   it('keeps normal commas, quotes and newlines inside one field', () => {
     expect(csvField('Ada, "Clinic"\nTest')).toBe('"Ada, ""Clinic""\nTest"');
   });
