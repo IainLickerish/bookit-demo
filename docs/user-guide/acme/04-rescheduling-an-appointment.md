@@ -1,7 +1,7 @@
 ---
 id: '04'
 tenant: acme
-title: Rescheduling an appointment
+title: Rescheduling a session
 audience: patient
 ---
 
