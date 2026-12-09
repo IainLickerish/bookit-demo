@@ -1,7 +1,8 @@
-import { and, asc, eq, gt, lte, notExists, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, lte, not, notExists, sql } from 'drizzle-orm';
 import type { Executor } from '@/db/client';
 import { bookings, practitioners, slots } from '@/db/schema';
 import { isUuid } from '../bookings/queries';
+import { slotIsBlocked } from './blocks';
 
 export interface SlotView {
   id: string;
@@ -57,7 +58,7 @@ export async function isSlotFree(db: Executor, slotId: string): Promise<boolean>
   const [row] = await db
     .select({ id: slots.id })
     .from(slots)
-    .where(and(eq(slots.id, slotId), noConfirmedBooking));
+    .where(and(eq(slots.id, slotId), noConfirmedBooking, not(slotIsBlocked)));
   return row !== undefined;
 }
 
@@ -69,7 +70,7 @@ export interface AvailableSlotsQuery {
   until: Date;
 }
 
-/** Unbooked slots of an active practitioner, earliest first. */
+/** Unbooked, unblocked slots of an active practitioner, earliest first. */
 export async function listAvailableSlots(db: Executor, query: AvailableSlotsQuery): Promise<SlotView[]> {
   if (!isUuid(query.practitionerId) || query.until <= query.after) {
     return [];
@@ -85,6 +86,7 @@ export async function listAvailableSlots(db: Executor, query: AvailableSlotsQuer
         gt(slots.startsAt, query.after),
         lte(slots.startsAt, query.until),
         noConfirmedBooking,
+        not(slotIsBlocked),
       ),
     )
     .orderBy(asc(slots.startsAt));
