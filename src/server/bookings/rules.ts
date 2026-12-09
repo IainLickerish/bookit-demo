@@ -44,8 +44,8 @@ export function assertSlotBookable(slotStartsAt: Date, now: Date, settings: Hori
 }
 
 /**
- * Whether cancelling now is a late cancellation: the appointment starts in
- * less than the clinic's late-cancellation window. An appointment that has
+ * Whether cancelling now is a late cancellation: the session starts in
+ * less than the clinic's late-cancellation window. A session that has
  * started can no longer be cancelled.
  */
 export function isLateCancellation(

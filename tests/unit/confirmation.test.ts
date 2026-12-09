@@ -51,7 +51,9 @@ describe('confirmation email (REQ-18.1-01, plan 12.1)', () => {
     expect(email.to).toBe(patient.email);
     expect(email.subject).toBe('Booking confirmed: Thu, 22 Oct 2026, 10:30');
     expect(email.text).toContain('Dear Pat One,');
-    expect(email.text).toContain('Your appointment at Test Physio Clinic is confirmed.');
+    expect(email.text).toContain('Your session at Test Physio Clinic is confirmed.');
+    expect(email.text).not.toMatch(/appointment/i);
+    expect(email.subject).not.toMatch(/appointment/i);
     expect(email.text).toContain('When: Thu, 22 Oct 2026, 10:30 (Europe/London)');
     expect(email.text).toContain('With: Pat Physio');
     expect(email.text).toContain('Booking reference: 019a0000-0000-7000-8000-00000000b001');
