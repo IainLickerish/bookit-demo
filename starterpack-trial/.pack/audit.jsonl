@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:52:23.683Z","case_id":"TR-1","type":"intake","actor":{"id":"github:mo-bookit","via":"cli"},"idempotency_key":"cli:01M9DR30C3Y98AEYBQXPGR5K54","rejection":{"code":"missing_input","message":"Can't open a case on TR-1 yet: missing a next action. Any team member can supply this.","current_version":0}}

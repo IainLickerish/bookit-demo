@@ -1,0 +1,190 @@
+{
+  "schema": "starterpack/case/0.1",
+  "case_id": "TR-1",
+  "version": 6,
+  "state": "in_progress",
+  "closed_reason": null,
+  "flags": {
+    "blocked": null,
+    "awaiting_customer": false,
+    "reassessment_suggested": false
+  },
+  "request": {
+    "title": "Bookings download fails when a client name has an accent",
+    "customer_words": "The front desk tried to download this week's bookings for the accountant and got an error page. It works on weeks without Zoë Brontë.",
+    "source_ref": "trial:T1",
+    "account": "Acme Physio",
+    "access_class": "team"
+  },
+  "success_example": "In a week with a booking for Zoë Brontë, staff download the bookings and the download works.",
+  "decision_owner": "github:IainLickerish",
+  "next_action": {
+    "text": "Deliver a candidate change",
+    "owner": "factory:starterpack"
+  },
+  "work_class": "fix",
+  "fast_path": false,
+  "evidence": [],
+  "proposals": [],
+  "decisions": [
+    {
+      "id": "D-1",
+      "option": "fix",
+      "reason": "trial",
+      "alternative": "leave it",
+      "success_measure": "front desk confirms",
+      "displaced_work": null,
+      "reopening_condition": null,
+      "review_date": null,
+      "fast_path": false,
+      "decided_by": "github:IainLickerish",
+      "decided_at": "2026-12-09T15:52:29.462Z",
+      "status": "current",
+      "evidence_seen": []
+    }
+  ],
+  "experiments": [],
+  "dependencies": [],
+  "escalation": null,
+  "scope_revisions": [
+    {
+      "id": "sr-1:78ae0132af89",
+      "examples_version": "ex-1",
+      "content": {
+        "examples": [
+          {
+            "name": "E1",
+            "expected": "In a week with a booking for Zoë Brontë, staff download the bookings and the download works."
+          },
+          {
+            "name": "E2",
+            "expected": "Names are spelled exactly as on screen (Zoë Brontë stays Zoë Brontë when opened in a spreadsheet)."
+          }
+        ],
+        "preserve": [
+          "Names that start with =, +, - or @ are still made safe for spreadsheets.",
+          "The download's columns stay the same."
+        ],
+        "exclusions": [
+          "nothing beyond the examples"
+        ]
+      },
+      "drafted_by": null,
+      "approved_by": "github:IainLickerish",
+      "approved_at": "2026-12-09T15:52:29.655Z",
+      "status": "current"
+    }
+  ],
+  "pending_scope_draft": null,
+  "assignments": [
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-TR-1-1",
+      "case_id": "TR-1",
+      "step": "implement",
+      "executor": {
+        "type": "factory",
+        "id": "factory:starterpack",
+        "host": "claude-code",
+        "route": "native_seat"
+      },
+      "scope_revision": "sr-1:78ae0132af89",
+      "base_revision": null,
+      "candidate_revision": null,
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [
+          "src/**",
+          "tests/**",
+          "docs/**",
+          "drizzle/**",
+          "tenants/**",
+          "scripts/**"
+        ],
+        "time_box_hours": null,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": "github:IainLickerish",
+      "status": "offered",
+      "route": {
+        "route": "factory",
+        "policy": "factory",
+        "policy_version": "trial-1",
+        "reason": "Our policy sends fix work within the factory's approved capability to the factory.",
+        "rule": "factory-policy",
+        "override": null,
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-09T15:52:29.899Z"
+      }
+    }
+  ],
+  "candidates": [],
+  "verifications": [],
+  "releases": [],
+  "observations": [],
+  "closures": [],
+  "intents": [],
+  "ai_use": {
+    "sessions": [],
+    "pr_activity": []
+  },
+  "external_refs": {},
+  "created_at": "2026-12-09T15:52:29.039Z",
+  "updated_at": "2026-12-09T15:52:30.126Z",
+  "last_substantive_at": "2026-12-09T15:52:30.126Z",
+  "history": [
+    {
+      "version": 1,
+      "type": "intake",
+      "actor": "github:mo-bookit",
+      "at": "2026-12-09T15:52:29.039Z",
+      "summary": "Opened from trial:T1: \"The front desk tried to download this week's bookings for the accountant and got an error page. It works on weeks witho…\""
+    },
+    {
+      "version": 2,
+      "type": "classify",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-09T15:52:29.236Z",
+      "summary": "Classified as fix"
+    },
+    {
+      "version": 3,
+      "type": "decide",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-09T15:52:29.462Z",
+      "summary": "Decided: fix. trial"
+    },
+    {
+      "version": 4,
+      "type": "approve_scope",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-09T15:52:29.655Z",
+      "summary": "Scope sr-1:78ae0132af89 approved (2 examples)"
+    },
+    {
+      "version": 5,
+      "type": "route_selected",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-09T15:52:29.899Z",
+      "summary": "Route: software factory (factory policy, rule factory-policy): Our policy sends fix work within the factory's approved capability to the factory."
+    },
+    {
+      "version": 6,
+      "type": "dispatch",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-09T15:52:30.126Z",
+      "summary": "A-TR-1-1: implement offered to factory:starterpack (factory)"
+    }
+  ],
+  "routing": {
+    "route": "factory",
+    "policy": "factory",
+    "policy_version": "trial-1",
+    "reason": "Our policy sends fix work within the factory's approved capability to the factory.",
+    "rule": "factory-policy",
+    "override": null,
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-09T15:52:29.899Z"
+  }
+}

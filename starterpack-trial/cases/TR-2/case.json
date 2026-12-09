@@ -1,0 +1,194 @@
+{
+  "schema": "starterpack/case/0.1",
+  "case_id": "TR-2",
+  "version": 6,
+  "state": "in_progress",
+  "closed_reason": null,
+  "flags": {
+    "blocked": null,
+    "awaiting_customer": false,
+    "reassessment_suggested": false
+  },
+  "request": {
+    "title": "Late cancellations disappear and the time stays blocked",
+    "customer_words": "A client cancelled tomorrow's session on the app. It vanished from her list, but the time is still blocked so nobody else can book it, and we can't see it was a late cancellation for the fee.",
+    "source_ref": "trial:T2",
+    "account": "Acme Physio",
+    "access_class": "team"
+  },
+  "success_example": "When a client cancels inside the clinic's late-cancellation window, the booking is saved as cancelled and marked as a late cancellation.",
+  "decision_owner": "github:IainLickerish",
+  "next_action": {
+    "text": "Deliver a candidate change",
+    "owner": "factory:starterpack"
+  },
+  "work_class": "fix",
+  "fast_path": false,
+  "evidence": [],
+  "proposals": [],
+  "decisions": [
+    {
+      "id": "D-1",
+      "option": "fix",
+      "reason": "trial",
+      "alternative": "leave it",
+      "success_measure": "front desk confirms",
+      "displaced_work": null,
+      "reopening_condition": null,
+      "review_date": null,
+      "fast_path": false,
+      "decided_by": "github:IainLickerish",
+      "decided_at": "2026-12-09T15:52:30.963Z",
+      "status": "current",
+      "evidence_seen": []
+    }
+  ],
+  "experiments": [],
+  "dependencies": [],
+  "escalation": null,
+  "scope_revisions": [
+    {
+      "id": "sr-1:f71bd5a50ff9",
+      "examples_version": "ex-1",
+      "content": {
+        "examples": [
+          {
+            "name": "E1",
+            "expected": "When a client cancels inside the clinic's late-cancellation window, the booking is saved as cancelled and marked as a late cancellation."
+          },
+          {
+            "name": "E2",
+            "expected": "Staff can see it was a late cancellation (on the bookings page and in the download)."
+          },
+          {
+            "name": "E3",
+            "expected": "The time becomes free again, so another client can book it."
+          }
+        ],
+        "preserve": [
+          "Cancelling outside the window works as today (cancelled, not late).",
+          "A client can only cancel their own bookings."
+        ],
+        "exclusions": [
+          "nothing beyond the examples"
+        ]
+      },
+      "drafted_by": null,
+      "approved_by": "github:IainLickerish",
+      "approved_at": "2026-12-09T15:52:31.303Z",
+      "status": "current"
+    }
+  ],
+  "pending_scope_draft": null,
+  "assignments": [
+    {
+      "schema": "starterpack/assignment/0.1",
+      "assignment_id": "A-TR-2-1",
+      "case_id": "TR-2",
+      "step": "implement",
+      "executor": {
+        "type": "factory",
+        "id": "factory:starterpack",
+        "host": "claude-code",
+        "route": "native_seat"
+      },
+      "scope_revision": "sr-1:f71bd5a50ff9",
+      "base_revision": null,
+      "candidate_revision": null,
+      "examples_version": "ex-1",
+      "limits": {
+        "paths": [
+          "src/**",
+          "tests/**",
+          "docs/**",
+          "drizzle/**",
+          "tenants/**",
+          "scripts/**"
+        ],
+        "time_box_hours": null,
+        "budget": null
+      },
+      "reviewer": null,
+      "escalation_owner": "github:IainLickerish",
+      "status": "offered",
+      "route": {
+        "route": "factory",
+        "policy": "factory",
+        "policy_version": "trial-1",
+        "reason": "Our policy sends fix work within the factory's approved capability to the factory.",
+        "rule": "factory-policy",
+        "override": null,
+        "selected_by": "github:lee-bookit",
+        "selected_at": "2026-12-09T15:52:31.537Z"
+      }
+    }
+  ],
+  "candidates": [],
+  "verifications": [],
+  "releases": [],
+  "observations": [],
+  "closures": [],
+  "intents": [],
+  "ai_use": {
+    "sessions": [],
+    "pr_activity": []
+  },
+  "external_refs": {},
+  "created_at": "2026-12-09T15:52:30.410Z",
+  "updated_at": "2026-12-09T15:52:31.797Z",
+  "last_substantive_at": "2026-12-09T15:52:31.797Z",
+  "history": [
+    {
+      "version": 1,
+      "type": "intake",
+      "actor": "github:mo-bookit",
+      "at": "2026-12-09T15:52:30.410Z",
+      "summary": "Opened from trial:T2: \"A client cancelled tomorrow's session on the app. It vanished from her list, but the time is still blocked so nobody el…\""
+    },
+    {
+      "version": 2,
+      "type": "classify",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-09T15:52:30.690Z",
+      "summary": "Classified as fix"
+    },
+    {
+      "version": 3,
+      "type": "decide",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-09T15:52:30.963Z",
+      "summary": "Decided: fix. trial"
+    },
+    {
+      "version": 4,
+      "type": "approve_scope",
+      "actor": "github:IainLickerish",
+      "at": "2026-12-09T15:52:31.303Z",
+      "summary": "Scope sr-1:f71bd5a50ff9 approved (3 examples)"
+    },
+    {
+      "version": 5,
+      "type": "route_selected",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-09T15:52:31.537Z",
+      "summary": "Route: software factory (factory policy, rule factory-policy): Our policy sends fix work within the factory's approved capability to the factory."
+    },
+    {
+      "version": 6,
+      "type": "dispatch",
+      "actor": "github:lee-bookit",
+      "at": "2026-12-09T15:52:31.797Z",
+      "summary": "A-TR-2-1: implement offered to factory:starterpack (factory)"
+    }
+  ],
+  "routing": {
+    "route": "factory",
+    "policy": "factory",
+    "policy_version": "trial-1",
+    "reason": "Our policy sends fix work within the factory's approved capability to the factory.",
+    "rule": "factory-policy",
+    "override": null,
+    "selected_by": "github:lee-bookit",
+    "selected_at": "2026-12-09T15:52:31.537Z"
+  }
+}

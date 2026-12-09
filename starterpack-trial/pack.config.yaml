@@ -1,0 +1,60 @@
+# Starter Pack trial pack: our own factory against the zazencodes factory on the same BookIt requests.
+schema: starterpack/config/0.1
+pack_name: BookIt factory trial
+timezone: Europe/London
+profile: startup
+case_prefix: TR
+store:
+  type: folder
+  path: .
+tool:
+  type: file
+  repository: IainLickerish/bookit-demo
+route_policy:
+  fix: factory
+  improvement: factory
+  bet: factory
+  incident: team
+visibility:
+  default_access_class: team
+people:
+  - name: Iain (founder)
+    identities:
+      - github:IainLickerish
+    roles:
+      - decision_owner
+  - name: Lee (lead engineer)
+    identities:
+      - github:lee-bookit
+    roles:
+      - engineering_lead
+      - engineer
+      - release_owner
+      - operator
+  - name: Mo (clinic front desk)
+    identities:
+      - github:mo-bookit
+    roles:
+      - member
+factory:
+  executors:
+    - factory:starterpack
+  approved_paths:
+    - src/**
+    - tests/**
+    - docs/**
+    - drizzle/**
+    - tenants/**
+    - scripts/**
+  team_only_paths:
+    - .github/**
+  policy_version: trial-1
+  own:
+    ai_tool: claude-code
+    check_command: bun install --frozen-lockfile && bun run typecheck && bun run lint && bun run test:unit && bun run test:integration
+    base_branch: trial/own
+    protected_paths:
+      - .github/**
+      - starterpack/**
+      - starterpack-trial/**
+      - factory.yml
