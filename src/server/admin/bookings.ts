@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, lt } from 'drizzle-orm';
+import { and, asc, eq, gt, gte, lt } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Executor } from '@/db/client';
 import { bookings, practitioners, slots, users } from '@/db/schema';
@@ -26,8 +26,16 @@ export function parseBookingFilters(params: URLSearchParams): BookingFilters {
   return result.data;
 }
 
-/** The executor belongs to this server's clinic; no request chooses another database. */
-export async function listAdminBookings(db: Executor, filters: BookingFilters, timeZone: string) {
+/**
+ * The executor belongs to this server's clinic; no request chooses another database.
+ * With `during`, only bookings whose slot overlaps that time are listed.
+ */
+export async function listAdminBookings(
+  db: Executor,
+  filters: BookingFilters,
+  timeZone: string,
+  during?: { startsAt: Date; endsAt: Date },
+) {
   const start = filters.date ? startOfLocalDate(filters.date, timeZone) : undefined;
   const end = filters.date ? startOfLocalDate(addDaysToLocalDate(filters.date, 1), timeZone) : undefined;
   return db
@@ -52,6 +60,8 @@ export async function listAdminBookings(db: Executor, filters: BookingFilters, t
         filters.status ? eq(bookings.status, filters.status) : undefined,
         start ? gte(slots.startsAt, start) : undefined,
         end ? lt(slots.startsAt, end) : undefined,
+        during ? lt(slots.startsAt, during.endsAt) : undefined,
+        during ? gt(slots.endsAt, during.startsAt) : undefined,
       ),
     )
     .orderBy(asc(slots.startsAt), asc(bookings.id));

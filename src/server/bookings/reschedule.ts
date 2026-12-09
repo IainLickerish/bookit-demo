@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import { bookings, slots } from '@/db/schema';
 import { isUniqueViolation } from '../errors';
 import { loadClinicSettings } from '../settings';
+import { assertSlotNotBlocked } from '../slots/blocks';
 import { findBookableSlot } from '../slots/queries';
 import type { BookingDependencies } from './book';
 import { BookingError } from './errors';
@@ -44,6 +45,7 @@ export async function rescheduleBooking(
       throw new BookingError('slot_not_found');
     }
     assertSlotBookable(target.startsAt, now, settings);
+    await assertSlotNotBlocked(tx, target);
     try {
       await tx
         .update(bookings)
