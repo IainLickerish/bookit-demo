@@ -19,13 +19,22 @@ on:
         {
           description: Explicit command,
           type: choice,
-          options: [release, dispatch, submit-candidate, verify, rollback],
+          options:
+            [
+              release,
+              dispatch,
+              submit-candidate,
+              verify,
+              rollback,
+              weekly-page,
+            ],
         }
-      case_id: { description: Case ID, required: true }
+      case_id:
+        { description: Case ID (not needed for weekly-page), required: false }
       args:
         {
           description: 'Arguments as JSON, e.g. {"released_sha":"…","audience":"…","revert_route":"…"}',
-          required: true,
+          required: false,
         }
 permissions:
   { contents: write, issues: write, statuses: write, pull-requests: read }
