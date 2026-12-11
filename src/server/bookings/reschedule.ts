@@ -2,11 +2,11 @@ import { and, eq } from 'drizzle-orm';
 import { bookings, slots } from '@/db/schema';
 import { isUniqueViolation } from '../errors';
 import { loadClinicSettings } from '../settings';
-import { findBookableSlot } from '../slots/queries';
+import { requireSlotForBooking } from '../slots/queries';
 import type { BookingDependencies } from './book';
 import { BookingError } from './errors';
 import { findBookingForPatient, isUuid, ONE_CONFIRMED_BOOKING_PER_SLOT, type BookingView } from './queries';
-import { assertReschedulable, assertSlotBookable } from './rules';
+import { assertReschedulable } from './rules';
 
 export interface RescheduleBookingRequest {
   patientId: string;
@@ -39,11 +39,7 @@ export async function rescheduleBooking(
       throw new BookingError('booking_not_found');
     }
     assertReschedulable(locked, request.newSlotId, now, settings);
-    const target = await findBookableSlot(tx, request.newSlotId);
-    if (!target) {
-      throw new BookingError('slot_not_found');
-    }
-    assertSlotBookable(target.startsAt, now, settings);
+    const target = await requireSlotForBooking(tx, request.newSlotId, now, settings);
     try {
       await tx
         .update(bookings)

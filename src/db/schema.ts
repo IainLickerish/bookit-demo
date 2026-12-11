@@ -116,6 +116,24 @@ export const slots = pgTable(
   ],
 );
 
+export const practitionerBlocks = pgTable(
+  'practitioner_block',
+  {
+    id: uuid('id').primaryKey(),
+    practitionerId: uuid('practitioner_id')
+      .notNull()
+      .references(() => practitioners.id),
+    startsAt: instant('starts_at').notNull(),
+    endsAt: instant('ends_at').notNull(),
+    reason: text('reason'),
+    createdAt: instant('created_at').notNull(),
+  },
+  (t) => [
+    index('practitioner_block_practitioner_end_idx').on(t.practitionerId, t.endsAt),
+    check('practitioner_block_ends_after_start', sql`"ends_at" > "starts_at"`),
+  ],
+);
+
 export const bookings = pgTable(
   'booking',
   {

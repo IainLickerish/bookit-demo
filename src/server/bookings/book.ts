@@ -7,11 +7,11 @@ import { isUniqueViolation } from '../errors';
 import { composeConfirmation } from '../notifications/confirmation';
 import { deliverEmail, type MailSettings } from '../notifications/deliver';
 import { loadClinicSettings } from '../settings';
-import { findBookableSlot } from '../slots/queries';
+import { requireSlotForBooking } from '../slots/queries';
 import { findUserById } from '../users';
 import { BookingError } from './errors';
 import { findBookingForPatient, ONE_CONFIRMED_BOOKING_PER_SLOT, type BookingView } from './queries';
-import { assertSlotBookable, normalisePhone } from './rules';
+import { normalisePhone } from './rules';
 
 export interface BookingDependencies {
   db: Database;
@@ -35,11 +35,7 @@ export async function bookSlot(deps: BookingDependencies, request: BookSlotReque
     if (!patient || patient.role !== 'patient') {
       throw new BookingError('not_a_patient');
     }
-    const slot = await findBookableSlot(tx, request.slotId);
-    if (!slot) {
-      throw new BookingError('slot_not_found');
-    }
-    assertSlotBookable(slot.startsAt, now, settings);
+    const slot = await requireSlotForBooking(tx, request.slotId, now, settings);
     const id = newId(deps.clock);
     try {
       await tx.insert(bookings).values({

@@ -8,14 +8,19 @@ import {
   parseBookingFilters,
   type BookingFilters,
 } from '@/server/admin/bookings';
+import { loadTimeBlock, MAX_BLOCK_REASON_LENGTH } from '@/server/admin/time-blocks';
+import { withoutQueryDetails } from '@/server/errors';
 import { loadClinicSettings } from '@/server/settings';
-import type { SearchParams } from '../messages';
+import { TIME_BLOCK_SAVED, type SearchParams } from '../messages';
+import { TimeBlockForm } from './time-block-form';
 
 export default async function AdminBookingsPage({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin();
   const params = await searchParams;
+  const blockId = typeof params.block === 'string' ? params.block : undefined;
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
+    if (key === 'block') continue;
     for (const item of Array.isArray(value) ? value : value === undefined ? [] : [value]) query.append(key, item);
   }
   let filters: BookingFilters = {};
@@ -26,7 +31,13 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
     invalid = true;
   }
   const db = getDatabase();
-  const [settings, practitioners] = await Promise.all([loadClinicSettings(db), listAdminPractitioners(db)]);
+  const [settings, practitioners, block] = await Promise.all([
+    loadClinicSettings(db),
+    listAdminPractitioners(db),
+    loadTimeBlock(db, blockId),
+  ]).catch((error: unknown) => {
+    throw withoutQueryDetails(error);
+  });
   const rows = invalid ? [] : await listAdminBookings(db, filters, settings.timeZone);
   const exportQuery = new URLSearchParams(Object.entries(filters)).toString();
   return (
@@ -37,7 +48,50 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
           Clinic settings
         </Link>
       </p>
-      <form method="get" action="/admin" className="my-6 grid gap-4 sm:grid-cols-3">
+      {block ? (
+        <div className="my-4" data-testid="time-block-result">
+          <div role="status" className="notice" data-testid="time-block-saved">
+            <p className="font-semibold">{TIME_BLOCK_SAVED}</p>
+            <p className="wrap-anywhere">
+              {block.practitionerName}, {formatSlot(block.startsAt, settings.timeZone)} to{' '}
+              {formatSlot(block.endsAt, settings.timeZone)} ({settings.timeZone})
+            </p>
+            {block.reason ? <p className="wrap-anywhere">{block.reason}</p> : null}
+          </div>
+          {block.affectedBookings.length > 0 ? (
+            <section
+              aria-labelledby="time-block-warning-heading"
+              aria-live="polite"
+              className="notice border-amber-200 bg-amber-50 text-amber-900"
+              data-testid="time-block-warning"
+            >
+              <h2 id="time-block-warning-heading" className="mt-0">
+                Confirmed bookings during this block
+              </h2>
+              <p>These bookings are still confirmed. Please contact the clients to arrange another time.</p>
+              <ul className="mt-3 list-disc space-y-2 pl-5">
+                {block.affectedBookings.map((booking) => (
+                  <li key={booking.id} className="wrap-anywhere tabular-nums" data-testid="time-block-booking">
+                    <strong>{booking.patientName}</strong>
+                    <div>
+                      {formatSlot(booking.startsAt, settings.timeZone)} to{' '}
+                      {formatSlot(booking.endsAt, settings.timeZone)}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+      <TimeBlockForm
+        key={block ? blockId : undefined}
+        practitioners={practitioners}
+        timeZone={settings.timeZone}
+        maxReasonLength={MAX_BLOCK_REASON_LENGTH}
+        bookingFilters={exportQuery}
+      />
+      <form key={block ? blockId : undefined} method="get" action="/admin" className="my-6 grid gap-4 sm:grid-cols-3">
         <label>
           Practitioner
           <select name="practitionerId" defaultValue={filters.practitionerId ?? ''} data-testid="admin-practitioner">
