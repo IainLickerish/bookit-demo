@@ -23,7 +23,9 @@ Each rule has a short ID (UX-1 and so on) so a review can name it.
 - **UX-9** Phones first. Design client pages for a small screen and a thumb, then check them on a laptop. Staff pages
   must work well on a laptop or desktop.
 - **UX-10** Quick to respond. Each step should feel immediate on a phone; when something takes a moment, show that it
-  is happening.
+  is happening. When adding or changing a list of saved records that grows over time, load a limited number of records
+  per page in a consistent order. Load related details only for the records on that page, and give people a way to
+  reach older records.
 
 ## Clinic rules shown plainly
 
