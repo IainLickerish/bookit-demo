@@ -204,13 +204,14 @@ export function formatLocalTime(utc: Date, timeZone: string): string {
   return timeFormatter(timeZone).format(utc);
 }
 
+const calendarDateFormatter = makeTimeZoneFormatter({
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
 export function formatLocalDate(localDate: string): string {
   const [year, month, day] = parseLocalDate(localDate);
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'UTC',
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date(Date.UTC(year, month - 1, day)));
+  return calendarDateFormatter('UTC').format(new Date(Date.UTC(year, month - 1, day)));
 }
