@@ -1,0 +1,56 @@
+name: Customer request (Starter Pack)
+description: Raise a customer problem or request. The Starter Pack opens a case and tracks it to an outcome.
+labels: [starterpack]
+body:
+  - type: input
+    id: title
+    attributes: { label: Short title }
+    validations: { required: true }
+  - type: textarea
+    id: words
+    attributes:
+      {
+        label: "Customer's words",
+        description: "Paste what the customer said, in their words.",
+      }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      {
+        label: Where it came from,
+        description: "Ticket, call, email or chat reference, e.g. support:T-1001",
+      }
+    validations: { required: true }
+  - type: input
+    id: account
+    attributes: { label: Affected account }
+  - type: textarea
+    id: success
+    attributes:
+      {
+        label: 'What does "fixed" look like?',
+        description: "In the customer's terms.",
+      }
+  - type: input
+    id: owner
+    attributes:
+      { label: Decision owner (GitHub login), placeholder: "@founder" }
+    validations: { required: true }
+  - type: input
+    id: next
+    attributes: { label: Next action }
+    validations: { required: true }
+  - type: dropdown
+    id: restricted
+    attributes:
+      label: Contains restricted customer information?
+      options: ["No", "Yes (keep excerpts out of team pages)"]
+    validations: { required: true }
+  - type: input
+    id: case_id
+    attributes:
+      {
+        label: Case ID (optional),
+        description: "Leave blank to number it automatically",
+      }
